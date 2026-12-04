@@ -1,0 +1,42 @@
+# 本地配置、会话归档和研究笔记
+/.pi/
+/data/
+/docs/
+
+# 环境变量；示例文件只放占位值
+.env
+.env.*
+.envrc
+!.env.example
+!.env.*.example
+
+# 私钥与本地认证文件
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+.ssh/
+id_rsa
+id_ed25519
+.netrc
+.git-credentials
+.pypirc
+credentials.json
+secrets.json
+
+# Python、Node 和浏览器测试产物
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+node_modules/
+playwright-report/
+test-results/
+explorer-*.png
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db

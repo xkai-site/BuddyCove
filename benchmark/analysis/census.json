@@ -1,0 +1,1181 @@
+{
+  "by_entry_month": {
+    "2026-08": {
+      "assistant": 1355,
+      "cacheRead": 114777280,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 74,
+      "input": 6431226,
+      "output": 748714,
+      "thinkingLevel_present": 0,
+      "totalTokens": 121957220,
+      "zero_total": 77
+    },
+    "2026-09": {
+      "assistant": 7301,
+      "cacheRead": 760454976,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 245,
+      "input": 27622476,
+      "output": 4255885,
+      "thinkingLevel_present": 94,
+      "totalTokens": 792333337,
+      "zero_total": 274
+    },
+    "2026-10": {
+      "assistant": 5248,
+      "cacheRead": 464624256,
+      "cacheWrite": 0,
+      "durationMs_present": 3175,
+      "error": 350,
+      "input": 23198848,
+      "output": 3350772,
+      "thinkingLevel_present": 5248,
+      "totalTokens": 491173876,
+      "zero_total": 363
+    },
+    "2026-11": {
+      "assistant": 5970,
+      "cacheRead": 572536064,
+      "cacheWrite": 0,
+      "durationMs_present": 5969,
+      "error": 220,
+      "input": 19015681,
+      "output": 3655704,
+      "thinkingLevel_present": 5970,
+      "totalTokens": 595207449,
+      "zero_total": 238
+    },
+    "2026-12": {
+      "assistant": 1,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 1,
+      "error": 0,
+      "input": 6597,
+      "output": 13,
+      "thinkingLevel_present": 1,
+      "totalTokens": 6610,
+      "zero_total": 0
+    }
+  },
+  "by_exact_header_cwd_anonymized": [
+    {
+      "assistant": 6988,
+      "cacheRead": 764147840,
+      "cacheWrite": 0,
+      "durationMs_present": 2463,
+      "entries": 18696,
+      "error": 171,
+      "input": 22166329,
+      "output": 4210475,
+      "sessions": 138,
+      "thinkingLevel_present": 2557,
+      "totalTokens": 790524644,
+      "zero_total": 193
+    },
+    {
+      "assistant": 7222,
+      "cacheRead": 686943232,
+      "cacheWrite": 0,
+      "durationMs_present": 3615,
+      "entries": 21412,
+      "error": 322,
+      "input": 31702261,
+      "output": 4392994,
+      "sessions": 121,
+      "thinkingLevel_present": 5539,
+      "totalTokens": 723038487,
+      "zero_total": 349
+    },
+    {
+      "assistant": 788,
+      "cacheRead": 101360704,
+      "cacheWrite": 0,
+      "durationMs_present": 111,
+      "entries": 2607,
+      "error": 18,
+      "input": 5391861,
+      "output": 416504,
+      "sessions": 27,
+      "thinkingLevel_present": 112,
+      "totalTokens": 107169069,
+      "zero_total": 18
+    },
+    {
+      "assistant": 2210,
+      "cacheRead": 218757888,
+      "cacheWrite": 0,
+      "durationMs_present": 1812,
+      "entries": 6089,
+      "error": 211,
+      "input": 8489217,
+      "output": 1583295,
+      "sessions": 23,
+      "thinkingLevel_present": 1812,
+      "totalTokens": 228830400,
+      "zero_total": 219
+    },
+    {
+      "assistant": 315,
+      "cacheRead": 14885376,
+      "cacheWrite": 0,
+      "durationMs_present": 35,
+      "entries": 767,
+      "error": 5,
+      "input": 873986,
+      "output": 137535,
+      "sessions": 22,
+      "thinkingLevel_present": 35,
+      "totalTokens": 15896897,
+      "zero_total": 7
+    },
+    {
+      "assistant": 937,
+      "cacheRead": 48562432,
+      "cacheWrite": 0,
+      "durationMs_present": 474,
+      "entries": 2643,
+      "error": 65,
+      "input": 2263034,
+      "output": 401056,
+      "sessions": 21,
+      "thinkingLevel_present": 623,
+      "totalTokens": 51226522,
+      "zero_total": 66
+    },
+    {
+      "assistant": 222,
+      "cacheRead": 7701760,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 638,
+      "error": 25,
+      "input": 1199886,
+      "output": 238490,
+      "sessions": 17,
+      "thinkingLevel_present": 0,
+      "totalTokens": 9140136,
+      "zero_total": 25
+    },
+    {
+      "assistant": 236,
+      "cacheRead": 19276480,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 814,
+      "error": 7,
+      "input": 944018,
+      "output": 108407,
+      "sessions": 9,
+      "thinkingLevel_present": 0,
+      "totalTokens": 20328905,
+      "zero_total": 7
+    },
+    {
+      "assistant": 144,
+      "cacheRead": 5458432,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 519,
+      "error": 7,
+      "input": 553569,
+      "output": 89175,
+      "sessions": 8,
+      "thinkingLevel_present": 0,
+      "totalTokens": 6101176,
+      "zero_total": 7
+    },
+    {
+      "assistant": 194,
+      "cacheRead": 11282816,
+      "cacheWrite": 0,
+      "durationMs_present": 194,
+      "entries": 455,
+      "error": 0,
+      "input": 721338,
+      "output": 128721,
+      "sessions": 8,
+      "thinkingLevel_present": 194,
+      "totalTokens": 12132875,
+      "zero_total": 1
+    },
+    {
+      "assistant": 82,
+      "cacheRead": 2977280,
+      "cacheWrite": 0,
+      "durationMs_present": 82,
+      "entries": 238,
+      "error": 13,
+      "input": 386740,
+      "output": 35914,
+      "sessions": 6,
+      "thinkingLevel_present": 82,
+      "totalTokens": 3399934,
+      "zero_total": 13
+    },
+    {
+      "assistant": 130,
+      "cacheRead": 1892864,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 299,
+      "error": 34,
+      "input": 180167,
+      "output": 29492,
+      "sessions": 5,
+      "thinkingLevel_present": 0,
+      "totalTokens": 2102523,
+      "zero_total": 34
+    },
+    {
+      "assistant": 252,
+      "cacheRead": 14764288,
+      "cacheWrite": 0,
+      "durationMs_present": 252,
+      "entries": 669,
+      "error": 8,
+      "input": 821819,
+      "output": 156933,
+      "sessions": 5,
+      "thinkingLevel_present": 252,
+      "totalTokens": 15743040,
+      "zero_total": 10
+    },
+    {
+      "assistant": 2,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 8,
+      "error": 0,
+      "input": 3236,
+      "output": 209,
+      "sessions": 2,
+      "thinkingLevel_present": 0,
+      "totalTokens": 3445,
+      "zero_total": 0
+    },
+    {
+      "assistant": 1,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 4,
+      "error": 0,
+      "input": 1479,
+      "output": 11,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 1490,
+      "zero_total": 0
+    },
+    {
+      "assistant": 5,
+      "cacheRead": 35584,
+      "cacheWrite": 0,
+      "durationMs_present": 5,
+      "entries": 24,
+      "error": 0,
+      "input": 15909,
+      "output": 3551,
+      "sessions": 1,
+      "thinkingLevel_present": 5,
+      "totalTokens": 55044,
+      "zero_total": 0
+    },
+    {
+      "assistant": 6,
+      "cacheRead": 62848,
+      "cacheWrite": 0,
+      "durationMs_present": 6,
+      "entries": 27,
+      "error": 0,
+      "input": 34489,
+      "output": 1517,
+      "sessions": 1,
+      "thinkingLevel_present": 6,
+      "totalTokens": 98854,
+      "zero_total": 0
+    },
+    {
+      "assistant": 96,
+      "cacheRead": 12942464,
+      "cacheWrite": 0,
+      "durationMs_present": 96,
+      "entries": 224,
+      "error": 3,
+      "input": 333433,
+      "output": 57382,
+      "sessions": 1,
+      "thinkingLevel_present": 96,
+      "totalTokens": 13333279,
+      "zero_total": 3
+    },
+    {
+      "assistant": 19,
+      "cacheRead": 688640,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 42,
+      "error": 0,
+      "input": 96526,
+      "output": 7075,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 792241,
+      "zero_total": 0
+    },
+    {
+      "assistant": 16,
+      "cacheRead": 417408,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 37,
+      "error": 0,
+      "input": 51253,
+      "output": 7323,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 475984,
+      "zero_total": 0
+    },
+    {
+      "assistant": 10,
+      "cacheRead": 234240,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "entries": 24,
+      "error": 0,
+      "input": 44278,
+      "output": 5029,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 283547,
+      "zero_total": 0
+    }
+  ],
+  "by_layout": {
+    "nested-run": {
+      "assistant": 3151,
+      "cacheRead": 253316480,
+      "cacheWrite": 0,
+      "durationMs_present": 452,
+      "entries": 8930,
+      "error": 80,
+      "input": 9439789,
+      "output": 2026655,
+      "sessions": 92,
+      "thinkingLevel_present": 1543,
+      "totalTokens": 264782924,
+      "with_parentSession": 18,
+      "zero_total": 81
+    },
+    "project-dir": {
+      "assistant": 16724,
+      "cacheRead": 1659076096,
+      "cacheWrite": 0,
+      "durationMs_present": 8693,
+      "entries": 47306,
+      "error": 809,
+      "input": 66835039,
+      "output": 9984433,
+      "sessions": 327,
+      "thinkingLevel_present": 9770,
+      "totalTokens": 1735895568,
+      "with_parentSession": 7,
+      "zero_total": 871
+    }
+  },
+  "by_provider_model": {
+    "ModelGate/GLM-5.2": {
+      "assistant": 9,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 9,
+      "input": 0,
+      "output": 0,
+      "sessions": 3,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 9
+    },
+    "ModelGate/glm-5.1": {
+      "assistant": 2,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 2,
+      "input": 0,
+      "output": 0,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 2
+    },
+    "ModelGate/glm-5.3": {
+      "assistant": 9,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 9,
+      "input": 0,
+      "output": 0,
+      "sessions": 3,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 9
+    },
+    "ModelGate/glm-5.3-flash": {
+      "assistant": 4,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 4,
+      "input": 0,
+      "output": 0,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 4
+    },
+    "cc-switch-deep-seek/deepseek-flash": {
+      "assistant": 2488,
+      "cacheRead": 411980288,
+      "cacheWrite": 0,
+      "durationMs_present": 233,
+      "error": 17,
+      "input": 7180280,
+      "output": 2236430,
+      "sessions": 39,
+      "thinkingLevel_present": 300,
+      "totalTokens": 421396998,
+      "zero_total": 25
+    },
+    "cc-switch-deep-seek/deepseek-v4-pro": {
+      "assistant": 67,
+      "cacheRead": 1919488,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 0,
+      "input": 153251,
+      "output": 39759,
+      "sessions": 5,
+      "thinkingLevel_present": 0,
+      "totalTokens": 2112498,
+      "zero_total": 0
+    },
+    "openai-codex/gpt-5.3-codex-spark": {
+      "assistant": 1,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 1,
+      "input": 0,
+      "output": 0,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 1
+    },
+    "openai-codex/gpt-5.6-luna": {
+      "assistant": 119,
+      "cacheRead": 2857472,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 12,
+      "input": 427560,
+      "output": 30859,
+      "sessions": 15,
+      "thinkingLevel_present": 15,
+      "totalTokens": 3315891,
+      "zero_total": 13
+    },
+    "openai-codex/gpt-5.6-sol": {
+      "assistant": 993,
+      "cacheRead": 98369408,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 27,
+      "input": 5504595,
+      "output": 520982,
+      "sessions": 50,
+      "thinkingLevel_present": 0,
+      "totalTokens": 104394985,
+      "zero_total": 30
+    },
+    "openai-codex/gpt-6-astra": {
+      "assistant": 3766,
+      "cacheRead": 305139200,
+      "cacheWrite": 0,
+      "durationMs_present": 302,
+      "error": 214,
+      "input": 22020629,
+      "output": 1827490,
+      "sessions": 98,
+      "thinkingLevel_present": 933,
+      "totalTokens": 328987319,
+      "zero_total": 227
+    },
+    "openai-codex/gpt-6-luna": {
+      "assistant": 1220,
+      "cacheRead": 86351872,
+      "cacheWrite": 0,
+      "durationMs_present": 55,
+      "error": 32,
+      "input": 3984688,
+      "output": 450308,
+      "sessions": 44,
+      "thinkingLevel_present": 109,
+      "totalTokens": 90786868,
+      "zero_total": 38
+    },
+    "openai-codex/gpt-6-sol": {
+      "assistant": 219,
+      "cacheRead": 16269568,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 2,
+      "input": 658261,
+      "output": 89370,
+      "sessions": 5,
+      "thinkingLevel_present": 0,
+      "totalTokens": 17017199,
+      "zero_total": 4
+    },
+    "openai-codex/gpt-6.1-sol": {
+      "assistant": 3934,
+      "cacheRead": 345381632,
+      "cacheWrite": 0,
+      "durationMs_present": 2534,
+      "error": 284,
+      "input": 12336874,
+      "output": 2604445,
+      "sessions": 60,
+      "thinkingLevel_present": 3934,
+      "totalTokens": 360322951,
+      "zero_total": 292
+    },
+    "openai-codex/gpt-6.2-astra": {
+      "assistant": 44,
+      "cacheRead": 2841728,
+      "cacheWrite": 0,
+      "durationMs_present": 44,
+      "error": 0,
+      "input": 171394,
+      "output": 20379,
+      "sessions": 2,
+      "thinkingLevel_present": 44,
+      "totalTokens": 3033501,
+      "zero_total": 0
+    },
+    "openai-codex/gpt-6.2-sol": {
+      "assistant": 200,
+      "cacheRead": 14739968,
+      "cacheWrite": 0,
+      "durationMs_present": 200,
+      "error": 0,
+      "input": 723322,
+      "output": 135322,
+      "sessions": 7,
+      "thinkingLevel_present": 200,
+      "totalTokens": 15598612,
+      "zero_total": 1
+    },
+    "openai/gpt-6-astra": {
+      "assistant": 338,
+      "cacheRead": 28696576,
+      "cacheWrite": 0,
+      "durationMs_present": 338,
+      "error": 31,
+      "input": 1883157,
+      "output": 233767,
+      "sessions": 7,
+      "thinkingLevel_present": 338,
+      "totalTokens": 30813500,
+      "zero_total": 32
+    },
+    "openai/gpt-6-cyber": {
+      "assistant": 2,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 2,
+      "error": 2,
+      "input": 0,
+      "output": 0,
+      "sessions": 1,
+      "thinkingLevel_present": 2,
+      "totalTokens": 0,
+      "zero_total": 2
+    },
+    "openai/gpt-6-luna": {
+      "assistant": 96,
+      "cacheRead": 1496192,
+      "cacheWrite": 0,
+      "durationMs_present": 96,
+      "error": 3,
+      "input": 361058,
+      "output": 61271,
+      "sessions": 10,
+      "thinkingLevel_present": 96,
+      "totalTokens": 1918521,
+      "zero_total": 3
+    },
+    "openai/gpt-6.1-sol": {
+      "assistant": 3173,
+      "cacheRead": 357756800,
+      "cacheWrite": 0,
+      "durationMs_present": 3173,
+      "error": 137,
+      "input": 9047696,
+      "output": 2268556,
+      "sessions": 46,
+      "thinkingLevel_present": 3173,
+      "totalTokens": 369073052,
+      "zero_total": 145
+    },
+    "openai/gpt-6.1-terra": {
+      "assistant": 16,
+      "cacheRead": 355328,
+      "cacheWrite": 0,
+      "durationMs_present": 16,
+      "error": 0,
+      "input": 69504,
+      "output": 6279,
+      "sessions": 2,
+      "thinkingLevel_present": 16,
+      "totalTokens": 431111,
+      "zero_total": 0
+    },
+    "openai/gpt-6.2-astra": {
+      "assistant": 185,
+      "cacheRead": 10419584,
+      "cacheWrite": 0,
+      "durationMs_present": 185,
+      "error": 1,
+      "input": 446640,
+      "output": 94761,
+      "sessions": 7,
+      "thinkingLevel_present": 185,
+      "totalTokens": 10960985,
+      "zero_total": 1
+    },
+    "openai/gpt-6.2-sol": {
+      "assistant": 1963,
+      "cacheRead": 156071936,
+      "cacheWrite": 0,
+      "durationMs_present": 1962,
+      "error": 42,
+      "input": 6798378,
+      "output": 899705,
+      "sessions": 47,
+      "thinkingLevel_present": 1963,
+      "totalTokens": 163770019,
+      "zero_total": 50
+    },
+    "qwen-token-plan-cn/deepseek-v4-flash": {
+      "assistant": 1,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 1,
+      "input": 0,
+      "output": 0,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 1
+    },
+    "qwen-token-plan-cn/deepseek-v4-flash-0731": {
+      "assistant": 164,
+      "cacheRead": 12230656,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 2,
+      "input": 380000,
+      "output": 91985,
+      "sessions": 6,
+      "thinkingLevel_present": 0,
+      "totalTokens": 12702641,
+      "zero_total": 2
+    },
+    "qwen-token-plan-cn/deepseek-v4-pro-0813": {
+      "assistant": 5,
+      "cacheRead": 57344,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 0,
+      "input": 24182,
+      "output": 3233,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 84759,
+      "zero_total": 0
+    },
+    "qwen-token-plan-cn/glm-5.2": {
+      "assistant": 7,
+      "cacheRead": 39808,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 0,
+      "input": 9699,
+      "output": 1399,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 50906,
+      "zero_total": 0
+    },
+    "qwen-token-plan-cn/kimi-k2.7-code": {
+      "assistant": 1,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 1,
+      "input": 0,
+      "output": 0,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 1
+    },
+    "qwen-token-plan-cn/qwen3.8-max": {
+      "assistant": 9,
+      "cacheRead": 154368,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 3,
+      "input": 108067,
+      "output": 805,
+      "sessions": 3,
+      "thinkingLevel_present": 0,
+      "totalTokens": 263240,
+      "zero_total": 3
+    },
+    "qwen-token-plan-individual/deepseek-v4-pro-0813": {
+      "assistant": 1,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 1,
+      "input": 0,
+      "output": 0,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 1
+    },
+    "user/gpt-5.6-sol": {
+      "assistant": 204,
+      "cacheRead": 6912512,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 23,
+      "input": 697087,
+      "output": 157140,
+      "sessions": 12,
+      "thinkingLevel_present": 0,
+      "totalTokens": 7766739,
+      "zero_total": 23
+    },
+    "user/gpt-5.6-terra": {
+      "assistant": 8,
+      "cacheRead": 79872,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 0,
+      "input": 33743,
+      "output": 1035,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 114650,
+      "zero_total": 0
+    },
+    "user/gpt-6-astra": {
+      "assistant": 605,
+      "cacheRead": 52019712,
+      "cacheWrite": 0,
+      "durationMs_present": 5,
+      "error": 22,
+      "input": 3198133,
+      "output": 220677,
+      "sessions": 27,
+      "thinkingLevel_present": 5,
+      "totalTokens": 55438522,
+      "zero_total": 26
+    },
+    "zai-coding-cn/glm-5.3": {
+      "assistant": 8,
+      "cacheRead": 54080,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 3,
+      "input": 17810,
+      "output": 478,
+      "sessions": 3,
+      "thinkingLevel_present": 0,
+      "totalTokens": 72368,
+      "zero_total": 3
+    },
+    "zai-coding-cn/glm-5.3-flash": {
+      "assistant": 10,
+      "cacheRead": 197184,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 0,
+      "input": 38820,
+      "output": 14653,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 250657,
+      "zero_total": 0
+    },
+    "zai/glm-5.3": {
+      "assistant": 4,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "durationMs_present": 0,
+      "error": 4,
+      "input": 0,
+      "output": 0,
+      "sessions": 1,
+      "thinkingLevel_present": 0,
+      "totalTokens": 0,
+      "zero_total": 4
+    }
+  },
+  "counts": {
+    "assistant": {
+      "assistant": 19875,
+      "cacheRead": 1912392576,
+      "cacheWrite": 0,
+      "durationMs_present": 9145,
+      "error": 889,
+      "input": 76274828,
+      "output": 12011088,
+      "thinkingLevel_present": 11313,
+      "totalTokens": 2000678492,
+      "zero_total": 952
+    },
+    "assistant_level": {
+      "(absent)": 8562,
+      "high": 8868,
+      "low": 64,
+      "medium": 23,
+      "xhigh": 2358
+    },
+    "assistant_on_last_path": {
+      "aborted": 37,
+      "error": 651,
+      "stop": 1682,
+      "toolUse": 17062
+    },
+    "bash_excludeFromContext": {
+      "False": 42,
+      "True": 171
+    },
+    "compaction": {
+      "first_kept_on_ancestor_path": 107,
+      "on_last_appended_path": 107,
+      "with_systemMessage": 83,
+      "with_usage": 107
+    },
+    "compaction_usage": {
+      "cacheRead": 224128,
+      "cacheWrite": 0,
+      "input": 6032181,
+      "output": 515255,
+      "totalTokens": 6771564
+    },
+    "context_edit": {
+      "distinct_target_pairs": 457,
+      "on_last_appended_path": 298,
+      "target_is_parent": 455
+    },
+    "edit_target": {
+      "omit/assistant/error": 457
+    },
+    "entry_type": {
+      "compaction": 107,
+      "context_edit": 457,
+      "custom": 2506,
+      "custom_message": 578,
+      "message": 51011,
+      "model_change": 894,
+      "session_info": 139,
+      "thinking_level_change": 544
+    },
+    "exact_continue": {
+      "physical_vs_ancestral_id_differs": 60,
+      "physical_vs_ancestral_reason_differs": 10,
+      "sessions": 68
+    },
+    "exact_continue_previous_ancestral_assistant": {
+      "aborted": 13,
+      "error": 160,
+      "none": 1,
+      "stop": 15,
+      "toolUse": 5
+    },
+    "files": {
+      "(marker)": 7,
+      ".json": 5,
+      ".jsonl": 424,
+      ".md": 13
+    },
+    "first_kept_type": {
+      "assistant": 98,
+      "custom": 8,
+      "custom_message": 1
+    },
+    "format": {
+      "3": 419
+    },
+    "integrity": {
+      "distinct_nonheader_entry_ids": 56236,
+      "distinct_session_ids": 419,
+      "duplicate_present_responseId": 0,
+      "empty_or_non_object_files_excluded": 0,
+      "header_only": 0,
+      "invalid_jsonl_files_excluded": 0,
+      "iso_timestamp_backsteps_in_file": 0,
+      "parent_not_previously_seen": 0,
+      "repeated_entry_id_across_or_within_files": 0,
+      "session_files": 419,
+      "usage_sum_mismatch": 0
+    },
+    "jsonl_bytes": {
+      "session": 323761423,
+      "sidecar": 2793939
+    },
+    "latest_user_at_compaction": {
+      "before_cut": 37,
+      "in_raw_kept_suffix": 70
+    },
+    "level_marker_alignment": {
+      "different": 1,
+      "match": 11312
+    },
+    "link_candidates": {
+      "header_one_UUID_in_stored_headers": 24,
+      "header_total": 25,
+      "nested_folder_runId_equals_outer_subagent_result_details_runId": 10,
+      "outer_folder_one_UUID_in_stored_headers": 92,
+      "outer_folder_total": 92
+    },
+    "model_marker_alignment": {
+      "different": 130,
+      "match": 19745
+    },
+    "role": {
+      "assistant": 19875,
+      "bashExecution": 213,
+      "system": 484,
+      "toolResult": 28357,
+      "user": 2082
+    },
+    "sessions_with_entry_type": {
+      "compaction": 58,
+      "context_edit": 69,
+      "custom": 393,
+      "custom_message": 66,
+      "message": 419,
+      "model_change": 419,
+      "session_info": 109,
+      "thinking_level_change": 419
+    },
+    "sessions_with_role": {
+      "assistant": 418,
+      "bashExecution": 98,
+      "system": 284,
+      "toolResult": 373,
+      "user": 419
+    },
+    "sidecar": {
+      "files": 5,
+      "initial_prompt": 5,
+      "message_end": 247,
+      "tool_execution_end": 149,
+      "tool_execution_start": 149
+    },
+    "start_month": {
+      "2026-08": 64,
+      "2026-09": 155,
+      "2026-10": 85,
+      "2026-11": 114,
+      "2026-12": 1
+    },
+    "stop_reason": {
+      "aborted": 63,
+      "error": 889,
+      "stop": 1743,
+      "toolUse": 17180
+    },
+    "system_fields": {
+      "sections": 470,
+      "toolsAdded": 393,
+      "toolsRemoved": 42
+    },
+    "thinking_level_markers": {
+      "high": 440,
+      "low": 11,
+      "max": 11,
+      "medium": 33,
+      "minimal": 1,
+      "off": 1,
+      "xhigh": 47
+    },
+    "tree": {
+      "entries_off_last_appended_ancestry": 1083,
+      "leaves": 569,
+      "sessions_with_multiple_children_including_virtual_root": 65
+    },
+    "zero_total_by_stop_reason": {
+      "aborted": 63,
+      "error": 889,
+      "stop": 0,
+      "toolUse": 0
+    }
+  },
+  "distributions": {
+    "compactions_per_affected_session": {
+      "max": 7,
+      "min": 1,
+      "n": 58,
+      "p50": 1,
+      "p90": 3
+    },
+    "entries_per_file": {
+      "max": 1936,
+      "min": 4,
+      "n": 419,
+      "p50": 68,
+      "p90": 328
+    },
+    "tokensBefore_field": {
+      "max": 423458,
+      "min": 35429,
+      "n": 107,
+      "p50": 174671,
+      "p90": 257350
+    },
+    "user_records_per_file": {
+      "max": 64,
+      "min": 1,
+      "n": 419,
+      "p50": 2,
+      "p90": 12
+    }
+  },
+  "duration_ms_when_present_by_provider_model": {
+    "cc-switch-deep-seek/deepseek-flash": {
+      "max": 32095,
+      "min": 1,
+      "n": 233,
+      "p50": 2529,
+      "p90": 8479
+    },
+    "openai-codex/gpt-6-astra": {
+      "max": 342114,
+      "min": 552,
+      "n": 302,
+      "p50": 8203,
+      "p90": 32713
+    },
+    "openai-codex/gpt-6-luna": {
+      "max": 26097,
+      "min": 47,
+      "n": 55,
+      "p50": 8063,
+      "p90": 15126
+    },
+    "openai-codex/gpt-6.1-sol": {
+      "max": 489961,
+      "min": 1,
+      "n": 2534,
+      "p50": 14953,
+      "p90": 67739
+    },
+    "openai-codex/gpt-6.2-astra": {
+      "max": 109091,
+      "min": 3274,
+      "n": 44,
+      "p50": 10325,
+      "p90": 27453
+    },
+    "openai-codex/gpt-6.2-sol": {
+      "max": 157828,
+      "min": 1126,
+      "n": 200,
+      "p50": 9986,
+      "p90": 36759
+    },
+    "openai/gpt-6-astra": {
+      "max": 853463,
+      "min": 2665,
+      "n": 338,
+      "p50": 14784,
+      "p90": 53149
+    },
+    "openai/gpt-6-cyber": {
+      "max": 3509,
+      "min": 2974,
+      "n": 2,
+      "p50": 2974,
+      "p90": 3509
+    },
+    "openai/gpt-6-luna": {
+      "max": 156794,
+      "min": 9,
+      "n": 96,
+      "p50": 8712,
+      "p90": 27103
+    },
+    "openai/gpt-6.1-sol": {
+      "max": 359836,
+      "min": 7,
+      "n": 3173,
+      "p50": 16170,
+      "p90": 54429
+    },
+    "openai/gpt-6.1-terra": {
+      "max": 25888,
+      "min": 4823,
+      "n": 16,
+      "p50": 7839,
+      "p90": 25743
+    },
+    "openai/gpt-6.2-astra": {
+      "max": 178669,
+      "min": 2458,
+      "n": 185,
+      "p50": 14635,
+      "p90": 35341
+    },
+    "openai/gpt-6.2-sol": {
+      "max": 109217,
+      "min": 900,
+      "n": 1962,
+      "p50": 10967,
+      "p90": 27228
+    },
+    "user/gpt-6-astra": {
+      "max": 388,
+      "min": 116,
+      "n": 5,
+      "p50": 329,
+      "p90": 388
+    }
+  },
+  "jsonl_content_fingerprint_sha256": "48049bbf2d34e8725e031e6c91dde6dbdead6a363fb9fd517d0a00b4e8830b41",
+  "nonheader_timestamp_range": [
+    "2026-08-18T08:43:23.504Z",
+    "2026-12-01T11:16:29.106Z"
+  ],
+  "session_start_range": [
+    "2026-08-18T08:43:23.335Z",
+    "2026-12-01T11:16:00.824Z"
+  ]
+}

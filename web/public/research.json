@@ -1,0 +1,1262 @@
+{
+  "scope": {
+    "sessions": 419,
+    "assistants": 19875,
+    "sidecars": 5
+  },
+  "charts": {
+    "context-declarations": {
+      "tab": "System 与工具声明",
+      "title": "归档能重建哪些 system 与工具声明？",
+      "description": "只有含 system 记录的锚点纳入以下分布。",
+      "kind": "table",
+      "unit": "按行",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "可重建 system 的锚点",
+          "value": 16451,
+          "detail": "全部 19,875 个锚点"
+        },
+        {
+          "label": "合成 system 文本 p50（B）",
+          "value": 12141,
+          "detail": "p90 16,865 B · 16,451 个已测锚"
+        },
+        {
+          "label": "skills 分节文本 p50（B）",
+          "value": 6682,
+          "detail": "p90 7,408 B · 16,451 个已测锚"
+        },
+        {
+          "label": "当前工具声明数量 p50（个）",
+          "value": 12,
+          "detail": "p90 15 个 · 16,451 个已测锚"
+        },
+        {
+          "label": "当前工具声明体积 p50（B）",
+          "value": 14851,
+          "detail": "p90 42,492 B · 16,451 个已测锚"
+        }
+      ],
+      "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all · counts.with_system_projection；measurements.resolved_*",
+      "note": "从选中记录回放声明差量；未见 skills 分节计 0，但不把缺 system 的锚点当成空提示。文本与声明体积不是线上 token，可执行工具也不等于重建声明。"
+    },
+    "context-repeat": {
+      "tab": "重复对比",
+      "title": "重复频率高，所占体积未必大",
+      "description": "三行分母不同：历史前缀数、工具结果体积、非 system 正文体积。",
+      "kind": "bars",
+      "unit": "%",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "含重复 ToolResult 的前缀",
+          "value": 59.164779874213835,
+          "detail": "11,759 / 19,875 个锚"
+        },
+        {
+          "label": "重复项占工具结果体积",
+          "value": 0.9740097645757709,
+          "detail": "55,734,895 / 5,722,211,114 B"
+        },
+        {
+          "label": "工具结果占非 system 正文体积",
+          "value": 55.37855457261473,
+          "detail": "5,722,211,114 / 10,332,900,810 B"
+        }
+      ],
+      "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all · counts.{with_repeated_toolResult, measured}；measurements.{repeat_toolResult, toolResult, body}_field_json_bytes.sum",
+      "note": "只在同一锚点重建的历史内比较：工具名、错误标志和正文都相同才算重复，首次出现不计。字节代理不是 token；重建历史不是线上请求，也不能据此估计去重收益。"
+    },
+    "context-sources": {
+      "tab": "来源构成",
+      "title": "非 system 正文来自哪里",
+      "description": "分母为 19,875 个已测锚逐锚累加的非 system 正文字节代理。",
+      "kind": "composition",
+      "unit": "B",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "ToolResult",
+          "value": 5722211114
+        },
+        {
+          "label": "AssistantMessage",
+          "value": 4360174828
+        },
+        {
+          "label": "压缩摘要",
+          "value": 108556148
+        },
+        {
+          "label": "用户消息",
+          "value": 87076400
+        },
+        {
+          "label": "自定义消息",
+          "value": 54587412
+        },
+        {
+          "label": "纳入 Context 的 shell 记录",
+          "value": 294908
+        },
+        {
+          "label": "分支摘要",
+          "value": 0
+        }
+      ],
+      "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all.measurements.<正文角色>_field_json_bytes.sum",
+      "note": "只计选中的归档字段，不计消息封套或 ToolResult 的 details。同一条记录可随多个锚重复计入；不含 system 或工具声明。"
+    },
+    "context-depth": {
+      "tab": "父链深度",
+      "title": "不同父链深度的正文体积",
+      "description": "以严格祖先中的 assistant 数分组；柱为各组 p50，共 19,875 个已测锚。",
+      "kind": "bars",
+      "unit": "B",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "0",
+          "value": 454,
+          "detail": "p90 5,539 B · 430 个已测锚"
+        },
+        {
+          "label": "1–9",
+          "value": 68487,
+          "detail": "p90 214,567 B · 3,092 个已测锚"
+        },
+        {
+          "label": "10–49",
+          "value": 337472,
+          "detail": "p90 651,535 B · 7,308 个已测锚"
+        },
+        {
+          "label": "≥50",
+          "value": 738718,
+          "detail": "p90 1,280,443 B · 9,045 个已测锚"
+        }
+      ],
+      "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.<深度组>.measurements.body_field_json_bytes.{n,p50,p90}",
+      "note": "最近秩分位数。各组是横截面，不是同一条会话的增长曲线；未测不记为零。"
+    },
+    "context-compaction": {
+      "tab": "压缩前后",
+      "title": "同一压缩点前后的正文体积",
+      "description": "对同一个 Compaction，以其 parent 和自身分别重建历史；两根柱各显示一端的 p50。",
+      "kind": "bars",
+      "unit": "B",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "压缩前",
+          "value": 915769,
+          "detail": "p90 1,468,610 B · 107 对"
+        },
+        {
+          "label": "压缩后",
+          "value": 182915,
+          "detail": "p90 422,512 B · 107 对"
+        }
+      ],
+      "source": "harness-stats.json · context_assembly.compaction_pairs.measurements.{before,after}_body_field_json_bytes.{n,p50,p90}",
+      "note": "两端 p50 之差不是配对差值的 p50。体积代理不能判定语义保留、缓存收益或摘要调用成本。"
+    },
+    "api-reported-usage": {
+      "tab": "分开看报告用量",
+      "title": "哪些记录单独报告了模型用量？",
+      "description": "每类记录单列；reasoning 不是额外用量。",
+      "kind": "table",
+      "unit": "token",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "AssistantMessage · totalTokens",
+          "value": 2000678492,
+          "detail": "19,875 条响应"
+        },
+        {
+          "label": "其中 reasoning（已含在 output）",
+          "value": 3881219,
+          "detail": "18,923 / 19,875 条有 reasoning"
+        },
+        {
+          "label": "compaction · totalTokens",
+          "value": 6771564,
+          "detail": "107 条有 usage"
+        },
+        {
+          "label": "toolResult · totalTokens",
+          "value": 633185,
+          "detail": "2 条有 usage"
+        }
+      ],
+      "source": "harness-stats.json · llm_api.by_api.*.counts.{totalTokens,reasoning,reasoning_present}；non_assistant_usage",
+      "note": "压缩和工具结果的报告量不计入主 assistant，也不与子 Session 的用量相加。缺 usage 不代表零成本。"
+    },
+    "api-tokens": {
+      "tab": "Token 组成",
+      "title": "AssistantMessage 报告的用量花在哪里？",
+      "description": "19,875 条助手记录；分母为四项合计 2,000,678,492 token。",
+      "kind": "composition",
+      "unit": "token",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "输入",
+          "value": 76274828
+        },
+        {
+          "label": "输出",
+          "value": 12011088
+        },
+        {
+          "label": "缓存读取",
+          "value": 1912392576
+        },
+        {
+          "label": "缓存写入",
+          "value": 0
+        }
+      ],
+      "source": "harness-stats.json · llm_api.by_api.*.counts.{input,output,cacheRead,cacheWrite,totalTokens}",
+      "note": "如有 reasoning，已计入 output；不合并压缩或工具单报用量。自报用量不是账单或请求次数。"
+    },
+    "api-distribution": {
+      "tab": "API 分布",
+      "title": "响应记录报了哪些 api？",
+      "description": "分母为 19,875 条助手记录，每条按一个 api 值计算。",
+      "kind": "composition",
+      "unit": "条",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "openai-codex-responses",
+          "value": 10496
+        },
+        {
+          "label": "openai-responses",
+          "value": 8328
+        },
+        {
+          "label": "openai-completions",
+          "value": 1051
+        }
+      ],
+      "source": "harness-stats.json · llm_api.by_api.*.counts.assistant_records",
+      "note": "这是响应记录分布，不是传输尝试分布；记录也可能来自请求准备阶段的失败。"
+    },
+    "api-models": {
+      "tab": "模型分布",
+      "title": "响应记录集中在哪些模型组合？",
+      "description": "35 个组合；分母为 19,875 条助手记录。",
+      "kind": "composition",
+      "unit": "条",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "组合 01",
+          "value": 3934
+        },
+        {
+          "label": "组合 02",
+          "value": 3766
+        },
+        {
+          "label": "组合 03",
+          "value": 3173
+        },
+        {
+          "label": "组合 04",
+          "value": 2488
+        },
+        {
+          "label": "组合 05",
+          "value": 1963
+        },
+        {
+          "label": "组合 06",
+          "value": 1220
+        },
+        {
+          "label": "组合 07",
+          "value": 993
+        },
+        {
+          "label": "组合 08",
+          "value": 605
+        },
+        {
+          "label": "组合 09",
+          "value": 338
+        },
+        {
+          "label": "组合 10",
+          "value": 219
+        },
+        {
+          "label": "组合 11",
+          "value": 204
+        },
+        {
+          "label": "组合 12",
+          "value": 200
+        },
+        {
+          "label": "组合 13",
+          "value": 185
+        },
+        {
+          "label": "组合 14",
+          "value": 164
+        },
+        {
+          "label": "组合 15",
+          "value": 119
+        },
+        {
+          "label": "组合 16",
+          "value": 96
+        },
+        {
+          "label": "组合 17",
+          "value": 67
+        },
+        {
+          "label": "组合 18",
+          "value": 44
+        },
+        {
+          "label": "组合 19",
+          "value": 16
+        },
+        {
+          "label": "组合 20",
+          "value": 10
+        },
+        {
+          "label": "组合 21",
+          "value": 9
+        },
+        {
+          "label": "组合 22",
+          "value": 9
+        },
+        {
+          "label": "组合 23",
+          "value": 9
+        },
+        {
+          "label": "组合 24",
+          "value": 8
+        },
+        {
+          "label": "组合 25",
+          "value": 8
+        },
+        {
+          "label": "组合 26",
+          "value": 7
+        },
+        {
+          "label": "组合 27",
+          "value": 5
+        },
+        {
+          "label": "组合 28",
+          "value": 4
+        },
+        {
+          "label": "组合 29",
+          "value": 4
+        },
+        {
+          "label": "组合 30",
+          "value": 2
+        },
+        {
+          "label": "组合 31",
+          "value": 2
+        },
+        {
+          "label": "组合 32",
+          "value": 1
+        },
+        {
+          "label": "组合 33",
+          "value": 1
+        },
+        {
+          "label": "组合 34",
+          "value": 1
+        },
+        {
+          "label": "组合 35",
+          "value": 1
+        }
+      ],
+      "source": "harness-stats.json · llm_api.by_api_provider_model.*.counts.assistant_records",
+      "note": "同一 provider / model 跨 API 合并。编号只表示本次频数排序，不公开原名，也不是稳定标识。"
+    },
+    "api-thinking": {
+      "tab": "思考级别",
+      "title": "响应自报的 thinking level",
+      "description": "按记录值分组；分母为全部 19,875 条助手记录，缺失单列。",
+      "kind": "composition",
+      "unit": "条",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "high",
+          "value": 8868
+        },
+        {
+          "label": "未记录",
+          "value": 8562
+        },
+        {
+          "label": "xhigh",
+          "value": 2358
+        },
+        {
+          "label": "low",
+          "value": 64
+        },
+        {
+          "label": "medium",
+          "value": 23
+        }
+      ],
+      "source": "census.json · counts.assistant_level",
+      "note": "不使用附近的设置变更补齐缺失。此处的自报级别不表示实际推理 token 数。"
+    },
+    "api-coverage": {
+      "tab": "耗时覆盖",
+      "title": "多少响应记录有流耗时",
+      "description": "全库及各 api 分组，以本组 AssistantMessage 数为分母。",
+      "kind": "bars",
+      "unit": "%",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "全部",
+          "value": 46.0125786163522,
+          "detail": "9,145 / 19,875 条"
+        },
+        {
+          "label": "openai-codex-responses",
+          "value": 29.868521341463413,
+          "detail": "3,135 / 10,496 条"
+        },
+        {
+          "label": "openai-responses",
+          "value": 72.10614793467819,
+          "detail": "6,005 / 8,328 条"
+        },
+        {
+          "label": "openai-completions",
+          "value": 0.47573739295908657,
+          "detail": "5 / 1,051 条"
+        }
+      ],
+      "source": "harness-stats.json · llm_api.by_api.* · duration_ms_when_present.n / counts.assistant_records",
+      "note": "缺 durationMs 不当成零；缺失随时期及适配器变化。流耗时不是首 token、传输尝试或宿主端到端耗时。"
+    },
+    "api-latency": {
+      "tab": "已记录耗时",
+      "title": "有流耗时记录的 p50",
+      "description": "仅示固定 API 标签；样本是各 API 中 durationMs 有值的助手记录。",
+      "kind": "bars",
+      "unit": "ms",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "openai-codex-responses",
+          "value": 13253,
+          "detail": "p90 61,827 ms · 3,135 条有耗时记录"
+        },
+        {
+          "label": "openai-responses",
+          "value": 13152,
+          "detail": "p90 43,077 ms · 6,005 条有耗时记录"
+        },
+        {
+          "label": "openai-completions",
+          "value": 329,
+          "detail": "p90 388 ms · 5 条有耗时记录"
+        }
+      ],
+      "source": "harness-stats.json · llm_api.by_api.<API>.duration_ms_when_present.{n,p50,p90}",
+      "note": "最近秩分位数。缺失有偏，个别 API 样本很少，不能据此比较服务速度。"
+    },
+    "response-stops": {
+      "tab": "停止原因",
+      "title": "响应记录报了什么终态",
+      "description": "分母为 19,875 条助手记录；每条按一个 stopReason 归组。",
+      "kind": "composition",
+      "unit": "条",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "toolUse",
+          "value": 17180
+        },
+        {
+          "label": "stop",
+          "value": 1743
+        },
+        {
+          "label": "error",
+          "value": 889
+        },
+        {
+          "label": "aborted",
+          "value": 63
+        },
+        {
+          "label": "length",
+          "value": 0
+        }
+      ],
+      "source": "harness-stats.json · response_processing.tool_call_width_by_stop_reason.*.*（各停止原因内求和）",
+      "note": "stopReason 不是 HTTP 状态或活动结束信号；失败消息也可能带 ToolCall。"
+    },
+    "response-width": {
+      "tab": "每条响应的调用数",
+      "title": "一条响应发出几个 ToolCall？",
+      "description": "只看含 ToolCall 的 17,227 条 AssistantMessage；不计零调用的响应。",
+      "kind": "composition",
+      "unit": "条",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "1 个 ToolCall",
+          "value": 13523
+        },
+        {
+          "label": "2 个 ToolCall",
+          "value": 907
+        },
+        {
+          "label": "3 个 ToolCall",
+          "value": 787
+        },
+        {
+          "label": "4 个 ToolCall",
+          "value": 744
+        },
+        {
+          "label": "5 个 ToolCall",
+          "value": 519
+        },
+        {
+          "label": "6 个 ToolCall",
+          "value": 442
+        },
+        {
+          "label": "7 个 ToolCall",
+          "value": 146
+        },
+        {
+          "label": "8 个 ToolCall",
+          "value": 81
+        },
+        {
+          "label": "9 个 ToolCall",
+          "value": 31
+        },
+        {
+          "label": "10 个 ToolCall",
+          "value": 22
+        },
+        {
+          "label": "11 个 ToolCall",
+          "value": 8
+        },
+        {
+          "label": "12 个 ToolCall",
+          "value": 8
+        },
+        {
+          "label": "13 个 ToolCall",
+          "value": 3
+        },
+        {
+          "label": "14 个 ToolCall",
+          "value": 1
+        },
+        {
+          "label": "15 个 ToolCall",
+          "value": 1
+        },
+        {
+          "label": "18 个 ToolCall",
+          "value": 2
+        },
+        {
+          "label": "19 个 ToolCall",
+          "value": 1
+        },
+        {
+          "label": "22 个 ToolCall",
+          "value": 1
+        }
+      ],
+      "source": "harness-stats.json · response_processing.tool_call_width_by_stop_reason.*.<宽度>（跨停止原因求和）",
+      "note": "统计已记录终态的 ToolCall 块，不等于 execute 次数，也不证明批次并行。"
+    },
+    "response-blocks": {
+      "tab": "块构成",
+      "title": "助手终态保留了哪些内容块",
+      "description": "分母为 45,409 个块，不是助手记录数。",
+      "kind": "composition",
+      "unit": "块",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "toolCall",
+          "value": 28419
+        },
+        {
+          "label": "thinking",
+          "value": 13844
+        },
+        {
+          "label": "text",
+          "value": 3146
+        },
+        {
+          "label": "other",
+          "value": 0
+        }
+      ],
+      "source": "harness-stats.json · response_processing.content_blocks.{text,thinking,toolCall,other}",
+      "note": "一条消息可有多个块；已记录的 thinking 并非完整推理，保留文本也不代表界面实际呈现。"
+    },
+    "tools-profile": {
+      "tab": "调用与体积",
+      "title": "哪些工具常被调用，哪些工具留下较大的结果份额？",
+      "description": "按同一工具名并排比较：占全库 28,419 个顶层 ToolCall的比例，以及占 28,357 条 ToolResult 正文累计字节的比例。",
+      "kind": "paired",
+      "unit": "%",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "read",
+          "value": 37.415109609768116,
+          "detail": "10,633 / 28,419 个 ToolCall",
+          "secondValue": 66.22822173625694,
+          "secondDetail": "92,761,266 / 140,063,048 B"
+        },
+        {
+          "label": "bash",
+          "value": 28.913754882297056,
+          "detail": "8,217 / 28,419 个 ToolCall",
+          "secondValue": 22.416185745150997,
+          "secondDetail": "31,396,793 / 140,063,048 B"
+        },
+        {
+          "label": "edit",
+          "value": 17.86480875470636,
+          "detail": "5,077 / 28,419 个 ToolCall",
+          "secondValue": 0.4288532975521138,
+          "secondDetail": "600,665 / 140,063,048 B"
+        },
+        {
+          "label": "write",
+          "value": 6.273971638692424,
+          "detail": "1,783 / 28,419 个 ToolCall",
+          "secondValue": 0.13810851810107688,
+          "secondDetail": "193,439 / 140,063,048 B"
+        },
+        {
+          "label": "other",
+          "value": 4.28234631760442,
+          "detail": "1,217 / 28,419 个 ToolCall",
+          "secondValue": 3.250031371586316,
+          "secondDetail": "4,552,093 / 140,063,048 B"
+        },
+        {
+          "label": "grep",
+          "value": 2.4561033111650654,
+          "detail": "698 / 28,419 个 ToolCall",
+          "secondValue": 1.9235051917476478,
+          "secondDetail": "2,694,120 / 140,063,048 B"
+        },
+        {
+          "label": "subagent",
+          "value": 1.076744431542278,
+          "detail": "306 / 28,419 个 ToolCall",
+          "secondValue": 1.0162473402692194,
+          "secondDetail": "1,423,387 / 140,063,048 B"
+        },
+        {
+          "label": "find",
+          "value": 0.7354234842886801,
+          "detail": "209 / 28,419 个 ToolCall",
+          "secondValue": 0.16002364877851294,
+          "secondDetail": "224,134 / 140,063,048 B"
+        },
+        {
+          "label": "ls",
+          "value": 0.6333790773778106,
+          "detail": "180 / 28,419 个 ToolCall",
+          "secondValue": 0.02997792822558024,
+          "secondDetail": "41,988 / 140,063,048 B"
+        },
+        {
+          "label": "codemode",
+          "value": 0.2955769027763116,
+          "detail": "84 / 28,419 个 ToolCall",
+          "secondValue": 4.365826738255761,
+          "secondDetail": "6,114,910 / 140,063,048 B"
+        },
+        {
+          "label": "workflow",
+          "value": 0.05278158978148422,
+          "detail": "15 / 28,419 个 ToolCall",
+          "secondValue": 0.04301848407582848,
+          "secondDetail": "60,253 / 140,063,048 B"
+        }
+      ],
+      "source": "harness-stats.json · tool_execution.by_recorded_tool_name.* · counts.call_slots；measurements.result_content_json_bytes.sum",
+      "note": "ToolCall 计数不是 execute 次数，也不能验证工具实现。体积是 content 字段的 JSON 字节，每条结果只计一次；不含 details，不是随 Context 多次携带的量，也不是 token。",
+      "series": [
+        "顶层 ToolCall 占比",
+        "ToolResult 体积占比"
+      ]
+    },
+    "tools-duration": {
+      "tab": "工具耗时",
+      "title": "哪些 ToolResult 留下了执行耗时？",
+      "description": "13,981 / 28,357 条 ToolResult 有 durationMs；按工具名列已有记录的 p50。",
+      "kind": "bars",
+      "unit": "ms",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "read",
+          "value": 27,
+          "detail": "p90 107 ms · 5,611 条有耗时记录"
+        },
+        {
+          "label": "bash",
+          "value": 1422,
+          "detail": "p90 26,450 ms · 3,966 条有耗时记录"
+        },
+        {
+          "label": "edit",
+          "value": 32,
+          "detail": "p90 147 ms · 2,717 条有耗时记录"
+        },
+        {
+          "label": "write",
+          "value": 12,
+          "detail": "p90 44 ms · 868 条有耗时记录"
+        },
+        {
+          "label": "other",
+          "value": 8,
+          "detail": "p90 3,963 ms · 474 条有耗时记录"
+        },
+        {
+          "label": "grep",
+          "value": 613,
+          "detail": "p90 1,095 ms · 139 条有耗时记录"
+        },
+        {
+          "label": "subagent",
+          "value": 197,
+          "detail": "p90 1,279 ms · 43 条有耗时记录"
+        },
+        {
+          "label": "find",
+          "value": 476,
+          "detail": "p90 1,877 ms · 44 条有耗时记录"
+        },
+        {
+          "label": "ls",
+          "value": 32,
+          "detail": "p90 1,575 ms · 28 条有耗时记录"
+        },
+        {
+          "label": "codemode",
+          "value": 809,
+          "detail": "p90 12,719 ms · 84 条有耗时记录"
+        },
+        {
+          "label": "workflow",
+          "value": 144,
+          "detail": "p90 1,336,501 ms · 7 条有耗时记录"
+        }
+      ],
+      "source": "harness-stats.json · tool_execution.by_recorded_tool_name.* · measurements.result_duration_ms.{n,p50,p90}；counts.result_records",
+      "note": "Pi 1.7.0 的工具 durationMs 只计 execute，可能含工具自身等待，不含前后 Hooks 或整批等待。未记录不是零，也不据此比较工具优劣。"
+    },
+    "tools-errors": {
+      "tab": "结果错误标记",
+      "title": "各工具的结果多常被标记为错误？",
+      "description": "每个工具以自己的 ToolResult 记录数为分母。",
+      "kind": "bars",
+      "unit": "%",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "read",
+          "value": 0.9412650602409639,
+          "detail": "100 / 10,624 条 ToolResult"
+        },
+        {
+          "label": "bash",
+          "value": 10.817395541478865,
+          "detail": "888 / 8,209 条 ToolResult"
+        },
+        {
+          "label": "edit",
+          "value": 2.8113244901999606,
+          "detail": "142 / 5,051 条 ToolResult"
+        },
+        {
+          "label": "write",
+          "value": 0.0,
+          "detail": "0 / 1,770 条 ToolResult"
+        },
+        {
+          "label": "other",
+          "value": 1.2386457473162675,
+          "detail": "15 / 1,211 条 ToolResult"
+        },
+        {
+          "label": "grep",
+          "value": 1.4326647564469914,
+          "detail": "10 / 698 条 ToolResult"
+        },
+        {
+          "label": "subagent",
+          "value": 3.5947712418300655,
+          "detail": "11 / 306 条 ToolResult"
+        },
+        {
+          "label": "find",
+          "value": 1.9138755980861244,
+          "detail": "4 / 209 条 ToolResult"
+        },
+        {
+          "label": "ls",
+          "value": 2.2222222222222223,
+          "detail": "4 / 180 条 ToolResult"
+        },
+        {
+          "label": "codemode",
+          "value": 2.380952380952381,
+          "detail": "2 / 84 条 ToolResult"
+        },
+        {
+          "label": "workflow",
+          "value": 6.666666666666667,
+          "detail": "1 / 15 条 ToolResult"
+        }
+      ],
+      "source": "harness-stats.json · tool_execution.by_recorded_tool_name.*.counts · isError_true / result_records",
+      "note": "没有配上结果的 ToolCall 不算作工具错误；isError 不能证明是否进入 execute 或是否改变状态。"
+    },
+    "tools-event-overlap": {
+      "tab": "事件重叠",
+      "title": "start 时是否已有未闭合 span",
+      "description": "仅 5 份局部 sidecar；分母为其中 149 条 start 事件。",
+      "kind": "composition",
+      "unit": "次",
+      "origin": "Events",
+      "rows": [
+        {
+          "label": "已有未闭合 span",
+          "value": 66
+        },
+        {
+          "label": "无未闭合 span",
+          "value": 83
+        }
+      ],
+      "source": "event-join.json · [*].counts.{starts,starts_with_open_span}（跨 sidecar 求和）",
+      "note": "重叠按事件行序推导，不能当作全库并发率、CPU 并行或提速证据。"
+    },
+    "tools-event-order": {
+      "tab": "完成与写入顺序",
+      "title": "先收到 end 的调用，结果会先写入吗？",
+      "description": "仅 5 份局部 sidecar 中，每个 ToolCall 都有有效事件配对的 14 个多调用批次。",
+      "kind": "composition",
+      "unit": "批",
+      "origin": "Events × Session",
+      "rows": [
+        {
+          "label": "异序",
+          "value": 12
+        },
+        {
+          "label": "同序",
+          "value": 2
+        }
+      ],
+      "source": "event-join.json · [*].counts.{covered_multicall_batches,end_order_differs_from_session_results}（跨 sidecar 求和）",
+      "note": "一批计一次。对照 end 的事件行序与 Session 中写入 ToolResult 的行序，不能推断实际执行顺序或模型何时收到结果。"
+    },
+    "tools-event-coverage": {
+      "tab": "Events 字段覆盖",
+      "title": "局部 Events 能测出工具实际执行耗时吗？",
+      "description": "只看 5 份第三方 sidecar；不外推全库。",
+      "kind": "table",
+      "unit": "按行",
+      "origin": "Events",
+      "rows": [
+        {
+          "label": "工具事件有采集时间 ts",
+          "value": 298,
+          "detail": "298 行工具事件"
+        },
+        {
+          "label": "end 有执行耗时 durationMs",
+          "value": 0,
+          "detail": "149 行 end"
+        },
+        {
+          "label": "end 有错误标志 isError",
+          "value": 149,
+          "detail": "149 行 end"
+        },
+        {
+          "label": "工具事件有显式 parentToolCallId",
+          "value": 0,
+          "detail": "298 行工具事件"
+        },
+        {
+          "label": "可比较记录时间的一对起止",
+          "value": 149,
+          "detail": "同文件内唯一同名、时间差非负"
+        }
+      ],
+      "source": "event-join.json · [*].tool_event_fields、counts.{starts,ends}、capture_start_to_end_ms.n",
+      "note": "采集的 start 到 end 时间差不是 execute 耗时：可能包含预检、Hooks 与等待，也不是单调时钟。没有父 ID 不说明运行中没有嵌套调用；缺 durationMs 不当成零。"
+    },
+    "control-tail": {
+      "tab": "尾部 stop",
+      "title": "两种口径下，尾部有多少 stop",
+      "description": "两根柱都以 Session 文件数为分母，但各自用不同规则选末条记录。",
+      "kind": "bars",
+      "unit": "%",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "物理末条 · Session",
+          "value": 61.097852028639615,
+          "detail": "256 / 419 份"
+        },
+        {
+          "label": "末链最后对话 · Program",
+          "value": 89.49880668257757,
+          "detail": "375 / 419 份"
+        }
+      ],
+      "source": "harness-stats.json · control_flow.{physical_last_entry,last_dialogue_role_on_last_appended_path}[assistant/stop]；harness-stats.json · scope.v3_sessions",
+      "note": "第一柱直接读物理末条；第二柱从末追加节点沿父链找最近的 user、assistant 或 toolResult。都不是活动成功率。"
+    },
+    "control-transitions": {
+      "tab": "父链续转",
+      "title": "当前响应与前驱之间有归档 user 吗",
+      "description": "分母为 19,875 条助手记录：按是否有最近祖先助手、两者之间是否有 user 归组。",
+      "kind": "composition",
+      "unit": "条",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "有前驱，中间无 user",
+          "value": 17797
+        },
+        {
+          "label": "有前驱，中间有 user",
+          "value": 1648
+        },
+        {
+          "label": "无前驱 assistant",
+          "value": 430
+        }
+      ],
+      "source": "harness-stats.json · control_flow.assistant_transitions_by_user_presence.{without_user,with_user,no_prior_assistant}.*",
+      "note": "只看父链，不看文件中相邻的行。前驱在多个分支上可有后继；没有 user 不能判定自动续行或同一次 Run。"
+    },
+    "control-edges": {
+      "tab": "无 user 转移",
+      "title": "没有归档 user，响应的 stopReason 如何变化？",
+      "description": "分母为 17,797 条有前驱、且中间无归档 user 的助手记录。",
+      "kind": "composition",
+      "unit": "条",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "toolUse → toolUse",
+          "value": 15542
+        },
+        {
+          "label": "toolUse → stop",
+          "value": 1261
+        },
+        {
+          "label": "error → error",
+          "value": 439
+        },
+        {
+          "label": "toolUse → error",
+          "value": 254
+        },
+        {
+          "label": "error → toolUse",
+          "value": 120
+        },
+        {
+          "label": "stop → toolUse",
+          "value": 105
+        },
+        {
+          "label": "stop → error",
+          "value": 18
+        },
+        {
+          "label": "error → stop",
+          "value": 17
+        },
+        {
+          "label": "toolUse → aborted",
+          "value": 17
+        },
+        {
+          "label": "stop → stop",
+          "value": 15
+        },
+        {
+          "label": "error → aborted",
+          "value": 8
+        },
+        {
+          "label": "aborted → toolUse",
+          "value": 1
+        }
+      ],
+      "source": "harness-stats.json · control_flow.assistant_transitions_by_user_presence.without_user.<前驱 → 当前 stopReason>",
+      "note": "箭头连接父链上的最近两个响应，不是事件时序；看不见重试、队列投递和活动结束边界。"
+    },
+    "code-snapshots": {
+      "tab": "双列表与错误",
+      "title": "两份 Nested Calls 记录能相加吗？",
+      "description": "全树记录 84 个顶层 codemode ToolCall 与 84 条同名 ToolResult。两份列表记录的对象可重叠。",
+      "kind": "table",
+      "unit": "按行",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "details.calls 描述符",
+          "value": 350,
+          "detail": "84 / 84 条结果有展示列表"
+        },
+        {
+          "label": "nestedCalls.calls 描述符",
+          "value": 350,
+          "detail": "83 / 84 条结果有 runtime 列表"
+        },
+        {
+          "label": "两列表的 (id, name, status) 序列一致",
+          "value": 83,
+          "detail": "83 条结果同时有两份列表"
+        },
+        {
+          "label": "runtime 列表 complete=true",
+          "value": 81,
+          "detail": "83 条有列表：2 条不完整，0 条未知"
+        },
+        {
+          "label": "父 ToolResult 标错",
+          "value": 2,
+          "detail": "84 条父结果"
+        },
+        {
+          "label": "子描述符标错",
+          "value": 7,
+          "detail": "350 项；分布在 6 条父结果"
+        },
+        {
+          "label": "有子错误，但父 ToolResult 未标错",
+          "value": 5,
+          "detail": "6 条含子错误的结果"
+        },
+        {
+          "label": "局部 Events 中 toolName=codemode 的行",
+          "value": 0,
+          "detail": "5 份 sidecar；按 start/update/end 的行数计"
+        }
+      ],
+      "source": "harness-stats.json · tool_execution.codemode · counts、statuses.nested、measurements.*_records_per_result；harness-stats.json · tool_execution.by_recorded_tool_name.codemode.counts；event-join.json · [*].tool_event_fields.codemode_named_rows",
+      "note": "顶层 ToolCall 与 ToolResult 按各自记录计数，不用计数相等断定逐条配对。同一个父结果内只比较双列表的 (id, name, status)，不比较参数或耗时。complete=false 可由参数省略或未完成等触发；无列表不能当零调用。没有上述 Event 行不表示未执行。"
+    },
+    "code-months": {
+      "tab": "顶层调用按月",
+      "title": "哪些归档月份出现了 Code Mode？",
+      "description": "全树 84 / 28,419 个顶层 ToolCall；8 / 419 份 Session 含该调用。",
+      "kind": "paired",
+      "unit": "%",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "2026-08",
+          "value": 0.0,
+          "detail": "0 / 1,737 个 ToolCall",
+          "secondValue": 0.0,
+          "secondDetail": "0 / 64 份 Session"
+        },
+        {
+          "label": "2026-09",
+          "value": 0.0,
+          "detail": "0 / 9,551 个 ToolCall",
+          "secondValue": 0.0,
+          "secondDetail": "0 / 155 份 Session"
+        },
+        {
+          "label": "2026-10",
+          "value": 0.0,
+          "detail": "0 / 7,749 个 ToolCall",
+          "secondValue": 0.0,
+          "secondDetail": "0 / 85 份 Session"
+        },
+        {
+          "label": "2026-11",
+          "value": 0.8953314858239182,
+          "detail": "84 / 9,382 个 ToolCall",
+          "secondValue": 7.017543859649122,
+          "secondDetail": "8 / 114 份 Session"
+        },
+        {
+          "label": "2026-12",
+          "value": null,
+          "detail": "0 / 0 个 ToolCall",
+          "secondValue": 0.0,
+          "secondDetail": "0 / 1 份 Session"
+        }
+      ],
+      "source": "harness-stats.json · tool_execution.codemode.by_entry_month、sessions_by_system_docs_release_hint；harness-stats.json · tool_execution.by_recorded_tool_name.*.counts.call_slots；harness-stats.json · scope.v3_sessions",
+      "note": "按 assistant 条目时间分月：两列分别以当月顶层 ToolCall 和当月有 assistant 的文件为分母。无分母显示未测；同一文件可跨月，不累加月文件数，不推断版本或启用率。",
+      "series": [
+        "Code Mode 占顶层 ToolCall",
+        "含 Code Mode 的 Session"
+      ]
+    },
+    "code-nested-tools": {
+      "tab": "子调用构成",
+      "title": "runtime 记录中有哪些 Nested Calls？",
+      "description": "仅按 nestedCalls.calls 的描述符分组，不加入展示列表或顶层 ToolCall。",
+      "kind": "composition",
+      "unit": "项",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "read",
+          "value": 242
+        },
+        {
+          "label": "bash",
+          "value": 76
+        },
+        {
+          "label": "edit",
+          "value": 21
+        },
+        {
+          "label": "write",
+          "value": 7
+        },
+        {
+          "label": "fetch_content",
+          "value": 3
+        },
+        {
+          "label": "web_search",
+          "value": 1
+        }
+      ],
+      "source": "harness-stats.json · tool_execution.codemode · names.nested；measurements.nested_records_per_result",
+      "note": "计的是有界描述符，不是脚本全部行为或实际 execute 次数。仅含 runtime 列表的父结果入分母。"
+    },
+    "code-timing": {
+      "tab": "父子计时",
+      "title": "父 execute 与子调用分别计了多久？",
+      "description": "两个时钟边界不同：父结果计 execute；子描述符计 recorder start 到 finish。",
+      "kind": "table",
+      "unit": "按行",
+      "origin": "Session",
+      "rows": [
+        {
+          "label": "父 ToolResult · p50（ms）",
+          "value": 809,
+          "detail": "p90 12,719 ms · 84 条结果有耗时"
+        },
+        {
+          "label": "子描述符 · p50（ms）",
+          "value": 44,
+          "detail": "p90 2,119 ms · 350 项有耗时"
+        },
+        {
+          "label": "每条结果的子描述符 · p50（项）",
+          "value": 3,
+          "detail": "p90 7 项 · 83 条结果有 runtime 列表"
+        }
+      ],
+      "source": "harness-stats.json · tool_execution.codemode.measurements.{nested_duration_ms,nested_records_per_result}；harness-stats.json · tool_execution.by_recorded_tool_name.codemode.measurements.result_duration_ms",
+      "note": "子计时可含排队及 Hooks，不能补作父计时；也不能用两者的差或和反推并行度或用户等待。"
+    },
+    "code-output": {
+      "tab": "外层内容与用量",
+      "title": "脚本最终留下了多大的 ToolResult？",
+      "description": "只度量最终父 content；不是子工具原始输出总量。",
+      "kind": "table",
+      "unit": "按行",
+      "origin": "Program",
+      "rows": [
+        {
+          "label": "父 content 合计（B）",
+          "value": 6114910,
+          "detail": "84 条有内容度量"
+        },
+        {
+          "label": "父 content p50（B）",
+          "value": 15235,
+          "detail": "p90 48,466 B · 84 条父结果"
+        },
+        {
+          "label": "其中图像 data 字符串（B）",
+          "value": 4663960,
+          "detail": "4 条结果含 11 个 image 块"
+        },
+        {
+          "label": "含 details.fullOutputPath 的结果",
+          "value": 5,
+          "detail": "84 条父结果"
+        },
+        {
+          "label": "父 ToolResult 报告 totalTokens",
+          "value": null,
+          "detail": "0 / 84 条有 usage"
+        }
+      ],
+      "source": "harness-stats.json · tool_execution.codemode.counts；harness-stats.json · tool_execution.by_recorded_tool_name.codemode · measurements.result_content_json_bytes、counts.usage_*",
+      "note": "紧凑 JSON UTF-8，不含 details、完整输出文件或消息封套。图像 data 已在内容体积内。fullOutputPath 是溢出文件的字段信号，不等同于 details.truncation.truncated。usage 缺失是未知，不是零用量；体积也不是节省的 token。"
+    }
+  },
+  "facts": {
+    "compactionPairs": 107,
+    "compactionDecreased": 107,
+    "compactions": 107,
+    "compactionLatestUserBeforeCut": 37,
+    "failedAssistants": 952,
+    "zeroTokenFailedAssistants": 952,
+    "omittedErrorEdits": 457,
+    "eventCoveredMulticallBatches": 14,
+    "eventOrderDiffers": 12
+  }
+}

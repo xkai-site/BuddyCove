@@ -1,0 +1,3462 @@
+{
+  "context_assembly": {
+    "assistant_parent_prefix_by_prior_assistant_count": {
+      "0": {
+        "counts": {
+          "assistant_anchors": 430,
+          "measured": 430,
+          "with_assistant": 0,
+          "with_bashExecution": 2,
+          "with_branchSummary": 0,
+          "with_compactionSummary": 0,
+          "with_custom": 13,
+          "with_image_data": 0,
+          "with_repeated_toolResult": 0,
+          "with_system_projection": 294,
+          "with_toolResult": 0,
+          "with_user": 430
+        },
+        "measurements": {
+          "assistant_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "assistant_records": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "bashExecution_field_json_bytes": {
+            "max": 775,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 864
+          },
+          "bashExecution_records": {
+            "max": 1,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 2
+          },
+          "body_field_json_bytes": {
+            "max": 26241,
+            "min": 29,
+            "n": 430,
+            "p50": 454,
+            "p90": 5539,
+            "sum": 878284
+          },
+          "body_records": {
+            "max": 3,
+            "min": 1,
+            "n": 430,
+            "p50": 1,
+            "p90": 1,
+            "sum": 446
+          },
+          "branchSummary_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "branchSummary_records": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "compactionSummary_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "compactionSummary_records": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "custom_field_json_bytes": {
+            "max": 3898,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 46775
+          },
+          "custom_records": {
+            "max": 2,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 14
+          },
+          "image_data_bytes_in_body": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "repeat_toolResult_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "repeat_toolResult_records": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "resolved_prompt_text_bytes": {
+            "max": 25630,
+            "min": 4518,
+            "n": 294,
+            "p50": 11836,
+            "p90": 16553,
+            "sum": 3771956
+          },
+          "resolved_section_addendum_text_bytes": {
+            "max": 4585,
+            "min": 0,
+            "n": 294,
+            "p50": 0,
+            "p90": 0,
+            "sum": 58264
+          },
+          "resolved_section_cwd_text_bytes": {
+            "max": 69,
+            "min": 32,
+            "n": 294,
+            "p50": 37,
+            "p90": 42,
+            "sum": 11226
+          },
+          "resolved_section_docs_text_bytes": {
+            "max": 1409,
+            "min": 0,
+            "n": 294,
+            "p50": 1320,
+            "p90": 1409,
+            "sum": 312977
+          },
+          "resolved_section_other_text_bytes": {
+            "max": 948,
+            "min": 0,
+            "n": 294,
+            "p50": 0,
+            "p90": 0,
+            "sum": 2844
+          },
+          "resolved_section_preamble_text_bytes": {
+            "max": 8539,
+            "min": 126,
+            "n": 294,
+            "p50": 169,
+            "p90": 7531,
+            "sum": 407923
+          },
+          "resolved_section_project_context_text_bytes": {
+            "max": 13715,
+            "min": 0,
+            "n": 294,
+            "p50": 3264,
+            "p90": 6262,
+            "sum": 820456
+          },
+          "resolved_section_rules_text_bytes": {
+            "max": 1741,
+            "min": 0,
+            "n": 294,
+            "p50": 1379,
+            "p90": 1629,
+            "sum": 349777
+          },
+          "resolved_section_skills_text_bytes": {
+            "max": 8369,
+            "min": 0,
+            "n": 294,
+            "p50": 6682,
+            "p90": 7408,
+            "sum": 1542656
+          },
+          "resolved_section_tools_text_bytes": {
+            "max": 1603,
+            "min": 0,
+            "n": 294,
+            "p50": 1047,
+            "p90": 1452,
+            "sum": 262973
+          },
+          "resolved_tool_declaration_json_bytes": {
+            "max": 44888,
+            "min": 3585,
+            "n": 294,
+            "p50": 10459,
+            "p90": 24858,
+            "sum": 3964919
+          },
+          "resolved_tool_declarations": {
+            "max": 17,
+            "min": 6,
+            "n": 294,
+            "p50": 8,
+            "p90": 13,
+            "sum": 2762
+          },
+          "system_records": {
+            "max": 2,
+            "min": 1,
+            "n": 294,
+            "p50": 1,
+            "p90": 1,
+            "sum": 298
+          },
+          "toolResult_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "toolResult_records": {
+            "max": 0,
+            "min": 0,
+            "n": 430,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "user_field_json_bytes": {
+            "max": 22343,
+            "min": 29,
+            "n": 430,
+            "p50": 435,
+            "p90": 5504,
+            "sum": 830645
+          },
+          "user_records": {
+            "max": 1,
+            "min": 1,
+            "n": 430,
+            "p50": 1,
+            "p90": 1,
+            "sum": 430
+          }
+        }
+      },
+      "1-9": {
+        "counts": {
+          "assistant_anchors": 3092,
+          "measured": 3092,
+          "with_assistant": 3071,
+          "with_bashExecution": 18,
+          "with_branchSummary": 0,
+          "with_compactionSummary": 0,
+          "with_custom": 168,
+          "with_image_data": 33,
+          "with_repeated_toolResult": 103,
+          "with_system_projection": 2196,
+          "with_toolResult": 2978,
+          "with_user": 3092
+        },
+        "measurements": {
+          "assistant_field_json_bytes": {
+            "max": 95349,
+            "min": 0,
+            "n": 3092,
+            "p50": 5859,
+            "p90": 24076,
+            "sum": 30455304
+          },
+          "assistant_records": {
+            "max": 9,
+            "min": 0,
+            "n": 3092,
+            "p50": 5,
+            "p90": 8,
+            "sum": 14609
+          },
+          "bashExecution_field_json_bytes": {
+            "max": 1101,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 7120
+          },
+          "bashExecution_records": {
+            "max": 7,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 52
+          },
+          "body_field_json_bytes": {
+            "max": 847661,
+            "min": 29,
+            "n": 3092,
+            "p50": 68487,
+            "p90": 214567,
+            "sum": 292351580
+          },
+          "body_records": {
+            "max": 66,
+            "min": 1,
+            "n": 3092,
+            "p50": 15,
+            "p90": 32,
+            "sum": 51417
+          },
+          "branchSummary_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "branchSummary_records": {
+            "max": 0,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "compactionSummary_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "compactionSummary_records": {
+            "max": 0,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "custom_field_json_bytes": {
+            "max": 23611,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 720239
+          },
+          "custom_records": {
+            "max": 4,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 194
+          },
+          "image_data_bytes_in_body": {
+            "max": 285952,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 4048504
+          },
+          "repeat_toolResult_field_json_bytes": {
+            "max": 33256,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 279303
+          },
+          "repeat_toolResult_records": {
+            "max": 4,
+            "min": 0,
+            "n": 3092,
+            "p50": 0,
+            "p90": 0,
+            "sum": 148
+          },
+          "resolved_prompt_text_bytes": {
+            "max": 25630,
+            "min": 4518,
+            "n": 2196,
+            "p50": 11824,
+            "p90": 16555,
+            "sum": 28191166
+          },
+          "resolved_section_addendum_text_bytes": {
+            "max": 4585,
+            "min": 0,
+            "n": 2196,
+            "p50": 0,
+            "p90": 0,
+            "sum": 504452
+          },
+          "resolved_section_cwd_text_bytes": {
+            "max": 69,
+            "min": 32,
+            "n": 2196,
+            "p50": 37,
+            "p90": 42,
+            "sum": 84020
+          },
+          "resolved_section_docs_text_bytes": {
+            "max": 1409,
+            "min": 0,
+            "n": 2196,
+            "p50": 1320,
+            "p90": 1409,
+            "sum": 2296056
+          },
+          "resolved_section_other_text_bytes": {
+            "max": 948,
+            "min": 0,
+            "n": 2196,
+            "p50": 0,
+            "p90": 0,
+            "sum": 22752
+          },
+          "resolved_section_preamble_text_bytes": {
+            "max": 8539,
+            "min": 126,
+            "n": 2196,
+            "p50": 169,
+            "p90": 7577,
+            "sum": 3310687
+          },
+          "resolved_section_project_context_text_bytes": {
+            "max": 13715,
+            "min": 0,
+            "n": 2196,
+            "p50": 3523,
+            "p90": 6262,
+            "sum": 6265322
+          },
+          "resolved_section_rules_text_bytes": {
+            "max": 1741,
+            "min": 0,
+            "n": 2196,
+            "p50": 1379,
+            "p90": 1629,
+            "sum": 2535778
+          },
+          "resolved_section_skills_text_bytes": {
+            "max": 8063,
+            "min": 0,
+            "n": 2196,
+            "p50": 6682,
+            "p90": 7408,
+            "sum": 11164798
+          },
+          "resolved_section_tools_text_bytes": {
+            "max": 1856,
+            "min": 0,
+            "n": 2196,
+            "p50": 1047,
+            "p90": 1452,
+            "sum": 1986163
+          },
+          "resolved_tool_declaration_json_bytes": {
+            "max": 44888,
+            "min": 3585,
+            "n": 2196,
+            "p50": 10459,
+            "p90": 24858,
+            "sum": 30348233
+          },
+          "resolved_tool_declarations": {
+            "max": 18,
+            "min": 6,
+            "n": 2196,
+            "p50": 8,
+            "p90": 13,
+            "sum": 21286
+          },
+          "system_records": {
+            "max": 3,
+            "min": 1,
+            "n": 2196,
+            "p50": 1,
+            "p90": 2,
+            "sum": 2485
+          },
+          "toolResult_field_json_bytes": {
+            "max": 803816,
+            "min": 0,
+            "n": 3092,
+            "p50": 56677,
+            "p90": 191836,
+            "sum": 253696704
+          },
+          "toolResult_records": {
+            "max": 56,
+            "min": 0,
+            "n": 3092,
+            "p50": 8,
+            "p90": 23,
+            "sum": 32232
+          },
+          "user_field_json_bytes": {
+            "max": 78914,
+            "min": 29,
+            "n": 3092,
+            "p50": 1014,
+            "p90": 5975,
+            "sum": 7472213
+          },
+          "user_records": {
+            "max": 10,
+            "min": 1,
+            "n": 3092,
+            "p50": 1,
+            "p90": 2,
+            "sum": 4330
+          }
+        }
+      },
+      "10-49": {
+        "counts": {
+          "assistant_anchors": 7308,
+          "measured": 7308,
+          "with_assistant": 7308,
+          "with_bashExecution": 31,
+          "with_branchSummary": 0,
+          "with_compactionSummary": 383,
+          "with_custom": 1645,
+          "with_image_data": 254,
+          "with_repeated_toolResult": 3465,
+          "with_system_projection": 5894,
+          "with_toolResult": 7301,
+          "with_user": 7305
+        },
+        "measurements": {
+          "assistant_field_json_bytes": {
+            "max": 498971,
+            "min": 20,
+            "n": 7308,
+            "p50": 91189,
+            "p90": 222731,
+            "sum": 803775638
+          },
+          "assistant_records": {
+            "max": 49,
+            "min": 2,
+            "n": 7308,
+            "p50": 24,
+            "p90": 43,
+            "sum": 188974
+          },
+          "bashExecution_field_json_bytes": {
+            "max": 1157,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 0,
+            "sum": 12171
+          },
+          "bashExecution_records": {
+            "max": 1,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 0,
+            "sum": 31
+          },
+          "body_field_json_bytes": {
+            "max": 4493015,
+            "min": 359,
+            "n": 7308,
+            "p50": 337472,
+            "p90": 651535,
+            "sum": 2774555591
+          },
+          "body_records": {
+            "max": 259,
+            "min": 5,
+            "n": 7308,
+            "p50": 71,
+            "p90": 119,
+            "sum": 548953
+          },
+          "branchSummary_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "branchSummary_records": {
+            "max": 0,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "compactionSummary_field_json_bytes": {
+            "max": 28296,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 0,
+            "sum": 3099789
+          },
+          "compactionSummary_records": {
+            "max": 1,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 0,
+            "sum": 383
+          },
+          "custom_field_json_bytes": {
+            "max": 26297,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 4062,
+            "sum": 9553226
+          },
+          "custom_records": {
+            "max": 11,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 2,
+            "sum": 4013
+          },
+          "image_data_bytes_in_body": {
+            "max": 3820756,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 0,
+            "sum": 67901816
+          },
+          "repeat_toolResult_field_json_bytes": {
+            "max": 81369,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 3805,
+            "sum": 13811365
+          },
+          "repeat_toolResult_records": {
+            "max": 19,
+            "min": 0,
+            "n": 7308,
+            "p50": 0,
+            "p90": 4,
+            "sum": 10765
+          },
+          "resolved_prompt_text_bytes": {
+            "max": 25630,
+            "min": 4518,
+            "n": 5894,
+            "p50": 11888,
+            "p90": 16654,
+            "sum": 76955915
+          },
+          "resolved_section_addendum_text_bytes": {
+            "max": 4585,
+            "min": 0,
+            "n": 5894,
+            "p50": 0,
+            "p90": 0,
+            "sum": 721807
+          },
+          "resolved_section_cwd_text_bytes": {
+            "max": 69,
+            "min": 32,
+            "n": 5894,
+            "p50": 37,
+            "p90": 42,
+            "sum": 221420
+          },
+          "resolved_section_docs_text_bytes": {
+            "max": 1409,
+            "min": 0,
+            "n": 5894,
+            "p50": 1320,
+            "p90": 1409,
+            "sum": 6219004
+          },
+          "resolved_section_other_text_bytes": {
+            "max": 948,
+            "min": 0,
+            "n": 5894,
+            "p50": 0,
+            "p90": 0,
+            "sum": 85320
+          },
+          "resolved_section_preamble_text_bytes": {
+            "max": 8539,
+            "min": 126,
+            "n": 5894,
+            "p50": 169,
+            "p90": 7580,
+            "sum": 8971105
+          },
+          "resolved_section_project_context_text_bytes": {
+            "max": 13715,
+            "min": 0,
+            "n": 5894,
+            "p50": 3523,
+            "p90": 5890,
+            "sum": 16270718
+          },
+          "resolved_section_rules_text_bytes": {
+            "max": 1741,
+            "min": 0,
+            "n": 5894,
+            "p50": 1379,
+            "p90": 1741,
+            "sum": 7096627
+          },
+          "resolved_section_skills_text_bytes": {
+            "max": 8063,
+            "min": 0,
+            "n": 5894,
+            "p50": 6682,
+            "p90": 7408,
+            "sum": 31406646
+          },
+          "resolved_section_tools_text_bytes": {
+            "max": 1856,
+            "min": 0,
+            "n": 5894,
+            "p50": 1112,
+            "p90": 1603,
+            "sum": 5906086
+          },
+          "resolved_tool_declaration_json_bytes": {
+            "max": 45243,
+            "min": 3585,
+            "n": 5894,
+            "p50": 10488,
+            "p90": 42137,
+            "sum": 94461533
+          },
+          "resolved_tool_declarations": {
+            "max": 18,
+            "min": 6,
+            "n": 5894,
+            "p50": 10,
+            "p90": 14,
+            "sum": 62431
+          },
+          "system_records": {
+            "max": 6,
+            "min": 1,
+            "n": 5894,
+            "p50": 1,
+            "p90": 3,
+            "sum": 8767
+          },
+          "toolResult_field_json_bytes": {
+            "max": 4049150,
+            "min": 0,
+            "n": 7308,
+            "p50": 226512,
+            "p90": 468590,
+            "sum": 1929098527
+          },
+          "toolResult_records": {
+            "max": 214,
+            "min": 0,
+            "n": 7308,
+            "p50": 43,
+            "p90": 76,
+            "sum": 335494
+          },
+          "user_field_json_bytes": {
+            "max": 78995,
+            "min": 0,
+            "n": 7308,
+            "p50": 2538,
+            "p90": 9226,
+            "sum": 29016240
+          },
+          "user_records": {
+            "max": 21,
+            "min": 0,
+            "n": 7308,
+            "p50": 2,
+            "p90": 6,
+            "sum": 20058
+          }
+        }
+      },
+      "50+": {
+        "counts": {
+          "assistant_anchors": 9045,
+          "measured": 9045,
+          "with_assistant": 9045,
+          "with_bashExecution": 81,
+          "with_branchSummary": 0,
+          "with_compactionSummary": 4711,
+          "with_custom": 4103,
+          "with_image_data": 363,
+          "with_repeated_toolResult": 8191,
+          "with_system_projection": 8067,
+          "with_toolResult": 9045,
+          "with_user": 8903
+        },
+        "measurements": {
+          "assistant_field_json_bytes": {
+            "max": 1837767,
+            "min": 27004,
+            "n": 9045,
+            "p50": 328754,
+            "p90": 735634,
+            "sum": 3525943886
+          },
+          "assistant_records": {
+            "max": 270,
+            "min": 3,
+            "n": 9045,
+            "p50": 64,
+            "p90": 124,
+            "sum": 663035
+          },
+          "bashExecution_field_json_bytes": {
+            "max": 4063,
+            "min": 0,
+            "n": 9045,
+            "p50": 0,
+            "p90": 0,
+            "sum": 274753
+          },
+          "bashExecution_records": {
+            "max": 4,
+            "min": 0,
+            "n": 9045,
+            "p50": 0,
+            "p90": 0,
+            "sum": 160
+          },
+          "body_field_json_bytes": {
+            "max": 7107598,
+            "min": 63780,
+            "n": 9045,
+            "p50": 738718,
+            "p90": 1280443,
+            "sum": 7265115355
+          },
+          "body_records": {
+            "max": 595,
+            "min": 11,
+            "n": 9045,
+            "p50": 166,
+            "p90": 297,
+            "sum": 1639062
+          },
+          "branchSummary_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 9045,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "branchSummary_records": {
+            "max": 0,
+            "min": 0,
+            "n": 9045,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "compactionSummary_field_json_bytes": {
+            "max": 68928,
+            "min": 0,
+            "n": 9045,
+            "p50": 4379,
+            "p90": 37151,
+            "sum": 105456359
+          },
+          "compactionSummary_records": {
+            "max": 1,
+            "min": 0,
+            "n": 9045,
+            "p50": 1,
+            "p90": 1,
+            "sum": 4711
+          },
+          "custom_field_json_bytes": {
+            "max": 69657,
+            "min": 0,
+            "n": 9045,
+            "p50": 0,
+            "p90": 12965,
+            "sum": 44267172
+          },
+          "custom_records": {
+            "max": 38,
+            "min": 0,
+            "n": 9045,
+            "p50": 0,
+            "p90": 10,
+            "sum": 27982
+          },
+          "image_data_bytes_in_body": {
+            "max": 5120124,
+            "min": 0,
+            "n": 9045,
+            "p50": 0,
+            "p90": 0,
+            "sum": 361817120
+          },
+          "repeat_toolResult_field_json_bytes": {
+            "max": 80885,
+            "min": 0,
+            "n": 9045,
+            "p50": 733,
+            "p90": 12290,
+            "sum": 41644227
+          },
+          "repeat_toolResult_records": {
+            "max": 66,
+            "min": 0,
+            "n": 9045,
+            "p50": 5,
+            "p90": 17,
+            "sum": 67404
+          },
+          "resolved_prompt_text_bytes": {
+            "max": 25630,
+            "min": 7001,
+            "n": 8067,
+            "p50": 14470,
+            "p90": 16969,
+            "sum": 109000845
+          },
+          "resolved_section_addendum_text_bytes": {
+            "max": 4330,
+            "min": 0,
+            "n": 8067,
+            "p50": 0,
+            "p90": 0,
+            "sum": 255218
+          },
+          "resolved_section_cwd_text_bytes": {
+            "max": 43,
+            "min": 32,
+            "n": 8067,
+            "p50": 37,
+            "p90": 38,
+            "sum": 297931
+          },
+          "resolved_section_docs_text_bytes": {
+            "max": 1409,
+            "min": 0,
+            "n": 8067,
+            "p50": 1320,
+            "p90": 1409,
+            "sum": 9463631
+          },
+          "resolved_section_other_text_bytes": {
+            "max": 948,
+            "min": 0,
+            "n": 8067,
+            "p50": 0,
+            "p90": 0,
+            "sum": 87216
+          },
+          "resolved_section_preamble_text_bytes": {
+            "max": 7622,
+            "min": 126,
+            "n": 8067,
+            "p50": 169,
+            "p90": 169,
+            "sum": 6695538
+          },
+          "resolved_section_project_context_text_bytes": {
+            "max": 13715,
+            "min": 0,
+            "n": 8067,
+            "p50": 3523,
+            "p90": 4933,
+            "sum": 21014396
+          },
+          "resolved_section_rules_text_bytes": {
+            "max": 1741,
+            "min": 0,
+            "n": 8067,
+            "p50": 1629,
+            "p90": 1741,
+            "sum": 11516063
+          },
+          "resolved_section_skills_text_bytes": {
+            "max": 7999,
+            "min": 0,
+            "n": 8067,
+            "p50": 6682,
+            "p90": 7408,
+            "sum": 49374141
+          },
+          "resolved_section_tools_text_bytes": {
+            "max": 1814,
+            "min": 0,
+            "n": 8067,
+            "p50": 1295,
+            "p90": 1705,
+            "sum": 10212407
+          },
+          "resolved_tool_declaration_json_bytes": {
+            "max": 45429,
+            "min": 3761,
+            "n": 8067,
+            "p50": 20216,
+            "p90": 43209,
+            "sum": 187697295
+          },
+          "resolved_tool_declarations": {
+            "max": 18,
+            "min": 6,
+            "n": 8067,
+            "p50": 13,
+            "p90": 16,
+            "sum": 100324
+          },
+          "system_records": {
+            "max": 7,
+            "min": 1,
+            "n": 8067,
+            "p50": 1,
+            "p90": 3,
+            "sum": 13704
+          },
+          "toolResult_field_json_bytes": {
+            "max": 6469265,
+            "min": 8479,
+            "n": 9045,
+            "p50": 347215,
+            "p90": 597621,
+            "sum": 3539415883
+          },
+          "toolResult_records": {
+            "max": 309,
+            "min": 6,
+            "n": 9045,
+            "p50": 92,
+            "p90": 160,
+            "sum": 897286
+          },
+          "user_field_json_bytes": {
+            "max": 190337,
+            "min": 0,
+            "n": 9045,
+            "p50": 1728,
+            "p90": 13425,
+            "sum": 49757302
+          },
+          "user_records": {
+            "max": 33,
+            "min": 0,
+            "n": 9045,
+            "p50": 4,
+            "p90": 11,
+            "sum": 45888
+          }
+        }
+      },
+      "all": {
+        "counts": {
+          "assistant_anchors": 19875,
+          "measured": 19875,
+          "with_assistant": 19424,
+          "with_bashExecution": 132,
+          "with_branchSummary": 0,
+          "with_compactionSummary": 5094,
+          "with_custom": 5929,
+          "with_image_data": 650,
+          "with_repeated_toolResult": 11759,
+          "with_system_projection": 16451,
+          "with_toolResult": 19324,
+          "with_user": 19730
+        },
+        "measurements": {
+          "assistant_field_json_bytes": {
+            "max": 1837767,
+            "min": 0,
+            "n": 19875,
+            "p50": 143432,
+            "p90": 547680,
+            "sum": 4360174828
+          },
+          "assistant_records": {
+            "max": 270,
+            "min": 0,
+            "n": 19875,
+            "p50": 34,
+            "p90": 93,
+            "sum": 866618
+          },
+          "bashExecution_field_json_bytes": {
+            "max": 4063,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 0,
+            "sum": 294908
+          },
+          "bashExecution_records": {
+            "max": 7,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 0,
+            "sum": 245
+          },
+          "body_field_json_bytes": {
+            "max": 7107598,
+            "min": 29,
+            "n": 19875,
+            "p50": 424607,
+            "p90": 1071441,
+            "sum": 10332900810
+          },
+          "body_records": {
+            "max": 595,
+            "min": 1,
+            "n": 19875,
+            "p50": 93,
+            "p90": 233,
+            "sum": 2239878
+          },
+          "branchSummary_field_json_bytes": {
+            "max": 0,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "branchSummary_records": {
+            "max": 0,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 0,
+            "sum": 0
+          },
+          "compactionSummary_field_json_bytes": {
+            "max": 68928,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 21608,
+            "sum": 108556148
+          },
+          "compactionSummary_records": {
+            "max": 1,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 1,
+            "sum": 5094
+          },
+          "custom_field_json_bytes": {
+            "max": 69657,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 7910,
+            "sum": 54587412
+          },
+          "custom_records": {
+            "max": 38,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 4,
+            "sum": 32203
+          },
+          "image_data_bytes_in_body": {
+            "max": 5120124,
+            "min": 0,
+            "n": 19875,
+            "p50": 0,
+            "p90": 0,
+            "sum": 433767440
+          },
+          "repeat_toolResult_field_json_bytes": {
+            "max": 81369,
+            "min": 0,
+            "n": 19875,
+            "p50": 144,
+            "p90": 8028,
+            "sum": 55734895
+          },
+          "repeat_toolResult_records": {
+            "max": 66,
+            "min": 0,
+            "n": 19875,
+            "p50": 1,
+            "p90": 11,
+            "sum": 78317
+          },
+          "resolved_prompt_text_bytes": {
+            "max": 25630,
+            "min": 4518,
+            "n": 16451,
+            "p50": 12141,
+            "p90": 16865,
+            "sum": 217919882
+          },
+          "resolved_section_addendum_text_bytes": {
+            "max": 4585,
+            "min": 0,
+            "n": 16451,
+            "p50": 0,
+            "p90": 0,
+            "sum": 1539741
+          },
+          "resolved_section_cwd_text_bytes": {
+            "max": 69,
+            "min": 32,
+            "n": 16451,
+            "p50": 37,
+            "p90": 38,
+            "sum": 614597
+          },
+          "resolved_section_docs_text_bytes": {
+            "max": 1409,
+            "min": 0,
+            "n": 16451,
+            "p50": 1320,
+            "p90": 1409,
+            "sum": 18291668
+          },
+          "resolved_section_other_text_bytes": {
+            "max": 948,
+            "min": 0,
+            "n": 16451,
+            "p50": 0,
+            "p90": 0,
+            "sum": 198132
+          },
+          "resolved_section_preamble_text_bytes": {
+            "max": 8539,
+            "min": 126,
+            "n": 16451,
+            "p50": 169,
+            "p90": 7531,
+            "sum": 19385253
+          },
+          "resolved_section_project_context_text_bytes": {
+            "max": 13715,
+            "min": 0,
+            "n": 16451,
+            "p50": 3523,
+            "p90": 5850,
+            "sum": 44370892
+          },
+          "resolved_section_rules_text_bytes": {
+            "max": 1741,
+            "min": 0,
+            "n": 16451,
+            "p50": 1580,
+            "p90": 1741,
+            "sum": 21498245
+          },
+          "resolved_section_skills_text_bytes": {
+            "max": 8369,
+            "min": 0,
+            "n": 16451,
+            "p50": 6682,
+            "p90": 7408,
+            "sum": 93488241
+          },
+          "resolved_section_tools_text_bytes": {
+            "max": 1856,
+            "min": 0,
+            "n": 16451,
+            "p50": 1221,
+            "p90": 1705,
+            "sum": 18367629
+          },
+          "resolved_tool_declaration_json_bytes": {
+            "max": 45429,
+            "min": 3585,
+            "n": 16451,
+            "p50": 14851,
+            "p90": 42492,
+            "sum": 316471980
+          },
+          "resolved_tool_declarations": {
+            "max": 18,
+            "min": 6,
+            "n": 16451,
+            "p50": 12,
+            "p90": 15,
+            "sum": 186803
+          },
+          "system_records": {
+            "max": 7,
+            "min": 1,
+            "n": 16451,
+            "p50": 1,
+            "p90": 3,
+            "sum": 25254
+          },
+          "toolResult_field_json_bytes": {
+            "max": 6469265,
+            "min": 0,
+            "n": 19875,
+            "p50": 242838,
+            "p90": 534863,
+            "sum": 5722211114
+          },
+          "toolResult_records": {
+            "max": 309,
+            "min": 0,
+            "n": 19875,
+            "p50": 54,
+            "p90": 131,
+            "sum": 1265012
+          },
+          "user_field_json_bytes": {
+            "max": 190337,
+            "min": 0,
+            "n": 19875,
+            "p50": 1787,
+            "p90": 9900,
+            "sum": 87076400
+          },
+          "user_records": {
+            "max": 33,
+            "min": 0,
+            "n": 19875,
+            "p50": 2,
+            "p90": 8,
+            "sum": 70706
+          }
+        }
+      }
+    },
+    "compaction_pairs": {
+      "counts": {
+        "body_size_decreased": 107,
+        "fromHook_true": 0,
+        "measured_pairs": 107,
+        "records": 107,
+        "with_system_checkpoint": 83
+      },
+      "measurements": {
+        "after_body_field_json_bytes": {
+          "max": 5319641,
+          "min": 30382,
+          "n": 107,
+          "p50": 182915,
+          "p90": 422512,
+          "sum": 28285534
+        },
+        "after_body_records": {
+          "max": 128,
+          "min": 5,
+          "n": 107,
+          "p50": 43,
+          "p90": 76,
+          "sum": 5135
+        },
+        "after_minus_before_body_field_json_bytes": {
+          "max": -9045,
+          "min": -1791594,
+          "n": 107,
+          "p50": -752546,
+          "p90": -130359,
+          "sum": -74143303
+        },
+        "after_minus_before_body_records": {
+          "max": -11,
+          "min": -386,
+          "n": 107,
+          "p50": -140,
+          "p90": -33,
+          "sum": -15534
+        },
+        "after_minus_before_toolResult_field_json_bytes": {
+          "max": -1317,
+          "min": -1309785,
+          "n": 107,
+          "p50": -378086,
+          "p90": -82503,
+          "sum": -41102401
+        },
+        "after_toolResult_field_json_bytes": {
+          "max": 5159480,
+          "min": 149,
+          "n": 107,
+          "p50": 52110,
+          "p90": 74729,
+          "sum": 10977397
+        },
+        "before_body_field_json_bytes": {
+          "max": 7111235,
+          "min": 130312,
+          "n": 107,
+          "p50": 915769,
+          "p90": 1468610,
+          "sum": 102428837
+        },
+        "before_body_records": {
+          "max": 510,
+          "min": 27,
+          "n": 107,
+          "p50": 190,
+          "p90": 311,
+          "sum": 20669
+        },
+        "before_toolResult_field_json_bytes": {
+          "max": 6469265,
+          "min": 48319,
+          "n": 107,
+          "p50": 428331,
+          "p90": 688630,
+          "sum": 52079798
+        }
+      }
+    }
+  },
+  "control_flow": {
+    "assistant_transitions_by_user_presence": {
+      "no_prior_assistant": {
+        "(none) → aborted": 6,
+        "(none) → error": 39,
+        "(none) → stop": 44,
+        "(none) → toolUse": 341
+      },
+      "with_user": {
+        "aborted → aborted": 3,
+        "aborted → error": 9,
+        "aborted → stop": 3,
+        "aborted → toolUse": 26,
+        "error → aborted": 5,
+        "error → error": 93,
+        "error → stop": 15,
+        "error → toolUse": 142,
+        "stop → aborted": 18,
+        "stop → error": 33,
+        "stop → stop": 375,
+        "stop → toolUse": 815,
+        "toolUse → aborted": 6,
+        "toolUse → error": 4,
+        "toolUse → stop": 13,
+        "toolUse → toolUse": 88
+      },
+      "without_user": {
+        "aborted → toolUse": 1,
+        "error → aborted": 8,
+        "error → error": 439,
+        "error → stop": 17,
+        "error → toolUse": 120,
+        "stop → error": 18,
+        "stop → stop": 15,
+        "stop → toolUse": 105,
+        "toolUse → aborted": 17,
+        "toolUse → error": 254,
+        "toolUse → stop": 1261,
+        "toolUse → toolUse": 15542
+      }
+    },
+    "last_dialogue_role_on_last_appended_path": {
+      "(none)": 1,
+      "assistant/aborted": 2,
+      "assistant/error": 38,
+      "assistant/stop": 375,
+      "assistant/toolUse": 1,
+      "user": 2
+    },
+    "per_session_full_tree": {
+      "assistant": {
+        "max": 605,
+        "min": 0,
+        "n": 419,
+        "p50": 20,
+        "p90": 124,
+        "sum": 19875
+      },
+      "assistant_totalTokens": {
+        "max": 83771068,
+        "min": 0,
+        "n": 419,
+        "p50": 727524,
+        "p90": 13844792,
+        "sum": 2000678492
+      },
+      "toolCall_slots": {
+        "max": 834,
+        "min": 0,
+        "n": 419,
+        "p50": 36,
+        "p90": 180,
+        "sum": 28419
+      },
+      "toolResult": {
+        "max": 834,
+        "min": 0,
+        "n": 419,
+        "p50": 36,
+        "p90": 180,
+        "sum": 28357
+      }
+    },
+    "physical_last_entry": {
+      "assistant/aborted": 1,
+      "assistant/error": 33,
+      "assistant/stop": 256,
+      "assistant/toolUse": 1,
+      "bashExecution": 48,
+      "compaction": 2,
+      "context_edit": 1,
+      "custom": 62,
+      "custom_message": 3,
+      "model_change": 7,
+      "session_info": 3,
+      "user": 2
+    }
+  },
+  "evidence": {
+    "compaction_decreased": {
+      "after_body_field_json_bytes": 164793,
+      "anchor": {
+        "entry": "3747a9f9",
+        "line": 126,
+        "session": "01a0b9fa-ea86-7671-a4d0-ae1567479624"
+      },
+      "before_body_field_json_bytes": 320122,
+      "first_kept": {
+        "entry": "5ed9a0ca",
+        "line": 55,
+        "session": "01a0b9fa-ea86-7671-a4d0-ae1567479624"
+      }
+    },
+    "largest_repeat_prefix": {
+      "anchor": {
+        "entry": "c365fee7",
+        "line": 196,
+        "session": "01a1a58b-7d7a-74b1-b32f-20f416169c9c"
+      },
+      "example_body_field_json_bytes": 29285,
+      "example_result_pair": [
+        {
+          "entry": "50fa27e7",
+          "line": 36,
+          "session": "01a1a58b-7d7a-74b1-b32f-20f416169c9c"
+        },
+        {
+          "entry": "1fe6d299",
+          "line": 159,
+          "session": "01a1a58b-7d7a-74b1-b32f-20f416169c9c"
+        }
+      ],
+      "repeat_body_field_json_bytes": 81369,
+      "toolResult_field_json_bytes": 750060
+    }
+  },
+  "llm_api": {
+    "by_api": {
+      "openai-codex-responses": {
+        "cost_total_fields_present": 10496,
+        "counts": {
+          "assistant_records": 10496,
+          "cacheRead": 871950848,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 45827323,
+          "output": 5679155,
+          "reasoning": 1714239,
+          "reasoning_present": 9890,
+          "stop_aborted": 34,
+          "stop_error": 572,
+          "stop_stop": 989,
+          "stop_toolUse": 8901,
+          "totalTokens": 923457326,
+          "zero_total": 606
+        },
+        "duration_ms_when_present": {
+          "max": 489961,
+          "min": 1,
+          "n": 3135,
+          "p50": 13253,
+          "p90": 61827
+        },
+        "reported_cost_total_sum": 424.882852
+      },
+      "openai-completions": {
+        "cost_total_fields_present": 1051,
+        "counts": {
+          "assistant_records": 1051,
+          "cacheRead": 71745536,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 4507541,
+          "output": 491405,
+          "reasoning": 87662,
+          "reasoning_present": 963,
+          "stop_aborted": 4,
+          "stop_error": 84,
+          "stop_stop": 160,
+          "stop_toolUse": 803,
+          "totalTokens": 76744482,
+          "zero_total": 88
+        },
+        "duration_ms_when_present": {
+          "max": 388,
+          "min": 116,
+          "n": 5,
+          "p50": 329,
+          "p90": 388
+        },
+        "reported_cost_total_sum": 0.050631
+      },
+      "openai-responses": {
+        "cost_total_fields_present": 8328,
+        "counts": {
+          "assistant_records": 8328,
+          "cacheRead": 968696192,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 25939964,
+          "output": 5840528,
+          "reasoning": 2079318,
+          "reasoning_present": 8070,
+          "stop_aborted": 25,
+          "stop_error": 233,
+          "stop_stop": 594,
+          "stop_toolUse": 7476,
+          "totalTokens": 1000476684,
+          "zero_total": 258
+        },
+        "duration_ms_when_present": {
+          "max": 853463,
+          "min": 1,
+          "n": 6005,
+          "p50": 13152,
+          "p90": 43077
+        },
+        "reported_cost_total_sum": 187.658203
+      }
+    },
+    "by_api_provider_model": {
+      "openai-codex-responses/openai-codex/gpt-5.3-codex-spark": {
+        "cost_total_fields_present": 1,
+        "counts": {
+          "assistant_records": 1,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 1,
+          "totalTokens": 0,
+          "zero_total": 1
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-codex-responses/openai-codex/gpt-5.6-luna": {
+        "cost_total_fields_present": 119,
+        "counts": {
+          "assistant_records": 119,
+          "cacheRead": 2857472,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 427560,
+          "output": 30859,
+          "reasoning": 16457,
+          "reasoning_present": 106,
+          "stop_aborted": 1,
+          "stop_error": 12,
+          "stop_stop": 33,
+          "stop_toolUse": 73,
+          "totalTokens": 3315891,
+          "zero_total": 13
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.065668
+      },
+      "openai-codex-responses/openai-codex/gpt-5.6-sol": {
+        "cost_total_fields_present": 993,
+        "counts": {
+          "assistant_records": 993,
+          "cacheRead": 98369408,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 5504595,
+          "output": 520982,
+          "reasoning": 206760,
+          "reasoning_present": 963,
+          "stop_aborted": 3,
+          "stop_error": 27,
+          "stop_stop": 160,
+          "stop_toolUse": 803,
+          "totalTokens": 104394985,
+          "zero_total": 30
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 4.281364
+      },
+      "openai-codex-responses/openai-codex/gpt-6-astra": {
+        "cost_total_fields_present": 3766,
+        "counts": {
+          "assistant_records": 3766,
+          "cacheRead": 305139200,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 22020629,
+          "output": 1827490,
+          "reasoning": 339077,
+          "reasoning_present": 3539,
+          "stop_aborted": 13,
+          "stop_error": 214,
+          "stop_stop": 403,
+          "stop_toolUse": 3136,
+          "totalTokens": 328987319,
+          "zero_total": 227
+        },
+        "duration_ms_when_present": {
+          "max": 342114,
+          "min": 552,
+          "n": 302,
+          "p50": 8203,
+          "p90": 32713
+        },
+        "reported_cost_total_sum": 325.356378
+      },
+      "openai-codex-responses/openai-codex/gpt-6-luna": {
+        "cost_total_fields_present": 1220,
+        "counts": {
+          "assistant_records": 1220,
+          "cacheRead": 86351872,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 3984688,
+          "output": 450308,
+          "reasoning": 204458,
+          "reasoning_present": 1182,
+          "stop_aborted": 6,
+          "stop_error": 32,
+          "stop_stop": 154,
+          "stop_toolUse": 1028,
+          "totalTokens": 90786868,
+          "zero_total": 38
+        },
+        "duration_ms_when_present": {
+          "max": 26097,
+          "min": 47,
+          "n": 55,
+          "p50": 8063,
+          "p90": 15126
+        },
+        "reported_cost_total_sum": 0.730669
+      },
+      "openai-codex-responses/openai-codex/gpt-6-sol": {
+        "cost_total_fields_present": 219,
+        "counts": {
+          "assistant_records": 219,
+          "cacheRead": 16269568,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 658261,
+          "output": 89370,
+          "reasoning": 25088,
+          "reasoning_present": 215,
+          "stop_aborted": 2,
+          "stop_error": 2,
+          "stop_stop": 11,
+          "stop_toolUse": 204,
+          "totalTokens": 17017199,
+          "zero_total": 4
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 1.595548
+      },
+      "openai-codex-responses/openai-codex/gpt-6.1-sol": {
+        "cost_total_fields_present": 3934,
+        "counts": {
+          "assistant_records": 3934,
+          "cacheRead": 345381632,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 12336874,
+          "output": 2604445,
+          "reasoning": 886751,
+          "reasoning_present": 3642,
+          "stop_aborted": 8,
+          "stop_error": 284,
+          "stop_stop": 207,
+          "stop_toolUse": 3435,
+          "totalTokens": 360322951,
+          "zero_total": 292
+        },
+        "duration_ms_when_present": {
+          "max": 489961,
+          "min": 1,
+          "n": 2534,
+          "p50": 14953,
+          "p90": 67739
+        },
+        "reported_cost_total_sum": 85.256361
+      },
+      "openai-codex-responses/openai-codex/gpt-6.2-astra": {
+        "cost_total_fields_present": 44,
+        "counts": {
+          "assistant_records": 44,
+          "cacheRead": 2841728,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 171394,
+          "output": 20379,
+          "reasoning": 1945,
+          "reasoning_present": 44,
+          "stop_stop": 5,
+          "stop_toolUse": 39,
+          "totalTokens": 3033501,
+          "zero_total": 0
+        },
+        "duration_ms_when_present": {
+          "max": 109091,
+          "min": 3274,
+          "n": 44,
+          "p50": 10325,
+          "p90": 27453
+        },
+        "reported_cost_total_sum": 3.323003
+      },
+      "openai-codex-responses/openai-codex/gpt-6.2-sol": {
+        "cost_total_fields_present": 200,
+        "counts": {
+          "assistant_records": 200,
+          "cacheRead": 14739968,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 723322,
+          "output": 135322,
+          "reasoning": 33703,
+          "reasoning_present": 199,
+          "stop_aborted": 1,
+          "stop_stop": 16,
+          "stop_toolUse": 183,
+          "totalTokens": 15598612,
+          "zero_total": 1
+        },
+        "duration_ms_when_present": {
+          "max": 157828,
+          "min": 1126,
+          "n": 200,
+          "p50": 9986,
+          "p90": 36759
+        },
+        "reported_cost_total_sum": 4.273861
+      },
+      "openai-completions/ModelGate/GLM-5.2": {
+        "cost_total_fields_present": 9,
+        "counts": {
+          "assistant_records": 9,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 9,
+          "totalTokens": 0,
+          "zero_total": 9
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/ModelGate/glm-5.1": {
+        "cost_total_fields_present": 2,
+        "counts": {
+          "assistant_records": 2,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 2,
+          "totalTokens": 0,
+          "zero_total": 2
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/ModelGate/glm-5.3": {
+        "cost_total_fields_present": 9,
+        "counts": {
+          "assistant_records": 9,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 9,
+          "totalTokens": 0,
+          "zero_total": 9
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/ModelGate/glm-5.3-flash": {
+        "cost_total_fields_present": 4,
+        "counts": {
+          "assistant_records": 4,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 4,
+          "totalTokens": 0,
+          "zero_total": 4
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/qwen-token-plan-cn/deepseek-v4-flash": {
+        "cost_total_fields_present": 1,
+        "counts": {
+          "assistant_records": 1,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 1,
+          "totalTokens": 0,
+          "zero_total": 1
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/qwen-token-plan-cn/deepseek-v4-flash-0731": {
+        "cost_total_fields_present": 164,
+        "counts": {
+          "assistant_records": 164,
+          "cacheRead": 12230656,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 380000,
+          "output": 91985,
+          "reasoning": 44611,
+          "reasoning_present": 162,
+          "stop_error": 2,
+          "stop_stop": 18,
+          "stop_toolUse": 144,
+          "totalTokens": 12702641,
+          "zero_total": 2
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/qwen-token-plan-cn/deepseek-v4-pro-0813": {
+        "cost_total_fields_present": 5,
+        "counts": {
+          "assistant_records": 5,
+          "cacheRead": 57344,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 24182,
+          "output": 3233,
+          "reasoning": 1564,
+          "reasoning_present": 5,
+          "stop_stop": 2,
+          "stop_toolUse": 3,
+          "totalTokens": 84759,
+          "zero_total": 0
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/qwen-token-plan-cn/glm-5.2": {
+        "cost_total_fields_present": 7,
+        "counts": {
+          "assistant_records": 7,
+          "cacheRead": 39808,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 9699,
+          "output": 1399,
+          "reasoning": 373,
+          "reasoning_present": 7,
+          "stop_stop": 1,
+          "stop_toolUse": 6,
+          "totalTokens": 50906,
+          "zero_total": 0
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/qwen-token-plan-cn/kimi-k2.7-code": {
+        "cost_total_fields_present": 1,
+        "counts": {
+          "assistant_records": 1,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 1,
+          "totalTokens": 0,
+          "zero_total": 1
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/qwen-token-plan-cn/qwen3.8-max": {
+        "cost_total_fields_present": 9,
+        "counts": {
+          "assistant_records": 9,
+          "cacheRead": 154368,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 108067,
+          "output": 805,
+          "reasoning": 408,
+          "reasoning_present": 6,
+          "stop_error": 3,
+          "stop_stop": 1,
+          "stop_toolUse": 5,
+          "totalTokens": 263240,
+          "zero_total": 3
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/qwen-token-plan-individual/deepseek-v4-pro-0813": {
+        "cost_total_fields_present": 1,
+        "counts": {
+          "assistant_records": 1,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 1,
+          "totalTokens": 0,
+          "zero_total": 1
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/user/gpt-5.6-sol": {
+        "cost_total_fields_present": 204,
+        "counts": {
+          "assistant_records": 204,
+          "cacheRead": 6912512,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 697087,
+          "output": 157140,
+          "reasoning": 20947,
+          "reasoning_present": 181,
+          "stop_error": 23,
+          "stop_stop": 45,
+          "stop_toolUse": 136,
+          "totalTokens": 7766739,
+          "zero_total": 23
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/user/gpt-5.6-terra": {
+        "cost_total_fields_present": 8,
+        "counts": {
+          "assistant_records": 8,
+          "cacheRead": 79872,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 33743,
+          "output": 1035,
+          "reasoning": 414,
+          "reasoning_present": 8,
+          "stop_stop": 1,
+          "stop_toolUse": 7,
+          "totalTokens": 114650,
+          "zero_total": 0
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/user/gpt-6-astra": {
+        "cost_total_fields_present": 605,
+        "counts": {
+          "assistant_records": 605,
+          "cacheRead": 52019712,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 3198133,
+          "output": 220677,
+          "reasoning": 11251,
+          "reasoning_present": 579,
+          "stop_aborted": 4,
+          "stop_error": 22,
+          "stop_stop": 83,
+          "stop_toolUse": 496,
+          "totalTokens": 55438522,
+          "zero_total": 26
+        },
+        "duration_ms_when_present": {
+          "max": 388,
+          "min": 116,
+          "n": 5,
+          "p50": 329,
+          "p90": 388
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-completions/zai-coding-cn/glm-5.3": {
+        "cost_total_fields_present": 8,
+        "counts": {
+          "assistant_records": 8,
+          "cacheRead": 54080,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 17810,
+          "output": 478,
+          "reasoning": 264,
+          "reasoning_present": 5,
+          "stop_error": 3,
+          "stop_stop": 4,
+          "stop_toolUse": 1,
+          "totalTokens": 72368,
+          "zero_total": 3
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.041098
+      },
+      "openai-completions/zai-coding-cn/glm-5.3-flash": {
+        "cost_total_fields_present": 10,
+        "counts": {
+          "assistant_records": 10,
+          "cacheRead": 197184,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 38820,
+          "output": 14653,
+          "reasoning": 7830,
+          "reasoning_present": 10,
+          "stop_stop": 5,
+          "stop_toolUse": 5,
+          "totalTokens": 250657,
+          "zero_total": 0
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.009533
+      },
+      "openai-completions/zai/glm-5.3": {
+        "cost_total_fields_present": 4,
+        "counts": {
+          "assistant_records": 4,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 4,
+          "totalTokens": 0,
+          "zero_total": 4
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-responses/cc-switch-deep-seek/deepseek-flash": {
+        "cost_total_fields_present": 2488,
+        "counts": {
+          "assistant_records": 2488,
+          "cacheRead": 411980288,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 7180280,
+          "output": 2236430,
+          "reasoning": 1007376,
+          "reasoning_present": 2463,
+          "stop_aborted": 8,
+          "stop_error": 17,
+          "stop_stop": 141,
+          "stop_toolUse": 2322,
+          "totalTokens": 421396998,
+          "zero_total": 25
+        },
+        "duration_ms_when_present": {
+          "max": 32095,
+          "min": 1,
+          "n": 233,
+          "p50": 2529,
+          "p90": 8479
+        },
+        "reported_cost_total_sum": 1.952314
+      },
+      "openai-responses/cc-switch-deep-seek/deepseek-v4-pro": {
+        "cost_total_fields_present": 67,
+        "counts": {
+          "assistant_records": 67,
+          "cacheRead": 1919488,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 153251,
+          "output": 39759,
+          "reasoning": 23949,
+          "reasoning_present": 67,
+          "stop_stop": 7,
+          "stop_toolUse": 60,
+          "totalTokens": 2112498,
+          "zero_total": 0
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-responses/openai/gpt-6-astra": {
+        "cost_total_fields_present": 338,
+        "counts": {
+          "assistant_records": 338,
+          "cacheRead": 28696576,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 1883157,
+          "output": 233767,
+          "reasoning": 40597,
+          "reasoning_present": 306,
+          "stop_aborted": 1,
+          "stop_error": 31,
+          "stop_stop": 13,
+          "stop_toolUse": 293,
+          "totalTokens": 30813500,
+          "zero_total": 32
+        },
+        "duration_ms_when_present": {
+          "max": 853463,
+          "min": 2665,
+          "n": 338,
+          "p50": 14784,
+          "p90": 53149
+        },
+        "reported_cost_total_sum": 59.216496
+      },
+      "openai-responses/openai/gpt-6-cyber": {
+        "cost_total_fields_present": 2,
+        "counts": {
+          "assistant_records": 2,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 2,
+          "totalTokens": 0,
+          "zero_total": 2
+        },
+        "duration_ms_when_present": {
+          "max": 3509,
+          "min": 2974,
+          "n": 2,
+          "p50": 2974,
+          "p90": 3509
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "openai-responses/openai/gpt-6-luna": {
+        "cost_total_fields_present": 96,
+        "counts": {
+          "assistant_records": 96,
+          "cacheRead": 1496192,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 361058,
+          "output": 61271,
+          "reasoning": 41874,
+          "reasoning_present": 93,
+          "stop_error": 3,
+          "stop_stop": 14,
+          "stop_toolUse": 79,
+          "totalTokens": 1918521,
+          "zero_total": 3
+        },
+        "duration_ms_when_present": {
+          "max": 156794,
+          "min": 9,
+          "n": 96,
+          "p50": 8712,
+          "p90": 27103
+        },
+        "reported_cost_total_sum": 0.081703
+      },
+      "openai-responses/openai/gpt-6.1-sol": {
+        "cost_total_fields_present": 3173,
+        "counts": {
+          "assistant_records": 3173,
+          "cacheRead": 357756800,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 9047696,
+          "output": 2268556,
+          "reasoning": 716820,
+          "reasoning_present": 3028,
+          "stop_aborted": 8,
+          "stop_error": 137,
+          "stop_stop": 151,
+          "stop_toolUse": 2877,
+          "totalTokens": 369073052,
+          "zero_total": 145
+        },
+        "duration_ms_when_present": {
+          "max": 359836,
+          "min": 7,
+          "n": 3173,
+          "p50": 16170,
+          "p90": 54429
+        },
+        "reported_cost_total_sum": 76.556632
+      },
+      "openai-responses/openai/gpt-6.1-terra": {
+        "cost_total_fields_present": 16,
+        "counts": {
+          "assistant_records": 16,
+          "cacheRead": 355328,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 69504,
+          "output": 6279,
+          "reasoning": 321,
+          "reasoning_present": 16,
+          "stop_stop": 4,
+          "stop_toolUse": 12,
+          "totalTokens": 431111,
+          "zero_total": 0
+        },
+        "duration_ms_when_present": {
+          "max": 25888,
+          "min": 4823,
+          "n": 16,
+          "p50": 7839,
+          "p90": 25743
+        },
+        "reported_cost_total_sum": 0.118665
+      },
+      "openai-responses/openai/gpt-6.2-astra": {
+        "cost_total_fields_present": 185,
+        "counts": {
+          "assistant_records": 185,
+          "cacheRead": 10419584,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 446640,
+          "output": 94761,
+          "reasoning": 25648,
+          "reasoning_present": 184,
+          "stop_error": 1,
+          "stop_stop": 53,
+          "stop_toolUse": 131,
+          "totalTokens": 10960985,
+          "zero_total": 1
+        },
+        "duration_ms_when_present": {
+          "max": 178669,
+          "min": 2458,
+          "n": 185,
+          "p50": 14635,
+          "p90": 35341
+        },
+        "reported_cost_total_sum": 11.531394
+      },
+      "openai-responses/openai/gpt-6.2-sol": {
+        "cost_total_fields_present": 1963,
+        "counts": {
+          "assistant_records": 1963,
+          "cacheRead": 156071936,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 6798378,
+          "output": 899705,
+          "reasoning": 222733,
+          "reasoning_present": 1913,
+          "stop_aborted": 8,
+          "stop_error": 42,
+          "stop_stop": 211,
+          "stop_toolUse": 1702,
+          "totalTokens": 163770019,
+          "zero_total": 50
+        },
+        "duration_ms_when_present": {
+          "max": 109217,
+          "min": 900,
+          "n": 1962,
+          "p50": 10967,
+          "p90": 27228
+        },
+        "reported_cost_total_sum": 38.201
+      }
+    },
+    "by_entry_month_and_api": {
+      "2026-08/openai-codex-responses": {
+        "cost_total_fields_present": 955,
+        "counts": {
+          "assistant_records": 955,
+          "cacheRead": 95429632,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 5237303,
+          "output": 498823,
+          "reasoning": 195010,
+          "reasoning_present": 920,
+          "stop_aborted": 3,
+          "stop_error": 32,
+          "stop_stop": 151,
+          "stop_toolUse": 769,
+          "totalTokens": 101165758,
+          "zero_total": 35
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 4.281364
+      },
+      "2026-08/openai-completions": {
+        "cost_total_fields_present": 400,
+        "counts": {
+          "assistant_records": 400,
+          "cacheRead": 19347648,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 1193923,
+          "output": 249891,
+          "reasoning": 67374,
+          "reasoning_present": 358,
+          "stop_error": 42,
+          "stop_stop": 67,
+          "stop_toolUse": 291,
+          "totalTokens": 20791462,
+          "zero_total": 42
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.012763
+      },
+      "2026-09/openai-codex-responses": {
+        "cost_total_fields_present": 4400,
+        "counts": {
+          "assistant_records": 4400,
+          "cacheRead": 328608000,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 18482111,
+          "output": 1961667,
+          "reasoning": 503075,
+          "reasoning_present": 4190,
+          "stop_aborted": 19,
+          "stop_error": 191,
+          "stop_stop": 497,
+          "stop_toolUse": 3693,
+          "totalTokens": 349051778,
+          "zero_total": 210
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 134.755878
+      },
+      "2026-09/openai-completions": {
+        "cost_total_fields_present": 646,
+        "counts": {
+          "assistant_records": 646,
+          "cacheRead": 52397888,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 3313618,
+          "output": 241514,
+          "reasoning": 20288,
+          "reasoning_present": 605,
+          "stop_aborted": 4,
+          "stop_error": 37,
+          "stop_stop": 93,
+          "stop_toolUse": 512,
+          "totalTokens": 55953020,
+          "zero_total": 41
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 0.037868
+      },
+      "2026-09/openai-responses": {
+        "cost_total_fields_present": 2255,
+        "counts": {
+          "assistant_records": 2255,
+          "cacheRead": 379449088,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 5826747,
+          "output": 2052704,
+          "reasoning": 917688,
+          "reasoning_present": 2232,
+          "stop_aborted": 6,
+          "stop_error": 17,
+          "stop_stop": 121,
+          "stop_toolUse": 2111,
+          "totalTokens": 387328539,
+          "zero_total": 23
+        },
+        "duration_ms_when_present": {
+          "n": 0
+        },
+        "reported_cost_total_sum": 1.025392
+      },
+      "2026-10/openai-codex-responses": {
+        "cost_total_fields_present": 4792,
+        "counts": {
+          "assistant_records": 4792,
+          "cacheRead": 424840704,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 20799299,
+          "output": 3026801,
+          "reasoning": 975959,
+          "reasoning_present": 4437,
+          "stop_aborted": 10,
+          "stop_error": 345,
+          "stop_stop": 304,
+          "stop_toolUse": 4133,
+          "totalTokens": 448666804,
+          "zero_total": 355
+        },
+        "duration_ms_when_present": {
+          "max": 489961,
+          "min": 304,
+          "n": 2786,
+          "p50": 13817,
+          "p90": 65053
+        },
+        "reported_cost_total_sum": 276.53363
+      },
+      "2026-10/openai-completions": {
+        "cost_total_fields_present": 5,
+        "counts": {
+          "assistant_records": 5,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 0,
+          "output": 0,
+          "stop_error": 5,
+          "totalTokens": 0,
+          "zero_total": 5
+        },
+        "duration_ms_when_present": {
+          "max": 388,
+          "min": 116,
+          "n": 5,
+          "p50": 329,
+          "p90": 388
+        },
+        "reported_cost_total_sum": 0.0
+      },
+      "2026-10/openai-responses": {
+        "cost_total_fields_present": 451,
+        "counts": {
+          "assistant_records": 451,
+          "cacheRead": 39783552,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 2399549,
+          "output": 323971,
+          "reasoning": 99895,
+          "reasoning_present": 448,
+          "stop_aborted": 3,
+          "stop_stop": 56,
+          "stop_toolUse": 392,
+          "totalTokens": 42507072,
+          "zero_total": 3
+        },
+        "duration_ms_when_present": {
+          "max": 285354,
+          "min": 537,
+          "n": 384,
+          "p50": 10445,
+          "p90": 33431
+        },
+        "reported_cost_total_sum": 8.546506
+      },
+      "2026-11/openai-codex-responses": {
+        "cost_total_fields_present": 348,
+        "counts": {
+          "assistant_records": 348,
+          "cacheRead": 23072512,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 1302013,
+          "output": 191851,
+          "reasoning": 40195,
+          "reasoning_present": 342,
+          "stop_aborted": 2,
+          "stop_error": 4,
+          "stop_stop": 36,
+          "stop_toolUse": 306,
+          "totalTokens": 24566376,
+          "zero_total": 6
+        },
+        "duration_ms_when_present": {
+          "max": 157828,
+          "min": 1,
+          "n": 348,
+          "p50": 9993,
+          "p90": 30470
+        },
+        "reported_cost_total_sum": 9.311314
+      },
+      "2026-11/openai-responses": {
+        "cost_total_fields_present": 5622,
+        "counts": {
+          "assistant_records": 5622,
+          "cacheRead": 549463552,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 17713668,
+          "output": 3463853,
+          "reasoning": 1061735,
+          "reasoning_present": 5390,
+          "stop_aborted": 16,
+          "stop_error": 216,
+          "stop_stop": 417,
+          "stop_toolUse": 4973,
+          "totalTokens": 570641073,
+          "zero_total": 232
+        },
+        "duration_ms_when_present": {
+          "max": 853463,
+          "min": 1,
+          "n": 5621,
+          "p50": 13326,
+          "p90": 43438
+        },
+        "reported_cost_total_sum": 178.086305
+      },
+      "2026-12/openai-codex-responses": {
+        "cost_total_fields_present": 1,
+        "counts": {
+          "assistant_records": 1,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cost_total_from_provider": 0,
+          "input": 6597,
+          "output": 13,
+          "reasoning": 0,
+          "reasoning_present": 1,
+          "stop_stop": 1,
+          "totalTokens": 6610,
+          "zero_total": 0
+        },
+        "duration_ms_when_present": {
+          "max": 4497,
+          "min": 4497,
+          "n": 1,
+          "p50": 4497,
+          "p90": 4497
+        },
+        "reported_cost_total_sum": 0.000666
+      }
+    },
+    "non_assistant_usage": {
+      "compaction": {
+        "cacheRead": 224128,
+        "cacheWrite": 0,
+        "input": 6032181,
+        "output": 515255,
+        "records": 107,
+        "totalTokens": 6771564
+      },
+      "toolResult": {
+        "cacheRead": 501248,
+        "cacheWrite": 0,
+        "input": 123527,
+        "output": 8410,
+        "records": 2,
+        "totalTokens": 633185
+      }
+    }
+  },
+  "response_processing": {
+    "content_blocks": {
+      "text": 3146,
+      "thinking": 13844,
+      "toolCall": 28419
+    },
+    "measurements": {
+      "text_utf8_bytes_per_block": {
+        "max": 35331,
+        "min": 0,
+        "n": 3146,
+        "p50": 419,
+        "p90": 2700,
+        "sum": 3429624
+      },
+      "thinking_utf8_bytes_per_block": {
+        "max": 45664,
+        "min": 0,
+        "n": 13844,
+        "p50": 38,
+        "p90": 531,
+        "sum": 5150151
+      }
+    },
+    "shape_by_stop_reason": {
+      "aborted": {
+        "(empty)": 42,
+        "text": 2,
+        "text+thinking": 1,
+        "text+thinking+toolCall": 2,
+        "text+toolCall": 1,
+        "thinking": 13,
+        "thinking+toolCall": 1,
+        "toolCall": 1
+      },
+      "error": {
+        "(empty)": 805,
+        "text": 1,
+        "text+thinking": 4,
+        "text+thinking+toolCall": 3,
+        "text+toolCall": 1,
+        "thinking": 37,
+        "thinking+toolCall": 31,
+        "toolCall": 7
+      },
+      "stop": {
+        "text": 807,
+        "text+thinking": 935,
+        "thinking": 1
+      },
+      "toolUse": {
+        "text+thinking+toolCall": 1143,
+        "text+toolCall": 242,
+        "thinking+toolCall": 9727,
+        "toolCall": 6068
+      }
+    },
+    "tool_call_width_by_stop_reason": {
+      "aborted": {
+        "0": 58,
+        "1": 5
+      },
+      "error": {
+        "0": 847,
+        "1": 41,
+        "7": 1
+      },
+      "stop": {
+        "0": 1743
+      },
+      "toolUse": {
+        "1": 13477,
+        "2": 907,
+        "3": 787,
+        "4": 744,
+        "5": 519,
+        "6": 442,
+        "7": 145,
+        "8": 81,
+        "9": 31,
+        "10": 22,
+        "11": 8,
+        "12": 8,
+        "13": 3,
+        "14": 1,
+        "15": 1,
+        "18": 2,
+        "19": 1,
+        "22": 1
+      }
+    }
+  },
+  "schema_version": 1,
+  "scope": {
+    "non_session_jsonl_files": 5,
+    "v3_sessions": 419
+  },
+  "tool_execution": {
+    "by_recorded_tool_name": {
+      "bash": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 8217,
+          "details_truncation_true": 88,
+          "isError_false": 7321,
+          "isError_true": 888,
+          "result_records": 8209,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 58407,
+            "min": 29,
+            "n": 8209,
+            "p50": 1229,
+            "p90": 8957,
+            "sum": 31396793
+          },
+          "result_duration_ms": {
+            "max": 947178,
+            "min": 198,
+            "n": 3966,
+            "p50": 1422,
+            "p90": 26450,
+            "sum": 49242932
+          },
+          "slot_arguments_json_bytes": {
+            "max": 19061,
+            "min": 18,
+            "n": 8217,
+            "p50": 301,
+            "p90": 1224,
+            "sum": 4673031
+          }
+        }
+      },
+      "codemode": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 84,
+          "details_truncation_true": 0,
+          "isError_false": 82,
+          "isError_true": 2,
+          "result_records": 84,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 1646042,
+            "min": 174,
+            "n": 84,
+            "p50": 15235,
+            "p90": 48466,
+            "sum": 6114910
+          },
+          "result_duration_ms": {
+            "max": 112924,
+            "min": 66,
+            "n": 84,
+            "p50": 809,
+            "p90": 12719,
+            "sum": 424186
+          },
+          "slot_arguments_json_bytes": {
+            "max": 9393,
+            "min": 155,
+            "n": 84,
+            "p50": 603,
+            "p90": 3765,
+            "sum": 115266
+          }
+        }
+      },
+      "edit": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 5077,
+          "details_truncation_true": 0,
+          "isError_false": 4909,
+          "isError_true": 142,
+          "result_records": 5051,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 2595,
+            "min": 70,
+            "n": 5051,
+            "p50": 111,
+            "p90": 157,
+            "sum": 600665
+          },
+          "result_duration_ms": {
+            "max": 4663,
+            "min": 2,
+            "n": 2717,
+            "p50": 32,
+            "p90": 147,
+            "sum": 173968
+          },
+          "slot_arguments_json_bytes": {
+            "max": 32013,
+            "min": 75,
+            "n": 5077,
+            "p50": 943,
+            "p90": 4148,
+            "sum": 8901059
+          }
+        }
+      },
+      "find": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 209,
+          "details_truncation_true": 1,
+          "isError_false": 205,
+          "isError_true": 4,
+          "result_records": 209,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 52185,
+            "min": 35,
+            "n": 209,
+            "p50": 157,
+            "p90": 2625,
+            "sum": 224134
+          },
+          "result_duration_ms": {
+            "max": 2504,
+            "min": 96,
+            "n": 44,
+            "p50": 476,
+            "p90": 1877,
+            "sum": 31652
+          },
+          "slot_arguments_json_bytes": {
+            "max": 126,
+            "min": 22,
+            "n": 209,
+            "p50": 66,
+            "p90": 99,
+            "sum": 14393
+          }
+        }
+      },
+      "grep": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 698,
+          "details_truncation_true": 1,
+          "isError_false": 688,
+          "isError_true": 10,
+          "result_records": 698,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 51339,
+            "min": 43,
+            "n": 698,
+            "p50": 1694,
+            "p90": 9439,
+            "sum": 2694120
+          },
+          "result_duration_ms": {
+            "max": 5582,
+            "min": 175,
+            "n": 139,
+            "p50": 613,
+            "p90": 1095,
+            "sum": 97532
+          },
+          "slot_arguments_json_bytes": {
+            "max": 383,
+            "min": 54,
+            "n": 698,
+            "p50": 151,
+            "p90": 230,
+            "sum": 111158
+          }
+        }
+      },
+      "ls": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 180,
+          "details_truncation_true": 0,
+          "isError_false": 176,
+          "isError_true": 4,
+          "result_records": 180,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 2203,
+            "min": 32,
+            "n": 180,
+            "p50": 143,
+            "p90": 498,
+            "sum": 41988
+          },
+          "result_duration_ms": {
+            "max": 1794,
+            "min": 7,
+            "n": 28,
+            "p50": 32,
+            "p90": 1575,
+            "sum": 8178
+          },
+          "slot_arguments_json_bytes": {
+            "max": 109,
+            "min": 2,
+            "n": 180,
+            "p50": 43,
+            "p90": 74,
+            "sum": 8547
+          }
+        }
+      },
+      "other": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 1217,
+          "details_truncation_true": 0,
+          "isError_false": 1196,
+          "isError_true": 15,
+          "result_records": 1211,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 148945,
+            "min": 41,
+            "n": 1211,
+            "p50": 775,
+            "p90": 10022,
+            "sum": 4552093
+          },
+          "result_duration_ms": {
+            "max": 136531,
+            "min": 0,
+            "n": 474,
+            "p50": 8,
+            "p90": 3963,
+            "sum": 1067834
+          },
+          "slot_arguments_json_bytes": {
+            "max": 3699,
+            "min": 2,
+            "n": 1217,
+            "p50": 101,
+            "p90": 734,
+            "sum": 320258
+          }
+        }
+      },
+      "read": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 10633,
+          "details_truncation_true": 87,
+          "isError_false": 10524,
+          "isError_true": 100,
+          "result_records": 10624,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 1790899,
+            "min": 27,
+            "n": 10624,
+            "p50": 4538,
+            "p90": 17682,
+            "sum": 92761266
+          },
+          "result_duration_ms": {
+            "max": 5531,
+            "min": 1,
+            "n": 5611,
+            "p50": 27,
+            "p90": 107,
+            "sum": 312728
+          },
+          "slot_arguments_json_bytes": {
+            "max": 227,
+            "min": 18,
+            "n": 10633,
+            "p50": 89,
+            "p90": 139,
+            "sum": 995263
+          }
+        }
+      },
+      "subagent": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 306,
+          "details_truncation_true": 0,
+          "isError_false": 295,
+          "isError_true": 11,
+          "result_records": 306,
+          "usage_cacheRead": 501248,
+          "usage_cacheWrite": 0,
+          "usage_input": 123527,
+          "usage_output": 8410,
+          "usage_present": 2,
+          "usage_totalTokens": 633185
+        },
+        "measurements": {
+          "reported_usage_cost_total": {
+            "max": 1.1023720000000001,
+            "min": 1.0546460000000002,
+            "n": 2,
+            "p50": 1.0546460000000002,
+            "p90": 1.1023720000000001,
+            "sum": 2.1570180000000003
+          },
+          "result_content_json_bytes": {
+            "max": 63388,
+            "min": 89,
+            "n": 306,
+            "p50": 1605,
+            "p90": 3591,
+            "sum": 1423387
+          },
+          "result_duration_ms": {
+            "max": 3508,
+            "min": 4,
+            "n": 43,
+            "p50": 197,
+            "p90": 1279,
+            "sum": 24830
+          },
+          "slot_arguments_json_bytes": {
+            "max": 11600,
+            "min": 17,
+            "n": 306,
+            "p50": 63,
+            "p90": 4006,
+            "sum": 331512
+          }
+        }
+      },
+      "workflow": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 15,
+          "details_truncation_true": 0,
+          "isError_false": 14,
+          "isError_true": 1,
+          "result_records": 15,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 32467,
+            "min": 72,
+            "n": 15,
+            "p50": 967,
+            "p90": 9853,
+            "sum": 60253
+          },
+          "result_duration_ms": {
+            "max": 1336501,
+            "min": 64,
+            "n": 7,
+            "p50": 144,
+            "p90": 1336501,
+            "sum": 1507496
+          },
+          "slot_arguments_json_bytes": {
+            "max": 16974,
+            "min": 1292,
+            "n": 15,
+            "p50": 6568,
+            "p90": 12080,
+            "sum": 103803
+          }
+        }
+      },
+      "write": {
+        "counts": {
+          "argumentsError_present": 0,
+          "call_slots": 1783,
+          "details_truncation_true": 0,
+          "isError_false": 1770,
+          "isError_true": 0,
+          "result_records": 1770,
+          "usage_present": 0
+        },
+        "measurements": {
+          "result_content_json_bytes": {
+            "max": 227,
+            "min": 55,
+            "n": 1770,
+            "p50": 106,
+            "p90": 148,
+            "sum": 193439
+          },
+          "result_duration_ms": {
+            "max": 1902,
+            "min": 2,
+            "n": 868,
+            "p50": 12,
+            "p90": 44,
+            "sum": 22710
+          },
+          "slot_arguments_json_bytes": {
+            "max": 57841,
+            "min": 81,
+            "n": 1783,
+            "p50": 3164,
+            "p90": 11888,
+            "sum": 9197735
+          }
+        }
+      }
+    },
+    "codemode": {
+      "by_entry_month": {
+        "2026-08": {
+          "all_slots": 1737,
+          "assistant_records": 1355,
+          "assistant_with_codemode": 0,
+          "codemode_slots": 0,
+          "sessions_with_assistant": 64,
+          "sessions_with_codemode_slot": 0
+        },
+        "2026-09": {
+          "all_slots": 9551,
+          "assistant_records": 7301,
+          "assistant_with_codemode": 0,
+          "codemode_slots": 0,
+          "sessions_with_assistant": 155,
+          "sessions_with_codemode_slot": 0
+        },
+        "2026-10": {
+          "all_slots": 7749,
+          "assistant_records": 5248,
+          "assistant_with_codemode": 0,
+          "codemode_slots": 0,
+          "sessions_with_assistant": 85,
+          "sessions_with_codemode_slot": 0
+        },
+        "2026-11": {
+          "all_slots": 9382,
+          "assistant_records": 5970,
+          "assistant_with_codemode": 84,
+          "codemode_slots": 84,
+          "sessions_with_assistant": 114,
+          "sessions_with_codemode_slot": 8
+        },
+        "2026-12": {
+          "all_slots": 0,
+          "assistant_records": 1,
+          "assistant_with_codemode": 0,
+          "codemode_slots": 0,
+          "sessions_with_assistant": 1,
+          "sessions_with_codemode_slot": 0
+        }
+      },
+      "counts": {
+        "both_lists": 83,
+        "both_same_ordered_id_name_status": 83,
+        "details_calls_list": 84,
+        "details_object": 84,
+        "full_output_path_present": 5,
+        "image_blocks": 11,
+        "image_data_bytes": 4663960,
+        "nested_arguments_bytes_present": 2,
+        "nested_arguments_present": 348,
+        "nested_calls_list": 83,
+        "nested_complete_false": 2,
+        "nested_complete_true": 81,
+        "results": 84,
+        "results_with_image": 4,
+        "with_nested_error": 6,
+        "with_nested_error_and_parent_not_error": 5
+      },
+      "measurements": {
+        "details_duration_ms": {
+          "max": 112837.77350000001,
+          "min": 2.3234999999403954,
+          "n": 350,
+          "p50": 44.22349999996368,
+          "p90": 2119.5939000000944,
+          "sum": 580521.8462000004
+        },
+        "details_records_per_result": {
+          "max": 18,
+          "min": 0,
+          "n": 84,
+          "p50": 3,
+          "p90": 7,
+          "sum": 350
+        },
+        "nested_duration_ms": {
+          "max": 112832,
+          "min": 2,
+          "n": 350,
+          "p50": 44,
+          "p90": 2119,
+          "sum": 580440
+        },
+        "nested_records_per_complete_result": {
+          "max": 18,
+          "min": 2,
+          "n": 81,
+          "p50": 3,
+          "p90": 7,
+          "sum": 344
+        },
+        "nested_records_per_result": {
+          "max": 18,
+          "min": 2,
+          "n": 83,
+          "p50": 3,
+          "p90": 7,
+          "sum": 350
+        }
+      },
+      "names": {
+        "details": {
+          "bash": 76,
+          "edit": 21,
+          "fetch_content": 3,
+          "read": 242,
+          "web_search": 1,
+          "write": 7
+        },
+        "nested": {
+          "bash": 76,
+          "edit": 21,
+          "fetch_content": 3,
+          "read": 242,
+          "web_search": 1,
+          "write": 7
+        }
+      },
+      "sessions_by_system_docs_release_hint": {
+        "1.0.4": {
+          "sessions": 1,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.1.0": {
+          "sessions": 17,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.2.0": {
+          "sessions": 23,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.3.0": {
+          "sessions": 4,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.4.0": {
+          "sessions": 12,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.5.0": {
+          "sessions": 23,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.5.2": {
+          "sessions": 30,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.6.0": {
+          "sessions": 23,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.6.1": {
+          "sessions": 14,
+          "sessions_with_codemode_slot": 0
+        },
+        "1.7.0": {
+          "sessions": 12,
+          "sessions_with_codemode_slot": 8
+        },
+        "absent": {
+          "sessions": 258,
+          "sessions_with_codemode_slot": 0
+        },
+        "multiple": {
+          "sessions": 2,
+          "sessions_with_codemode_slot": 0
+        }
+      },
+      "statuses": {
+        "details": {
+          "error": 7,
+          "ok": 343
+        },
+        "nested": {
+          "error": 7,
+          "ok": 343
+        }
+      }
+    }
+  }
+}
