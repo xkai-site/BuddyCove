@@ -5,6 +5,9 @@ import json
 import re
 from pathlib import Path
 
+from observability import EVENT, PROGRAM, SESSION, archive_observability
+from pi_events import OPERATIONS, catalog, hook_catalog
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / 'benchmark' / 'analysis'
@@ -48,10 +51,12 @@ def ranked(items):
     return sorted(items, key=lambda item: (-item[1], item[0]))
 
 
-def row(label, value, detail=None):
+def row(label, value, detail=None, *, evidence=None):
     result = {'label': label, 'value': value}
     if detail is not None:
         result['detail'] = detail
+    if evidence is not None:
+        result['evidence'] = evidence
     return result
 
 
@@ -63,8 +68,10 @@ def ratio(label, numerator, denominator, measure):
 
 
 def chart(chart_id, tab, title, description, kind, unit, origin, rows, source, note):
+    default = {'Session': SESSION, 'Program': PROGRAM, 'Events': EVENT, 'Events × Session': PROGRAM}[origin]
+    evidence = list(dict.fromkeys(row.get('evidence', default) for row in rows)) or [default]
     return dict(id=chart_id, tab=tab, title=title, description=description, kind=kind,
-                unit=unit, origin=origin, rows=rows, source=source, note=note)
+                unit=unit, origin=origin, evidence=evidence, rows=rows, source=source, note=note)
 
 
 def quantile_row(label, measurement, sample_unit, unit):
@@ -320,12 +327,14 @@ def tools_charts(groups, events, sidecars):
               '没有配上结果的 ToolCall 不算作工具错误；isError 不能证明是否进入 execute 或是否改变状态。'),
         chart('tools-event-overlap', '事件重叠', 'start 时是否已有未闭合 span',
               f'仅 {sidecars:,} 份局部 sidecar；分母为其中 {starts:,} 条 start 事件。',
-              'composition', '次', 'Events', [row('已有未闭合 span', overlap), row('无未闭合 span', starts - overlap)],
+              'composition', '条', 'Program', [row('已有未闭合 span', overlap if starts else None),
+                                              row('无未闭合 span', starts - overlap if starts else None)],
               f'{EVENTS}.{{starts,starts_with_open_span}}（跨 sidecar 求和）',
               '重叠按事件行序推导，不能当作全库并发率、CPU 并行或提速证据。'),
         chart('tools-event-order', '完成与写入顺序', '先收到 end 的调用，结果会先写入吗？',
               f'仅 {sidecars:,} 份局部 sidecar 中，每个 ToolCall 都有有效事件配对的 {batches:,} 个多调用批次。',
-              'composition', '批', 'Events × Session', [row('异序', differing), row('同序', batches - differing)],
+              'composition', '批', 'Events × Session', [row('异序', differing if batches else None),
+                                                        row('同序', batches - differing if batches else None)],
               f'{EVENTS}.{{covered_multicall_batches,end_order_differs_from_session_results}}（跨 sidecar 求和）',
               '一批计一次。对照 end 的事件行序与 Session 中写入 ToolResult 的行序，不能推断实际执行顺序或模型何时收到结果。'),
     ]
@@ -340,11 +349,14 @@ def event_coverage_chart(sidecars):
     return chart('tools-event-coverage', 'Events 字段覆盖', '局部 Events 能测出工具实际执行耗时吗？',
                  f'只看 {len(sidecars):,} 份第三方 sidecar；不外推全库。',
                  'table', '按行', 'Events', [
-                     row('工具事件有采集时间 ts', cover['with_capture_ts'], f'{event_rows:,} 行工具事件'),
-                     row('end 有执行耗时 durationMs', cover['ends_with_duration_ms'], f'{ends:,} 行 end'),
-                     row('end 有错误标志 isError', cover['ends_with_error_flag'], f'{ends:,} 行 end'),
-                     row('工具事件有显式 parentToolCallId', cover['with_parent_id'], f'{event_rows:,} 行工具事件'),
-                     row('可比较记录时间的一对起止', captured_pairs, '同文件内唯一同名、时间差非负'),
+                     row('工具事件有采集时间 ts', cover['with_capture_ts'] if event_rows else None,
+                         f'{event_rows:,} 行工具事件'),
+                     row('end 有执行耗时 durationMs', cover['ends_with_duration_ms'] if ends else None, f'{ends:,} 行 end'),
+                     row('end 有错误标志 isError', cover['ends_with_error_flag'] if ends else None, f'{ends:,} 行 end'),
+                     row('工具事件有显式 parentToolCallId', cover['with_parent_id'] if event_rows else None,
+                         f'{event_rows:,} 行工具事件'),
+                     row('可比较记录时间的一对起止', captured_pairs if event_rows else None,
+                         '同文件内唯一同名、时间差非负', evidence=PROGRAM),
                  ], 'event-join.json · [*].tool_event_fields、counts.{starts,ends}、capture_start_to_end_ms.n',
                  '采集的 start 到 end 时间差不是 execute 耗时：可能包含预检、Hooks 与等待，也不是单调时钟。'
                  '没有父 ID 不说明运行中没有嵌套调用；缺 durationMs 不当成零。')
@@ -391,21 +403,21 @@ def codemode_charts(tools, sidecars, sessions):
               f'全树记录 {calls:,} 个顶层 codemode ToolCall 与 {results:,} 条同名 ToolResult。两份列表记录的对象可重叠。',
               'table', '按行', 'Program', [
                   row('details.calls 描述符', count(display_size, 'sum'),
-                      f'{count(cover, "details_calls_list"):,} / {results:,} 条结果有展示列表'),
+                      f'{count(cover, "details_calls_list"):,} / {results:,} 条结果有展示列表', evidence=SESSION),
                   row('nestedCalls.calls 描述符', count(size, 'sum'),
-                      f'{nested:,} / {results:,} 条结果有 runtime 列表'),
+                      f'{nested:,} / {results:,} 条结果有 runtime 列表', evidence=SESSION),
                   row('两列表的 (id, name, status) 序列一致', count(cover, 'both_same_ordered_id_name_status'),
                       f'{both:,} 条结果同时有两份列表'),
                   row('runtime 列表 complete=true', count(cover, 'nested_complete_true'),
                       f'{nested:,} 条有列表：{count(cover, "nested_complete_false"):,} 条不完整，'
-                      f'{count(cover, "nested_complete_unknown"):,} 条未知'),
-                  row('父 ToolResult 标错', count(counts, 'isError_true'), f'{results:,} 条父结果'),
+                      f'{count(cover, "nested_complete_unknown"):,} 条未知', evidence=SESSION),
+                  row('父 ToolResult 标错', count(counts, 'isError_true'), f'{results:,} 条父结果', evidence=SESSION),
                   row('子描述符标错', count(statuses, 'error'),
-                      f'{count(size, "sum"):,} 项；分布在 {count(cover, "with_nested_error"):,} 条父结果'),
+                      f'{count(size, "sum"):,} 项；分布在 {count(cover, "with_nested_error"):,} 条父结果', evidence=SESSION),
                   row('有子错误，但父 ToolResult 未标错', count(cover, 'with_nested_error_and_parent_not_error'),
                       f'{count(cover, "with_nested_error"):,} 条含子错误的结果'),
-                  row('局部 Events 中 toolName=codemode 的行', recorded_events,
-                      f'{len(sidecars):,} 份 sidecar；按 start/update/end 的行数计'),
+                  row('局部 Events 中 toolName=codemode 的行', recorded_events if sidecars else None,
+                      f'{len(sidecars):,} 份 sidecar；按 start/update/end 的行数计', evidence=EVENT),
               ], f'{root} · counts、statuses.nested、measurements.*_records_per_result；'
               f'{TOOLS}.codemode.counts；event-join.json · [*].tool_event_fields.codemode_named_rows',
               '顶层 ToolCall 与 ToolResult 按各自记录计数，不用计数相等断定逐条配对。'
@@ -439,9 +451,9 @@ def codemode_charts(tools, sidecars, sessions):
                   quantile_row('父 content p50（B）', content, '条父结果', 'B'),
                   row('其中图像 data 字符串（B）', count(cover, 'image_data_bytes'),
                       f'{count(cover, "results_with_image"):,} 条结果含 {count(cover, "image_blocks"):,} 个 image 块'),
-                  row('含 details.fullOutputPath 的结果', count(cover, 'full_output_path_present'), f'{results:,} 条父结果'),
+                  row('含 details.fullOutputPath 的结果', count(cover, 'full_output_path_present'), f'{results:,} 条父结果', evidence=SESSION),
                   row('父 ToolResult 报告 totalTokens', integer(counts['usage_totalTokens']) if usage_records else None,
-                      f'{usage_records:,} / {results:,} 条有 usage'),
+                      f'{usage_records:,} / {results:,} 条有 usage', evidence=SESSION),
               ], f'{root}.counts；{TOOLS}.codemode · measurements.result_content_json_bytes、counts.usage_*',
               '紧凑 JSON UTF-8，不含 details、完整输出文件或消息封套。图像 data 已在内容体积内。'
               'fullOutputPath 是溢出文件的字段信号，不等同于 details.truncation.truncated。'
@@ -465,7 +477,8 @@ def control_charts(control, sessions, assistants):
     return [
         chart('control-tail', '尾部 stop', '两种口径下，尾部有多少 stop',
               '两根柱都以 Session 文件数为分母，但各自用不同规则选末条记录。', 'bars', '%', 'Program', [
-                  ratio('物理末条 · Session', count(control['physical_last_entry'], 'assistant/stop'), sessions, '份'),
+                  {**ratio('物理末条 · Session', count(control['physical_last_entry'], 'assistant/stop'), sessions, '份'),
+                   'evidence': SESSION},
                   ratio('末链最后对话 · Program',
                         count(control['last_dialogue_role_on_last_appended_path'], 'assistant/stop'), sessions, '份'),
               ], f'{CONTROL}.{{physical_last_entry,last_dialogue_role_on_last_appended_path}}[assistant/stop]；'
@@ -535,8 +548,20 @@ def main():
         if chart_id in charts:
             raise ValueError(f'重复的图表 ID：{chart_id}')
         charts[chart_id] = figure
+    observations = archive_observability(stats, census, event_join, load('tool-stats.json'))
+    event_catalog = catalog()
+    hooks = hook_catalog()
+    for layer, definitions in event_catalog.items():
+        for name, definition in definitions.items():
+            observations['entities'][f'event:{layer}/{name}'] = definition.pop('metrics')
+    observations['entities'].update((f'hook:{key}', []) for key in hooks)
     research = {
         'scope': dict(sessions=sessions, assistants=assistants, sidecars=sidecars),
+        'observability': observations,
+        'events': event_catalog,
+        'hooks': hooks,
+        'operations': {key: dict(title=title, text=text, gap=gap, events=events)
+                       for key, (title, text, gap, events) in OPERATIONS.items()},
         'charts': charts,
         'facts': issue_facts(stats, census, events),
     }

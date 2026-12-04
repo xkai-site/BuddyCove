@@ -4,9 +4,10 @@
 
 | 从哪里进入 | 能读到什么 |
 |---|---|
-| **[Harness Explorer](../../web/README.md)** | 可交互的四阶段 Abstract Pipeline 与 Pi 实现节点；在 Context、模型、工具和续行节点读机制、查统计与案例。 |
+| **[Harness Explorer](../../web/README.md)** | 四个循环环节与 Session 横切入口；纵向 Concrete Pipeline、节点/Hook 统计、Extension 与 AgentSession SDK 分层事件目录。 |
 | **[Harness Pipeline](harness-pipeline.md)** | 四个 Abstract Part 与各自的 Pi Implementation Pipeline、Package Relationship、源码坐标、观测与介入点。旧五段统计链接保留。 |
 | **[Hooks & Events Mapping](pi-harness-hooks-events.md)** | Core、Provider、Extension 与 SDK 的实际传播路径；哪些是通知、哪些能改执行、哪些另写 Session Entry。 |
+| **[Anton 验收：Pi Events 可观测性](../observations/pi-observability.md)** | 全目录逐项矩阵、分母与归档复核、不能重建的指标和建议采集边界。 |
 | **[Program 审核与 Code Mode 专项](../observations/codemode-audit.md)** | 两种子调用快照、实际版本证据、字段覆盖与反例；哪些分母不应变化。 |
 | **[Session、Events 与模型输入](pi-harness.md)** | 三种证据面、历史归档的关联规则和不可见边界。 |
 | **[Research Issues](../issues/README.md)** | 原有四个工程问题与 Code Mode 入口，附样本、反例、证据坐标和仍未知的部分。 |

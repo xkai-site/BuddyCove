@@ -21,7 +21,7 @@
 
 **观察。** 952 条 `error/aborted` 均报零用量，457 个 edits 从后继投影剔除了失败消息。`01a1d5ab-7b58-735d-b15c-43fe30e42b55` L111–119 显示：有剔除的分支和用户后来继续的分支并不相同。另有 138 个从 `stop` 出发、中间无归档 user 的响应转移；[有一例](../observations/harness-statistics.md#control)中间是四条 `custom_message`。
 
-**待回答。** 能否分别归因请求准备、传输尝试、响应终态、宿主恢复和新的队列输入？它们会产生不同的耗时和重复成本。历史缺 attempt、退避、队列投递与活动结束关联键；不能把零 token 当免费、把 edit 当重试、把无 user 当同 Run。工具错误后重取是另一个问题，保留其[原始证据](task-research.md#recovery)。[API](../analysis/harness-pipeline.md#api) · [Control Flow](../analysis/harness-pipeline.md#control)
+**待回答。** 能否分别归因请求准备、传输尝试、响应终态、宿主恢复和新的队列输入？它们会产生不同的耗时和重复成本。历史缺 attempt、退避、队列投递与活动结束关联键；不能把零 token 当免费、把 edit 当重试、把无 user 当同 Run。工具错误后重取是另一个问题，保留其[原始证据](task-research.md#recovery)。[Anton 验收](../observations/pi-observability.md#instrumentation)补列了运行时取证位置；本问题仍不具备历史归因所需的分母。[API](../analysis/harness-pipeline.md#api) · [Control Flow](../analysis/harness-pipeline.md#control)
 
 <a id="batch"></a>
 ## 4. 完成较早的工具结果，什么时候才对下一步可用？

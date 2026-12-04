@@ -2,7 +2,7 @@
 
 **推荐四个 Part：Context Assembly → Model Invocation & Response Processing → Tool Execution（可选）→ Loop Control。** Pipeline 描述一次决策迭代的职责，而不是整场活动的时间线。模型响应可以边生成边交付；只有当控制层选定下一步，才知道是否再次装配。Session、事件与持久化是横切面，不是追加到末尾的三个阶段。
 
-[新版 Harness Explorer](../../web/README.md) 按下列四个 Part 展开 Pi 实现节点；原 `#api`、`#response` 和第五轮的图表入口仍可回查。
+[Harness Explorer](../../web/README.md) 按下列四个环节展开 Pi 实现节点，另有 Session Lifecycle 横切入口及各自的度量。原 `#api`、`#response` 和第五轮的图表入口仍可回查；新增[可观测性矩阵](../observations/pi-observability.md)明确区分源码、归档、侧录和确定性重建。
 
 ## Abstract Pipeline
 

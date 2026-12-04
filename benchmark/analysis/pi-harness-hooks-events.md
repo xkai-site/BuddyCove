@@ -2,6 +2,8 @@
 
 本页是 [Abstract / Implementation Pipeline](harness-pipeline.md) 的接口索引；[基线与 Package Relationship](harness-pipeline.md#package-relationship) 固定到 `fb0fe823539f6d04850f6e34748c01f01f212e1f`。每行分开写**定义、触发、消费、干预、默认记录**。这里的「不落盘」指该事件没有默认 Session JSONL 行；它可能改变后来写入的消息或条目。扩展主动记录、外部 stdout 或第三方 sidecar 另计。
 
+[完整逐事件矩阵与 Anton 验收](../observations/pi-observability.md) 在本页机制基础上核对了 `ExtensionAPI.on` 的 41 项和 `AgentSessionEvent` 的 23 项。完整 Web 目录分别进入 `/#events/extension` 和 `/#events/sdk`，每项可查触发字段、运行时不可观测原因、可用旁证及建议采集位置。同名侧录不归给任一 API。
+
 ## 表面分类：不是六种并列的 Event
 
 | 表面 | 源码契约 | 传播与边界 |

@@ -1,11 +1,14 @@
 """发布边界与导出快照回归测试；只用聚合产物，不读 Session。"""
 import json
+import os
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import export_data as export
+from pi_events import COMMIT
 
 
 class ExportTest(unittest.TestCase):
@@ -68,10 +71,93 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(order[0]['value'], sum(e['counts'].get('end_order_differs_from_session_results', 0) for e in events))
         self.assertEqual(sum(r['value'] for r in order), sum(e['counts'].get('covered_multicall_batches', 0) for e in events))
 
+    def test_observability_counts_keep_their_populations(self):
+        research = json.loads(export.OUTPUT.read_bytes())
+        data = research['observability']
+        metrics = data['metrics']
+        self.assertEqual(data['scope']['fingerprint'], export.load('census.json')['jsonl_content_fingerprint_sha256'])
+        self.assertEqual(metrics['sessions']['value'], 419)
+        self.assertEqual(metrics['entries']['value'], 56236)
+        repeat = metrics['changed-repeat']
+        self.assertEqual((repeat['value'], repeat['denominator']['value']), (423, 783))
+        self.assertIn('后件', repeat['denominator']['unit'])
+        self.assertEqual(metrics['cut-decrease']['value'], 107)
+        self.assertEqual(metrics['cut-delta']['value'], -752546)
+        self.assertAlmostEqual(metrics['repeated-prefixes']['value'] / metrics['prefixes']['value'] * 100, 59.2, places=1)
+        self.assertAlmostEqual(metrics['repeated-bytes']['value'], 0.97, places=2)
+        self.assertAlmostEqual(metrics['tool-body-share']['value'], 55.4, places=1)
+        self.assertEqual(metrics['side-start']['evidence'], 'Event Observed')
+        self.assertEqual(metrics['side-joined']['evidence'], 'Program Reconstructed')
+        self.assertEqual(metrics['side-coverage']['denominator']['value'], metrics['sessions']['value'])
+        for name, metric in metrics.items():
+            with self.subTest(metric=name):
+                self.assertTrue(all(metric[field] for field in ('label', 'unit', 'coverage', 'source', 'derivation', 'limitation')))
+                self.assertTrue(metric['denominator']['unit'])
+                if metric['ratio'] and metric['value'] is not None:
+                    self.assertLessEqual(metric['value'], metric['denominator']['value'])
+                self.assertEqual(metric['value'] is None, metric['evidence'] == 'Unobserved')
+        for entity, refs in data['entities'].items():
+            self.assertLessEqual(set(refs), set(metrics), entity)
+        # 允许来源字段名，不发布配对用的原始 Session ID。
+        for event_file in export.load('event-join.json'):
+            for session_id in event_file['matched_sessions']:
+                self.assertNotIn(session_id, json.dumps(data))
+
+    def test_event_layers_keep_source_and_sidecar_distinct(self):
+        research = json.loads(export.OUTPUT.read_bytes())
+        extension, sdk = (research['events'][layer] for layer in ('extension', 'sdk'))
+        self.assertEqual((len(extension), len(sdk)), (41, 23))
+        self.assertEqual(extension['agent_end']['payload'], 'messages（该低层 Run）；无 SDK 的 willRetry')
+        self.assertEqual(sdk['agent_end']['payload'], 'messages、willRetry')
+        self.assertIn('草案', extension['turn_end']['effect'])
+        self.assertIn('不能提交草案', sdk['turn_end']['effect'])
+        entities = research['observability']['entities']
+        for key in research['hooks']:
+            self.assertEqual(entities[f'hook:{key}'], [])
+        for layer, definitions in research['events'].items():
+            for name, definition in definitions.items():
+                with self.subTest(layer=layer, name=name):
+                    self.assertTrue(all(definition[field] for field in ('trigger', 'effect', 'payload', 'gap', 'collect')))
+                    self.assertEqual(definition['evidence'], 'Source Verified')
+                    self.assertEqual(definition['runtimeEvidence'], 'Unobserved')
+                    self.assertIn(COMMIT, definition['source'])
+                    self.assertIn(f"core:{definition['node']}", entities)
+                    self.assertIn(f'event:{layer}/{name}', entities)
+        self.assertEqual(entities['event:sdk/tool_execution_start'], ['side-start'])
+        self.assertEqual(entities['event:extension/tool_execution_update'], [])
+        self.assertEqual(entities['event:extension/tool_result'], ['toolResult'])
+
+    @unittest.skipUnless(os.environ.get('PI_SOURCE'), '设置 PI_SOURCE 可和上游源码核对目录')
+    def test_event_catalog_matches_pinned_pi_source(self):
+        from subprocess import check_output
+
+        root = Path(os.environ['PI_SOURCE'])
+        self.assertEqual(check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip(), COMMIT)
+        packages = root / 'packages'
+        core = packages / 'coding-agent' / 'src' / 'core'
+        extension_text = (core / 'extensions/types.ts').read_text(encoding='utf-8')
+        hooks = extension_text.split('on(event: "project_trust"', 1)[1].split('on(event: string,', 1)[0]
+        extension = {'project_trust', *re.findall(r'\bon\(\s*event: "([a-z_]+)"', hooks)}
+        core_text = (packages / 'agent/src/types.ts').read_text(encoding='utf-8').split('export type AgentEvent =', 1)[1]
+        session_text = (core / 'agent-session.ts').read_text(encoding='utf-8').split('export type AgentSessionEvent =', 1)[1]
+
+        def discriminants(text):
+            return set(re.findall(r'\btype: "([a-z_]+)"', text.split(';\n\n', 1)[0]))
+
+        events = json.loads(export.OUTPUT.read_bytes())['events']
+        self.assertEqual(set(events['extension']), extension)
+        self.assertEqual(set(events['sdk']), discriminants(core_text) | discriminants(session_text))
+        for definitions in events.values():
+            for item in definitions.values():
+                path, line = item['source'].split('/packages/', 1)[1].split('#L', 1)
+                last = int(line.split('-L')[-1])
+                self.assertLessEqual(last, len((packages / path).read_text(encoding='utf-8').splitlines()), item['source'])
+
     def test_missing_measurement_is_not_zero(self):
         self.assertIsNone(export.ratio('无分母', 0, 0, '条')['value'])
         self.assertEqual(export.ratio('已观测', 0, 3, '条')['value'], 0)
         self.assertIsNone(export.quantile_row('无耗时', {'n': 0}, '条', 'ms')['value'])
+        self.assertTrue(all(row['value'] is None for row in export.event_coverage_chart([])['rows']))
 
     def test_api_aliases_and_new_categories_are_not_published(self):
         group = {'counts': {'assistant_records': 1, 'totalTokens': 4, 'input': 1, 'output': 2,

@@ -4,6 +4,2233 @@
     "assistants": 19875,
     "sidecars": 5
   },
+  "observability": {
+    "scope": {
+      "fingerprint": "48049bbf2d34e8725e031e6c91dde6dbdead6a363fb9fd517d0a00b4e8830b41",
+      "entryDates": [
+        "2026-08-18T08:43:23.504Z",
+        "2026-12-01T11:16:29.106Z"
+      ]
+    },
+    "metrics": {
+      "assistant": {
+        "label": "AssistantMessage",
+        "value": 19875,
+        "unit": "条",
+        "denominator": {
+          "value": 51011,
+          "unit": "条 message entry"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.role.assistant；entry_type.message",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "角色只描述归档，不是运行时事件次数或原始输入次数。",
+        "ratio": false
+      },
+      "user": {
+        "label": "归档 user 消息",
+        "value": 2082,
+        "unit": "条",
+        "denominator": {
+          "value": 51011,
+          "unit": "条 message entry"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.role.user；entry_type.message",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "角色只描述归档，不是运行时事件次数或原始输入次数。",
+        "ratio": false
+      },
+      "system": {
+        "label": "system 消息",
+        "value": 484,
+        "unit": "条",
+        "denominator": {
+          "value": 51011,
+          "unit": "条 message entry"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.role.system；entry_type.message",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "角色只描述归档，不是运行时事件次数或原始输入次数。",
+        "ratio": false
+      },
+      "toolResult": {
+        "label": "ToolResult",
+        "value": 28357,
+        "unit": "条",
+        "denominator": {
+          "value": 51011,
+          "unit": "条 message entry"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.role.toolResult；entry_type.message",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "角色只描述归档，不是运行时事件次数或原始输入次数。",
+        "ratio": false
+      },
+      "bashExecution": {
+        "label": "shell 记录",
+        "value": 213,
+        "unit": "条",
+        "denominator": {
+          "value": 51011,
+          "unit": "条 message entry"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.role.bashExecution；entry_type.message",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "角色只描述归档，不是运行时事件次数或原始输入次数。",
+        "ratio": false
+      },
+      "assistant-coverage": {
+        "label": "含 assistant 的 Session",
+        "value": 418,
+        "unit": "份",
+        "denominator": {
+          "value": 419,
+          "unit": "份 v3 Session"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.sessions_with_role.assistant；integrity.session_files",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "覆盖以存在对应归档角色为准。",
+        "ratio": true
+      },
+      "bashExecution-coverage": {
+        "label": "含 shell 记录的 Session",
+        "value": 98,
+        "unit": "份",
+        "denominator": {
+          "value": 419,
+          "unit": "份 v3 Session"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.sessions_with_role.bashExecution；integrity.session_files",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "覆盖以存在对应归档角色为准。",
+        "ratio": true
+      },
+      "sessions": {
+        "label": "v3 Session",
+        "value": 419,
+        "unit": "份",
+        "denominator": {
+          "value": 419,
+          "unit": "份已解析 v3 Session"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.integrity.session_files",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "这不是启动或加载次数；不含内存或未保存会话。",
+        "ratio": false
+      },
+      "entries": {
+        "label": "非头部条目",
+        "value": 56236,
+        "unit": "条",
+        "denominator": {
+          "value": 419,
+          "unit": "份 v3 Session"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type.*；integrity.session_files",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "全树物理条目，含兄弟分支；不是当前投影中的消息数。",
+        "ratio": false
+      },
+      "entry-branch_summary": {
+        "label": "branch_summary 条目",
+        "value": 0,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-compaction": {
+        "label": "compaction 条目",
+        "value": 107,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-context_edit": {
+        "label": "context_edit 条目",
+        "value": 457,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-custom": {
+        "label": "custom 条目",
+        "value": 2506,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-custom_message": {
+        "label": "custom_message 条目",
+        "value": 578,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-label": {
+        "label": "label 条目",
+        "value": 0,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-message": {
+        "label": "message 条目",
+        "value": 51011,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-model_change": {
+        "label": "model_change 条目",
+        "value": 894,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-session_info": {
+        "label": "session_info 条目",
+        "value": 139,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "entry-thinking_level_change": {
+        "label": "thinking_level_change 条目",
+        "value": 544,
+        "unit": "条",
+        "denominator": {
+          "value": 56236,
+          "unit": "条非头部条目"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.entry_type",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "条目类型不是产生该条目的调用次数或 runtime Event。",
+        "ratio": true
+      },
+      "compaction-coverage": {
+        "label": "含 compaction 的 Session",
+        "value": 58,
+        "unit": "份",
+        "denominator": {
+          "value": 419,
+          "unit": "份 v3 Session"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.sessions_with_entry_type.compaction；integrity.session_files",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "只统计具有对应持久化条目的文件。",
+        "ratio": true
+      },
+      "session_info-coverage": {
+        "label": "含 session_info 的 Session",
+        "value": 109,
+        "unit": "份",
+        "denominator": {
+          "value": 419,
+          "unit": "份 v3 Session"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.sessions_with_entry_type.session_info；integrity.session_files",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "只统计具有对应持久化条目的文件。",
+        "ratio": true
+      },
+      "parent-link": {
+        "label": "含 parentSession 的文件",
+        "value": 25,
+        "unit": "份",
+        "denominator": {
+          "value": 419,
+          "unit": "份 v3 Session"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.link_candidates.header_total；integrity.session_files",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "是父文件指针，不归因为某次 fork；导入、分支复制及来源缺失不能按它区分。",
+        "ratio": true
+      },
+      "branched": {
+        "label": "归档存在多子节点",
+        "value": 65,
+        "unit": "份",
+        "denominator": {
+          "value": 419,
+          "unit": "份 v3 Session"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "census.json · counts.tree.sessions_with_multiple_children_including_virtual_root",
+        "derivation": "在每份文件按 parentId 统计子节点，包含虚根；任一父节点有多个子节点即计该文件一次。",
+        "limitation": "不是成功导航次数；只移动内存叶可完全不留下条目。",
+        "ratio": true
+      },
+      "assistant-fail": {
+        "label": "error / aborted 响应",
+        "value": 952,
+        "unit": "条",
+        "denominator": {
+          "value": 19875,
+          "unit": "条 AssistantMessage"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.stop_reason.{error,aborted}；role.assistant",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "可能在发送前失败；不等于请求失败率或活动失败率。",
+        "ratio": true
+      },
+      "thinking": {
+        "label": "响应报告 thinkingLevel",
+        "value": 11313,
+        "unit": "条",
+        "denominator": {
+          "value": 19875,
+          "unit": "条 AssistantMessage"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.assistant.thinkingLevel_present；role.assistant",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "响应字段不是设置事件，缺字段不是 off。",
+        "ratio": true
+      },
+      "assistant-timing": {
+        "label": "有流耗时字段的响应",
+        "value": 9145,
+        "unit": "条",
+        "denominator": {
+          "value": 19875,
+          "unit": "条 AssistantMessage"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.assistant.durationMs_present；role.assistant",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "自报 durationMs；不是传输尝试或用户等待，缺失不补零。",
+        "ratio": true
+      },
+      "omissions": {
+        "label": "省略失败 assistant 的编辑",
+        "value": 457,
+        "unit": "条",
+        "denominator": {
+          "value": 457,
+          "unit": "条 context_edit"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "census.json · counts.edit_target[omit/assistant/error]；entry_type.context_edit",
+        "derivation": "同一物理条目只计一次；Session 覆盖按文件去重。",
+        "limitation": "edit 是持久化结果，不证明触发原因、重试安排或重试成功。",
+        "ratio": true
+      },
+      "prefixes": {
+        "label": "已重建归档前缀",
+        "value": 19875,
+        "unit": "个",
+        "denominator": {
+          "value": 19875,
+          "unit": "条 AssistantMessage"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all.counts.measured；counts.measured",
+        "derivation": "以 assistant 条目为锚，沿严格祖先按编辑和压缩规则重建，每锚一次；同一历史条目可跨锚重复。",
+        "limitation": "归档投影，不是 provider 实收内容、token 或可节省的线上开销。",
+        "ratio": true
+      },
+      "system-prefixes": {
+        "label": "可重建 system 的前缀",
+        "value": 16451,
+        "unit": "个",
+        "denominator": {
+          "value": 19875,
+          "unit": "个已重建锚"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all.counts.with_system_projection；counts.measured",
+        "derivation": "以 assistant 条目为锚，沿严格祖先按编辑和压缩规则重建，每锚一次；同一历史条目可跨锚重复。",
+        "limitation": "归档投影，不是 provider 实收内容、token 或可节省的线上开销。",
+        "ratio": true
+      },
+      "repeated-prefixes": {
+        "label": "含重复回执的前缀",
+        "value": 11759,
+        "unit": "个",
+        "denominator": {
+          "value": 19875,
+          "unit": "个已重建锚"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all.counts.with_repeated_toolResult；counts.measured",
+        "derivation": "以 assistant 条目为锚，沿严格祖先按编辑和压缩规则重建，每锚一次；同一历史条目可跨锚重复。 同一前缀内同工具名、错误标志与正文的后件计为重复。",
+        "limitation": "归档投影，不是 provider 实收内容、token 或可节省的线上开销。",
+        "ratio": true
+      },
+      "prefix-body_records": {
+        "label": "每前缀正文条数 p50",
+        "value": 93,
+        "unit": "条",
+        "denominator": {
+          "value": 19875,
+          "unit": "个已重建锚"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all.measurements.body_records",
+        "derivation": "以 assistant 条目为锚，沿严格祖先按编辑和压缩规则重建，每锚一次；同一历史条目可跨锚重复。 各锚分别统计，再取最近秩 p50。",
+        "limitation": "归档投影，不是 provider 实收内容、token 或可节省的线上开销。",
+        "ratio": false
+      },
+      "prefix-body_field_json_bytes": {
+        "label": "每前缀非 system 正文 p50",
+        "value": 424607,
+        "unit": "B",
+        "denominator": {
+          "value": 19875,
+          "unit": "个已重建锚"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all.measurements.body_field_json_bytes",
+        "derivation": "以 assistant 条目为锚，沿严格祖先按编辑和压缩规则重建，每锚一次；同一历史条目可跨锚重复。 各锚分别统计，再取最近秩 p50。",
+        "limitation": "归档投影，不是 provider 实收内容、token 或可节省的线上开销。",
+        "ratio": false
+      },
+      "repeated-bytes": {
+        "label": "重复后件占回执正文",
+        "value": 0.9740097645757709,
+        "unit": "%",
+        "denominator": {
+          "value": 5722211114,
+          "unit": "B（归档正文代理）"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all.measurements.{repeat_toolResult,toolResult}_field_json_bytes.sum",
+        "derivation": "以 assistant 条目为锚，沿严格祖先按编辑和压缩规则重建，每锚一次；同一历史条目可跨锚重复。 分子为 55,734,895 B；前缀内以工具名、错误标志与正文识别重复，仅计后件。",
+        "limitation": "归档投影，不是 provider 实收内容、token 或可节省的线上开销。",
+        "ratio": false
+      },
+      "tool-body-share": {
+        "label": "回执占非 system 正文",
+        "value": 55.37855457261473,
+        "unit": "%",
+        "denominator": {
+          "value": 10332900810,
+          "unit": "B（归档正文代理）"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.assistant_parent_prefix_by_prior_assistant_count.all.measurements.{toolResult,body}_field_json_bytes.sum",
+        "derivation": "以 assistant 条目为锚，沿严格祖先按编辑和压缩规则重建，每锚一次；同一历史条目可跨锚重复。 分子为 5,722,211,114 B；前缀内以工具名、错误标志与正文识别重复，仅计后件。",
+        "limitation": "归档投影，不是 provider 实收内容、token 或可节省的线上开销。",
+        "ratio": false
+      },
+      "cut-decrease": {
+        "label": "正文代理缩小",
+        "value": 107,
+        "unit": "对",
+        "denominator": {
+          "value": 107,
+          "unit": "对可比较压缩点"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.compaction_pairs.counts.{body_size_decreased,measured_pairs}",
+        "derivation": "每个 compaction 条目一次，分别以 parent 与自身为叶重建，比较非 system 正文 UTF-8 字节代理。",
+        "limitation": "切点不可验证的样本不比较；不是压缩成功率或语义保留率。",
+        "ratio": true
+      },
+      "cut-delta": {
+        "label": "配对差值 p50",
+        "value": -752546,
+        "unit": "B",
+        "denominator": {
+          "value": 107,
+          "unit": "对可比较压缩点"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · context_assembly.compaction_pairs.measurements.after_minus_before_body_field_json_bytes",
+        "derivation": "每个 compaction 条目一次，分别以 parent 与自身为叶重建，比较非 system 正文 UTF-8 字节代理。 对逐对「压缩后 − 压缩前」取最近秩 p50。",
+        "limitation": "归档投影，不是 provider 实收内容、token 或可节省的线上开销。",
+        "ratio": false
+      },
+      "tool-slots": {
+        "label": "模型 ToolCall 槽",
+        "value": 28419,
+        "unit": "个",
+        "denominator": {
+          "value": 19875,
+          "unit": "条 AssistantMessage"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "harness-stats.json · tool_execution.by_recorded_tool_name.*.counts.call_slots",
+        "derivation": "按 assistant 物理条目内的内容块槽位计，每槽一次。",
+        "limitation": "模型提出的调用，不等于进入执行器，也不计脚本内子调用。",
+        "ratio": false
+      },
+      "tool-errors": {
+        "label": "回执标错",
+        "value": 1177,
+        "unit": "条",
+        "denominator": {
+          "value": 28357,
+          "unit": "条含布尔 isError 的 ToolResult"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "harness-stats.json · tool_execution.by_recorded_tool_name.*.counts.isError_{true,false}",
+        "derivation": "按结果条目计一次，未知标记不进分母。",
+        "limitation": "最终归档标签可被扩展改变，也可来自预检失败或合成结果；不是执行器失败率。",
+        "ratio": true
+      },
+      "tool-ok": {
+        "label": "回执报告 isError=false",
+        "value": 27180,
+        "unit": "条",
+        "denominator": {
+          "value": 28357,
+          "unit": "条含布尔 isError 的 ToolResult"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "harness-stats.json · tool_execution.by_recorded_tool_name.*.counts.isError_{true,false}",
+        "derivation": "按结果条目计一次，未知标记不进分母。",
+        "limitation": "未标错不表示执行成功、执行了工具或完成了用户目标。",
+        "ratio": true
+      },
+      "tool-timing": {
+        "label": "有计时字段的回执",
+        "value": 13981,
+        "unit": "条",
+        "denominator": {
+          "value": 28357,
+          "unit": "条 ToolResult"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "harness-stats.json · tool_execution.by_recorded_tool_name.*.measurements.result_duration_ms.n",
+        "derivation": "按结果条目计一次，缺失不补零。",
+        "limitation": "不是排队、前置 Hook 或用户等待；分工具的时长分布见图表。",
+        "ratio": true
+      },
+      "paired-tools": {
+        "label": "有同祖先槽位配对的回执",
+        "value": 28357,
+        "unit": "条",
+        "denominator": {
+          "value": 28357,
+          "unit": "条 v3 ToolResult"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "tool-stats.json · v3.*.counts.{result_paired,result_messages}",
+        "derivation": "每条回执沿父链匹配完整 Call ID；只接受恰好一个祖先且工具名相同；合计互斥布局。",
+        "limitation": "归档关联而非成功执行证据；兄弟分支的回执不能给另一支补配。",
+        "ratio": true
+      },
+      "slot-results": {
+        "label": "可配到回执的模型槽",
+        "value": 28357,
+        "unit": "个",
+        "denominator": {
+          "value": 28419,
+          "unit": "个模型 ToolCall 槽"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "tool-stats.json · v3.*.counts.{calls_with_named_result,calls}",
+        "derivation": "沿用同祖先回执配对；每个模型槽有至少一个可配的后代回执即计一次；合计互斥布局。",
+        "limitation": "无回执可能是截断、跳过或工具尚未结算，不作为工具错误。",
+        "ratio": true
+      },
+      "changed-repeat": {
+        "label": "同参可比后件结果不同",
+        "value": 423,
+        "unit": "个",
+        "denominator": {
+          "value": 783,
+          "unit": "个同参可比后件"
+        },
+        "coverage": "327 份顶层布局 v3 Session · 不含嵌套布局",
+        "evidence": "Program Reconstructed",
+        "source": "tool-stats.json · v3.top_level.repeat.{exact_result_different,comparable_exact}",
+        "derivation": "每个后件找最近同名、规范化同参的祖先槽；先前回执必须已在当前父链出现且唯一，当前槽也须有唯一可配回执；比较 isError + content 的规范化 JSON，不含 details。",
+        "limitation": "分母是后件，不是 Session；结果变化不证明数据失效、重试、因果或应去重。",
+        "ratio": true
+      },
+      "nested-lists": {
+        "label": "带 nestedCalls 列表的父回执",
+        "value": 83,
+        "unit": "条",
+        "denominator": {
+          "value": 84,
+          "unit": "条 codemode ToolResult"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Session Observed",
+        "source": "harness-stats.json · tool_execution.codemode.counts",
+        "derivation": "按父 ToolResult 计一次，不与 details.calls 相加。",
+        "limitation": "列表有界；缺项或 complete=false 都不代表某个子调用未执行。",
+        "ratio": true
+      },
+      "side-start": {
+        "label": "sidecar start 行",
+        "value": 149,
+        "unit": "行",
+        "denominator": {
+          "value": 5,
+          "unit": "份局部 sidecar"
+        },
+        "coverage": "第三方子进程 sidecar · 只对文件内已记录行有效",
+        "evidence": "Event Observed",
+        "source": "census.json · counts.sidecar.tool_execution_start",
+        "derivation": "按源文件物理行计，不按消息或 Call ID 合并。",
+        "limitation": "第三方选录的同名事件，缺少可核对的 API 层和全量采集证明；不是 Extension / SDK 精确触发次数。",
+        "ratio": false
+      },
+      "side-end": {
+        "label": "sidecar end 行",
+        "value": 149,
+        "unit": "行",
+        "denominator": {
+          "value": 5,
+          "unit": "份局部 sidecar"
+        },
+        "coverage": "第三方子进程 sidecar · 只对文件内已记录行有效",
+        "evidence": "Event Observed",
+        "source": "census.json · counts.sidecar.tool_execution_end",
+        "derivation": "按源文件物理行计，不按消息或 Call ID 合并。",
+        "limitation": "第三方选录的同名事件，缺少可核对的 API 层和全量采集证明；不是 Extension / SDK 精确触发次数。",
+        "ratio": false
+      },
+      "side-message": {
+        "label": "sidecar message_end 行",
+        "value": 247,
+        "unit": "行",
+        "denominator": {
+          "value": 5,
+          "unit": "份局部 sidecar"
+        },
+        "coverage": "第三方子进程 sidecar · 只对文件内已记录行有效",
+        "evidence": "Event Observed",
+        "source": "census.json · counts.sidecar.message_end",
+        "derivation": "按源文件物理行计，不按消息或 Call ID 合并。",
+        "limitation": "第三方选录的同名事件，缺少可核对的 API 层和全量采集证明；不是 Extension / SDK 精确触发次数。",
+        "ratio": false
+      },
+      "side-joined": {
+        "label": "与 Session 配对的侧录 span",
+        "value": 149,
+        "unit": "对",
+        "denominator": {
+          "value": 149,
+          "unit": "条侧录 start"
+        },
+        "coverage": "仅局部 sidecar",
+        "evidence": "Program Reconstructed",
+        "source": "event-join.json · [*].counts.completed_spans_joined_to_session",
+        "derivation": "逐文件按完整 Call ID 配对 start/end，校验同一祖先槽位与回执、工具名及错误标志。",
+        "limitation": "配对的是通知跨度，不证明进入 execute。",
+        "ratio": true
+      },
+      "side-coverage": {
+        "label": "有工具侧录配对的 Session",
+        "value": 5,
+        "unit": "份",
+        "denominator": {
+          "value": 419,
+          "unit": "份 v3 Session"
+        },
+        "coverage": "侧录关联至 v3 Session 全库",
+        "evidence": "Program Reconstructed",
+        "source": "event-join.json · [*].matched_sessions",
+        "derivation": "跨 sidecar 按匹配的 Session ID 去重。",
+        "limitation": "不是随机抽样，不能外推至无 sidecar 的会话。",
+        "ratio": true
+      },
+      "overlapping-starts": {
+        "label": "已有未闭合 span 时的 start",
+        "value": 66,
+        "unit": "条",
+        "denominator": {
+          "value": 149,
+          "unit": "条已采 start"
+        },
+        "coverage": "第三方 sidecar · 已采的工具起止子集",
+        "evidence": "Program Reconstructed",
+        "source": "event-join.json · [*].counts.{starts,starts_with_open_span}",
+        "derivation": "逐文件按事件行序，以完整 Call ID 维护 open 集合，计当时已有 open 项的 start。",
+        "limitation": "不是 CPU 并行率、执行器重叠时间或全库并发率。",
+        "ratio": true
+      },
+      "ancestor-neighbors": {
+        "label": "有前驱且中间无归档 user",
+        "value": 17797,
+        "unit": "条",
+        "denominator": {
+          "value": 19875,
+          "unit": "条 AssistantMessage"
+        },
+        "coverage": "v3 Session 全库 · 全树物理记录",
+        "evidence": "Program Reconstructed",
+        "source": "harness-stats.json · control_flow.assistant_transitions_by_user_presence.without_user.*",
+        "derivation": "每个当前响应沿 parentId 找最近祖先 assistant，并检查中间 user 记录；每个当前响应最多一次。",
+        "limitation": "不是 continuation 次数、自动重试、同一次 Run 或 Turn 的证明。",
+        "ratio": true
+      }
+    },
+    "entities": {
+      "pipeline:context": [
+        "prefix-body_field_json_bytes",
+        "prefixes",
+        "repeated-prefixes",
+        "tool-body-share"
+      ],
+      "pipeline:model": [
+        "assistant",
+        "assistant-coverage",
+        "assistant-fail"
+      ],
+      "pipeline:tools": [
+        "tool-slots",
+        "slot-results",
+        "tool-errors"
+      ],
+      "pipeline:control": [
+        "ancestor-neighbors",
+        "assistant-fail",
+        "omissions"
+      ],
+      "pipeline:session": [
+        "sessions",
+        "entries",
+        "branched"
+      ],
+      "branch:tool-bypass": [
+        "assistant-fail"
+      ],
+      "branch:continue": [
+        "ancestor-neighbors"
+      ],
+      "branch:idle": [],
+      "core:context/input": [
+        "user"
+      ],
+      "core:context/loadout": [
+        "system-prefixes",
+        "system"
+      ],
+      "core:context/projection": [
+        "prefixes",
+        "prefix-body_records",
+        "prefix-body_field_json_bytes",
+        "repeated-prefixes",
+        "repeated-bytes",
+        "tool-body-share"
+      ],
+      "core:context/transform": [],
+      "core:model/invocation": [
+        "assistant",
+        "thinking",
+        "entry-model_change"
+      ],
+      "core:model/transport": [
+        "assistant-timing"
+      ],
+      "core:model/stream": [],
+      "core:model/commit": [
+        "assistant",
+        "assistant-fail",
+        "tool-slots"
+      ],
+      "core:tools/dispatch": [
+        "tool-slots",
+        "side-start"
+      ],
+      "core:tools/execute": [
+        "tool-timing",
+        "overlapping-starts"
+      ],
+      "core:tools/codemode": [
+        "nested-lists"
+      ],
+      "core:tools/results": [
+        "toolResult",
+        "tool-errors",
+        "tool-ok",
+        "paired-tools",
+        "slot-results",
+        "changed-repeat",
+        "side-end",
+        "side-joined",
+        "side-coverage"
+      ],
+      "core:control/turn": [],
+      "core:control/run": [
+        "ancestor-neighbors"
+      ],
+      "core:control/recovery": [
+        "omissions",
+        "entry-compaction",
+        "cut-decrease",
+        "cut-delta"
+      ],
+      "core:control/settle": [],
+      "core:control/session": [
+        "entries",
+        "entry-branch_summary",
+        "entry-compaction",
+        "entry-context_edit",
+        "entry-custom",
+        "entry-custom_message",
+        "entry-label",
+        "entry-message",
+        "entry-model_change",
+        "entry-session_info",
+        "entry-thinking_level_change"
+      ],
+      "operation:open": [
+        "sessions"
+      ],
+      "operation:switch": [],
+      "operation:fork": [
+        "parent-link"
+      ],
+      "operation:tree": [
+        "branched"
+      ],
+      "operation:compact": [
+        "entry-compaction",
+        "compaction-coverage",
+        "cut-decrease",
+        "cut-delta"
+      ],
+      "operation:rename": [
+        "entry-session_info",
+        "session_info-coverage"
+      ],
+      "operation:shutdown": [],
+      "event:extension/project_trust": [],
+      "event:extension/resources_discover": [],
+      "event:extension/mcp_servers_change": [],
+      "event:extension/session_start": [
+        "sessions"
+      ],
+      "event:extension/session_info_changed": [
+        "entry-session_info"
+      ],
+      "event:extension/session_before_switch": [],
+      "event:extension/session_before_fork": [
+        "parent-link"
+      ],
+      "event:extension/session_before_compact": [
+        "entry-compaction"
+      ],
+      "event:extension/session_compact": [
+        "entry-compaction",
+        "cut-delta"
+      ],
+      "event:extension/session_compact_failed": [],
+      "event:extension/session_before_tree": [
+        "branched"
+      ],
+      "event:extension/session_tree": [
+        "branched"
+      ],
+      "event:extension/session_shutdown": [],
+      "event:extension/before_agent_start": [],
+      "event:extension/agent_start": [],
+      "event:extension/agent_end": [],
+      "event:extension/agent_before_settle": [],
+      "event:extension/agent_settled": [],
+      "event:extension/ui_prompt_start": [],
+      "event:extension/ui_prompt_end": [],
+      "event:extension/turn_start": [],
+      "event:extension/turn_end": [],
+      "event:extension/message_start": [],
+      "event:extension/message_update": [],
+      "event:extension/message_end": [
+        "side-message"
+      ],
+      "event:extension/context": [
+        "prefixes"
+      ],
+      "event:extension/context_with_system": [],
+      "event:extension/before_provider_headers": [],
+      "event:extension/before_provider_request": [],
+      "event:extension/after_provider_response": [],
+      "event:extension/provider_stream_event": [],
+      "event:extension/cache_warming_decision": [],
+      "event:extension/model_select": [
+        "entry-model_change"
+      ],
+      "event:extension/thinking_level_select": [
+        "entry-thinking_level_change"
+      ],
+      "event:extension/tool_execution_start": [
+        "side-start"
+      ],
+      "event:extension/tool_execution_update": [],
+      "event:extension/tool_execution_end": [
+        "side-end"
+      ],
+      "event:extension/tool_call": [
+        "tool-slots"
+      ],
+      "event:extension/tool_result": [
+        "toolResult"
+      ],
+      "event:extension/input": [
+        "user"
+      ],
+      "event:extension/user_bash": [
+        "bashExecution",
+        "bashExecution-coverage"
+      ],
+      "event:sdk/agent_start": [],
+      "event:sdk/agent_end": [],
+      "event:sdk/turn_start": [],
+      "event:sdk/turn_end": [],
+      "event:sdk/message_start": [],
+      "event:sdk/message_update": [],
+      "event:sdk/message_end": [
+        "side-message"
+      ],
+      "event:sdk/tool_execution_start": [
+        "side-start"
+      ],
+      "event:sdk/tool_execution_update": [],
+      "event:sdk/tool_execution_end": [
+        "side-end"
+      ],
+      "event:sdk/agent_settled": [],
+      "event:sdk/queue_update": [],
+      "event:sdk/entry_appended": [
+        "entries"
+      ],
+      "event:sdk/session_info_changed": [
+        "entry-session_info"
+      ],
+      "event:sdk/thinking_level_changed": [
+        "entry-thinking_level_change"
+      ],
+      "event:sdk/bash_execution_update": [
+        "bashExecution"
+      ],
+      "event:sdk/compaction_start": [
+        "entry-compaction"
+      ],
+      "event:sdk/compaction_end": [
+        "entry-compaction",
+        "cut-delta"
+      ],
+      "event:sdk/auto_retry_start": [
+        "omissions"
+      ],
+      "event:sdk/auto_retry_end": [],
+      "event:sdk/summarization_retry_scheduled": [],
+      "event:sdk/summarization_retry_attempt_start": [],
+      "event:sdk/summarization_retry_finished": [],
+      "hook:input": [],
+      "hook:before-agent-start": [],
+      "hook:refresh": [],
+      "hook:loadout": [],
+      "hook:project": [],
+      "hook:tree": [],
+      "hook:context": [],
+      "hook:headers": [],
+      "hook:payload": [],
+      "hook:response": [],
+      "hook:provider-stream": [],
+      "hook:delta": [],
+      "hook:message-end": [],
+      "hook:tool-start": [],
+      "hook:before-tool": [],
+      "hook:tool-update": [],
+      "hook:nested-hooks": [],
+      "hook:nested-events": [],
+      "hook:parent-message": [],
+      "hook:after-tool": [],
+      "hook:tool-end": [],
+      "hook:finish-turn": [],
+      "hook:turn-end": [],
+      "hook:run-events": [],
+      "hook:queue": [],
+      "hook:retry": [],
+      "hook:compact": [],
+      "hook:before-settle": [],
+      "hook:settled": [],
+      "hook:replace-session": [],
+      "hook:append": []
+    }
+  },
+  "events": {
+    "extension": {
+      "project_trust": {
+        "trigger": "启动或 Session 替换进入尚未解析信任的项目时，在加载项目扩展前询问全局／CLI 扩展；已有显式 override 或无待授权资源时跳过。",
+        "effect": "首个 yes/no 生效并跳过内建询问；可 remember；undecided 继续默认流程。",
+        "payload": "cwd；返回 trusted、remember",
+        "gap": "Session header 有 cwd，没有信任候选、决策历史或进程缓存。",
+        "collect": "在 trust 解析与决策出口记录触发、决策来源、是否缓存和结果，不采路径。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/project-trust.ts#L38-L75",
+        "node": "control/session",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Startup / Resources"
+      },
+      "resources_discover": {
+        "trigger": "绑定的资源加载阶段，在 session_start 之后请求附加资源；reload 单独标记，无订阅时跳过。",
+        "effect": "可贡献 skill、prompt、theme 路径；收集 handlers 的结果，不是逐次请求 Hook。",
+        "payload": "cwd、reason；返回三类路径列表",
+        "gap": "system 分节不能归因于本事件，且不含发现失败或未使用资源。",
+        "collect": "在 emitResourcesDiscover 记录阶段、handler 数、各资源类的贡献数量。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L1489-L1537",
+        "node": "context/loadout",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Startup / Resources"
+      },
+      "mcp_servers_change": {
+        "trigger": "扩展绑定后，有效注册／替换／注销触发完整快照；扩展加载期间的初始注册不发。",
+        "effect": "通知，无 veto；分发不等待，密集变更可交错。实现该事件的扩展承担连接职责。",
+        "payload": "servers（注册快照）",
+        "gap": "Session 无注册表变更；工具声明不是成功连接或注册变更。",
+        "collect": "在 registry 变更与 dispatch 边界记录全量数量、变化类型和 generation。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L452-L474",
+        "node": "context/loadout",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Startup / Resources"
+      },
+      "session_start": {
+        "trigger": "绑定扩展 dispatch；可在 startup、new、resume、fork 或 reload 发生，同一文件可多次绑定。",
+        "effect": "通知，可建立 session-scoped 状态。",
+        "payload": "reason、previousSessionFile（按路径）",
+        "gap": "header 只见被保存的文件；无法识别 resume、reload、重绑或 ephemeral 会话。",
+        "collect": "在绑定时记录实例 ID、操作 ID、脱敏前后 Session ID 与 reason。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3428-L3453",
+        "node": "control/session",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_info_changed": {
+        "trigger": "setSessionName 先追加 session_info 再发 SDK，Extension dispatch 从调用方异步启动。",
+        "effect": "通知，不能撤销已写入的名称。",
+        "payload": "name（归一化后；可 undefined）",
+        "gap": "有 session_info 条目，不能证实历史代码走了哪条分发路径或某个扩展实际收到。",
+        "collect": "在 Extension dispatch 处记录 rename 操作 ID、entry ID 和是否清空，不采名称。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L4117-L4123",
+        "node": "control/session",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_before_switch": {
+        "trigger": "宿主准备 new / resume 时先向旧 runner 请求；批准且成功替换才接旧 shutdown / 新 start。",
+        "effect": "可 cancel；欲打开的目标不一定能打开。",
+        "payload": "reason、targetSessionFile（resume）",
+        "gap": "条目和 header 没有切换尝试、取消或原实例离开记录。",
+        "collect": "在新建／切换入口记录操作 ID、原因、允许／取消／失败以及新旧 Session ID。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session-runtime.ts#L155-L195",
+        "node": "control/session",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_before_fork": {
+        "trigger": "fork 或 clone 选择分支位置后、替换会话前向旧 runner 请求。",
+        "effect": "可 cancel；skipConversationRestore 是预留，不应解释为已实现的恢复开关。",
+        "payload": "entryId、position（before/at）",
+        "gap": "parentSession 只表示文件关系；没有尝试、取消、位置，不能反推事件次数。",
+        "collect": "在 fork 入口和出口记录操作 ID、来源 Session/entry、position、结果。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session-runtime.ts#L174-L186",
+        "node": "control/session",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_before_compact": {
+        "trigger": "手工或自动压缩获得 preparation 后、调用摘要/提交前；缺 preparation 的路径不到这里。",
+        "effect": "可 cancel 或提供 compaction；切点仍需校验。",
+        "payload": "reason、willRetry、preparation、branchEntries、customInstructions、signal",
+        "gap": "归档只存提交结果；条目还可由 boundary draft 写入。无准备失败、取消或尝试标识。",
+        "collect": "记录 compaction ID、reason、输入大小、preparation/override/cancel 结果。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3285-L3326",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_compact": {
+        "trigger": "成功应用压缩，先 append 并刷新投影后通知；通常在对应 SDK compaction_end 之前。",
+        "effect": "通知，不能取消已提交的压缩。",
+        "payload": "compactionEntry、fromExtension、reason、willRetry",
+        "gap": "可见压缩条目，但 draft 也能追加；历史没有证明每条走过该 dispatch。",
+        "collect": "在成功通知处关联 compaction ID、entry ID、来源及是否续行。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3339-L3381",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_compact_failed": {
+        "trigger": "压缩失败或取消；手动/自动失败通知在 SDK compaction_end 后；重复 overflow 保护可跳过 before。",
+        "effect": "通知，不能改失败分类。",
+        "payload": "reason、errorMessage?、aborted、willRetry、fromExtension",
+        "gap": "未成功提交不会有相应 compaction 行；无可用失败分母，也不能以「没有摘要」判断失败。",
+        "collect": "在失败/取消出口记录 compaction ID、phase、reason、错误分类及是否有 start。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1118-L1122",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_before_tree": {
+        "trigger": "navigateTree 准备离开旧叶时、可选的分支摘要生成前；无实际导航或无 handler 的路径可不发。",
+        "effect": "可 cancel、改摘要说明与 label；替换摘要以请求生成摘要为前提。",
+        "payload": "preparation（目标／旧叶／共同祖先／摘要选项）、signal",
+        "gap": "父链和摘要条目不含纯导航、取消和尝试历史。",
+        "collect": "在导航准备处记录导航 ID、目标/旧叶、请求总结及跳过／取消原因。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L4139-L4229",
+        "node": "context/projection",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_tree": {
+        "trigger": "应用导航并重建消息/工具后通知；可只移内存叶，handler 此时可以再次导航。",
+        "effect": "通知，无 veto。",
+        "payload": "newLeafId、oldLeafId、summaryEntry?、fromExtension",
+        "gap": "文件末链和结构叶都不是活动叶时间线。",
+        "collect": "在应用导航后关联导航 ID、前后叶、摘要 entry（若有）与结果。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L4295-L4340",
+        "node": "context/projection",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "session_shutdown": {
+        "trigger": "退出、reload 或替换时清理旧实例；替换先等待活动 abort 收敛，再处理 shutdown 与新实例绑定。",
+        "effect": "通知，扩展可清理资源；不是 agent_end，也不能证明崩溃路径经过。",
+        "payload": "reason、targetSessionFile（按路径）",
+        "gap": "物理末条或最后消息不代表 teardown，崩溃也可能没通知。",
+        "collect": "在 teardown dispatch 记录实例 ID、操作 ID、reason，区分未闭合实例。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session-runtime.ts#L188-L202",
+        "node": "control/session",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session Events"
+      },
+      "before_agent_start": {
+        "trigger": "外层宿主准备 Run 时在 Core prompt 前触发；低层 retry 的 continue 不重新发本事件。",
+        "effect": "可附加自定义消息、调整 system 选项与工具或强制 system prompt。",
+        "payload": "messageType；prompt/images 或自定义 message；systemPrompt、systemPromptOptions",
+        "gap": "起始消息和 system 差量不表明 handler 是否触发、覆盖了什么或低层重开了几次。",
+        "collect": "在 emitBeforeAgentStart 记录活动 ID、入口来源、返回决策和增补数量。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L2011-L2062",
+        "node": "context/input",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Agent Lifecycle"
+      },
+      "agent_start": {
+        "trigger": "Core 每启动一次 Run，Coding 转发给扩展并重置 turnIndex；一次宿主活动可启动多个 Run。",
+        "effect": "通知，无 veto。",
+        "payload": "无额外载荷",
+        "gap": "消息或 user 记录不足以划分 run，失败也可能在首次 Run 之前。",
+        "collect": "在 _emitExtensionEvent 关联 activity ID 与新 run ID，记录启动原因。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1354-L1385",
+        "node": "control/run",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Agent Lifecycle"
+      },
+      "agent_end": {
+        "trigger": "Core Run 末端通知；之后宿主还可 retry、压缩恢复或处理队列。",
+        "effect": "通知；handler 可另行入队。",
+        "payload": "messages（该低层 Run）；无 SDK 的 willRetry",
+        "gap": "归档无 Run 边界；stopReason 或文件尾不是 agent_end。",
+        "collect": "在扩展桥接记录 run ID、最终 stopReason 与消息数；另记宿主后续决策。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1354-L1448",
+        "node": "control/run",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Agent Lifecycle"
+      },
+      "agent_before_settle": {
+        "trigger": "常规恢复和队列已处理，宿主尝试收敛前；可续行后再次到达此边界。",
+        "effect": "可提议受验证的 entries 和 continue；活动取消时已接受 drafts 仍可写入，但不续行。",
+        "payload": "outcome、entries、continue、context",
+        "gap": "可见的 drafts 没有归因，不能还原触发/拒绝/续行。",
+        "collect": "在 emitBoundary 入口和提交后记录 activity ID、边界序号、接受/拒绝、实际续行。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L2102-L2129",
+        "node": "control/settle",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Agent Lifecycle"
+      },
+      "agent_settled": {
+        "trigger": "活动已准备且不再自动推进后先发 Extension，再发 SDK；准备阶段提前失败可两者都不发。",
+        "effect": "通知，不是 veto、用户验收或 waitForIdle 已返回。",
+        "payload": "aborted",
+        "gap": "归档无活动终点、abort 状态和用户等待。",
+        "collect": "在 _emitAgentSettled 记录 activity ID、aborted、单调时间和结束分类。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1143-L1166",
+        "node": "control/settle",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Agent Lifecycle"
+      },
+      "ui_prompt_start": {
+        "trigger": "受包装的有 UI 环境进入最外层阻塞 select/confirm/input/editor/custom；重叠调用合并。",
+        "effect": "尽力通知，不等待 handler，也不改变 UI 结果。",
+        "payload": "reason=ui_prompt、kind、title?",
+        "gap": "没有阻塞 UI 开始行；归档 user 消息不是提示次数。",
+        "collect": "在 UI 包装器记录等待 span ID、kind、单调开始时间；不采标题或输入。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L582-L636",
+        "node": "control/settle",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Agent Lifecycle"
+      },
+      "ui_prompt_end": {
+        "trigger": "已发 start 的外层等待跨度在最后一个重叠弹窗退出时结束，含异常退出（finally）。",
+        "effect": "尽力通知，不等待 handler。",
+        "payload": "reason=ui_prompt、外层 kind、title?",
+        "gap": "Session 无等待结束、配对键或真实耗时。",
+        "collect": "与 start 共用 span ID，记录关闭/异常结果与单调结束时间，标记未闭合。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L595-L636",
+        "node": "control/settle",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Agent Lifecycle"
+      },
+      "turn_start": {
+        "trigger": "Core 选定新 Turn 发通知；Coding 递增每 Run 独立的 turnIndex。",
+        "effect": "通知，无 veto。",
+        "payload": "turnIndex、timestamp",
+        "gap": "Session 没有 turnIndex 或 Core Run ID；无法从 assistant 行反推所有边界。",
+        "collect": "记录 run ID、turnIndex、单调时间与是否属于低层重开。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1354-L1385",
+        "node": "control/turn",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Turn / Message"
+      },
+      "turn_end": {
+        "trigger": "常规路径在本轮消息提交后由 finishTurn 分发，再发 Core 通知；合成错误可在 Core 转发时补分发。",
+        "effect": "可提交条目草案、请求下一轮；false 不拦自然续行；error/aborted 硬退出不采纳续行。",
+        "payload": "turnIndex、message、toolResults、entry IDs、outcome、entries、continue、context",
+        "gap": "有 assistant / ToolResult / 编辑或 draft，但没有该边界或提案来源、决定。",
+        "collect": "在 _dispatchTurnEndBoundary 记录 run/turn ID、entry IDs、outcome、提议与实际续行。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L911-L961",
+        "node": "control/turn",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Turn / Message"
+      },
+      "message_start": {
+        "trigger": "Core 开始发布一条消息；启动输入、合成消息、工具结果及流式 assistant 都可触发。",
+        "effect": "通知。父 toolResult 可由宿主先附加 nestedCalls 与子调用 usage。",
+        "payload": "message",
+        "gap": "只存最终可持久化消息；无 start，也不知中间候选状态。",
+        "collect": "在扩展桥接记录消息实例 ID、role、关联 Run/Turn 与起始时间。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1168-L1240",
+        "node": "model/stream",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Turn / Message"
+      },
+      "message_update": {
+        "trigger": "Core 消费抽象流中的 assistant 更新；一次响应可多次，也可没有。",
+        "effect": "通知，不是 tool call 执行，也不等同 provider 帧。",
+        "payload": "message（累计快照）、assistantMessageEvent",
+        "gap": "终态无法恢复增量顺序、次数或首增量延迟。",
+        "collect": "在桥接按消息 ID 聚合增量类型数、首/末时间和尺寸。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1385-L1448",
+        "node": "model/stream",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Turn / Message"
+      },
+      "message_end": {
+        "trigger": "Core 提交消息时经 Coding 发布；先扩展替换，再发 SDK，最后追加支持的 Session Entry。",
+        "effect": "可替换同角色终态，可能改变此后的工具决策；不能撤回流或请求。",
+        "payload": "message；返回 message?",
+        "gap": "归档只有最终消息；副录虽然捕获同名行，但未验证是这个 API 层。",
+        "collect": "在 emitMessageEnd 关联消息实例、role、前后尺寸、是否替换及最终 entry ID。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L1163-L1200",
+        "node": "model/commit",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Turn / Message"
+      },
+      "context": {
+        "trigger": "装配后由 transformContext 先发布非 system 消息视图；摘要等其他调用可绕过主 Loop。",
+        "effect": "可改消息列表；只影响本次请求。",
+        "payload": "messages（非 system）",
+        "gap": "只有历史投影，没有临时改写后的消息，也没有 Hook 分发。",
+        "collect": "在 emitContext 第一段记录 invocation ID、前后角色数量/字节与来源。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L1317-L1378",
+        "node": "context/transform",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Context / Provider"
+      },
+      "context_with_system": {
+        "trigger": "context 之后、工具声明过滤和强制 prompt 等后续处理前。",
+        "effect": "可改完整 transcript，包含 system；不写回 Session。",
+        "payload": "messages（含 system）",
+        "gap": "system checkpoints 不能给出该阶段实时输出或执行频率。",
+        "collect": "在 emitContext 第二段关联 invocation ID 记录 system/正文/工具声明的前后大小。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L1348-L1378",
+        "node": "context/transform",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Context / Provider"
+      },
+      "before_provider_headers": {
+        "trigger": "ModelRuntime 合并 headers 后、adapter 补自己的 headers 前；并非逐传输 attempt。",
+        "effect": "可原地修改，null 标记删除；不解释 handler 返回值。",
+        "payload": "headers",
+        "gap": "未存请求或 headers；不能用 AssistantMessage 推出该入口或发送次数。",
+        "collect": "在 transformHeaders 记录 invocation ID、能力覆盖、修改数，不采 header 值。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/model-runtime.ts#L672-L720",
+        "node": "model/invocation",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Context / Provider"
+      },
+      "before_provider_request": {
+        "trigger": "adapter 支持 onPayload 时提交准备好的 payload；某些重连或差量模式仍会在之后调整。",
+        "effect": "可返回非 undefined 替换 payload，处理按 handler 串接。",
+        "payload": "payload（provider 格式）",
+        "gap": "归档没有 adapter payload 或每次发送尝试，无法从终态还原改写。",
+        "collect": "在 onPayload 记录 invocation ID、adapter、修改及尺寸，再与传输层 attempt 关联。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/sdk.ts#L340-L443",
+        "node": "model/transport",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Context / Provider"
+      },
+      "after_provider_response": {
+        "trigger": "支持 onResponse 的 adapter 收到 HTTP response 时；成功时在消费流前，有 response 的重试可能多次。",
+        "effect": "通知；无 HTTP response 或 WS/流中错误不能靠它覆盖。",
+        "payload": "status、headers",
+        "gap": "没有 HTTP response / attempt ID；stopReason 和 durationMs 不能还原实际请求。",
+        "collect": "在 onResponse 关联 invocation/attempt ID，记 status、transport 和单调响应时间。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/ai/src/api/openai-responses.ts#L178-L243",
+        "node": "model/transport",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Context / Provider"
+      },
+      "provider_stream_event": {
+        "trigger": "支持的 adapter 解码 provider item 后、归一化前；一个流可能发很多条或不可用。",
+        "effect": "通知（视 data 为只读）；handler await 可延后消费。",
+        "payload": "provider、api、model、data",
+        "gap": "Session 仅终态，没有已解码 provider items；也不能用 message_update 反推。",
+        "collect": "按 stream/attempt ID 聚合 item 类型、数量、首末时间和采集能力。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/ai/src/api/openai-responses-shared.ts#L710-L725",
+        "node": "model/stream",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Context / Provider"
+      },
+      "cache_warming_decision": {
+        "trigger": "PromptCacheWarmer 在拟定刷新前发估算和默认选择；可能周期性发生或直接停止。",
+        "effect": "可覆盖 warm / stop，最后一个有效 action 生效；stop 结束当前轮 warming。",
+        "payload": "warmCost、missCost、continuationProbability、action",
+        "gap": "缓存 usage 或标记不是决策记录；无跳过原因和真实刷新覆盖。",
+        "collect": "在决策与刷新尝试边界关联 decision ID，记录 action、覆盖值、估算及是否实际发送。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/cache-warmer.ts#L205-L276",
+        "node": "model/invocation",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Context / Provider"
+      },
+      "model_select": {
+        "trigger": "显式 set 或 cycle 的模型选择路径通知；恢复 Session 不因此触发，虚拟模型逐请求路由另有路径。",
+        "effect": "通知，无 veto；选择未变化不发。",
+        "payload": "model、previousModel?、source（类型允许 restore，源码无对应发射）",
+        "gap": "model_change 与响应模型只见归档选择或状态，不能区分初始化、路由、通知及 handler。",
+        "collect": "在模型选择分发记录 source、匿名前后模型、是否同值和关联 entry。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L2640-L2709",
+        "node": "model/invocation",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Model"
+      },
+      "thinking_level_select": {
+        "trigger": "有效 thinking level 变化后发布；按模型能力夹取；SDK thinking_level_changed 在前。",
+        "effect": "通知；写条目后发，不等待 handler 返回。",
+        "payload": "level、previousLevel",
+        "gap": "setting marker 可包含初始状态；响应字段不含变更源或事件。",
+        "collect": "在 setThinkingLevel 分发记录前后有效值、模型能力以及关联 entry。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L2774-L2813",
+        "node": "model/invocation",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Model"
+      },
+      "tool_execution_start": {
+        "trigger": "顶层槽位预检前；length 合成路径也可发。嵌套 start 可早于排队后的实际执行。",
+        "effect": "通知，不代表许可或 execute 入口。",
+        "payload": "toolCallId、toolName、args、parentToolCallId?",
+        "gap": "ToolCall 是模型意图；sidecar 共用事件名，不能确认 Extension 层。",
+        "collect": "在扩展桥接记录调用键、直接父键、槽位、时间与 synthesized 分支。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/agent/src/agent-loop.ts#L488-L577",
+        "node": "tools/dispatch",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Tool"
+      },
+      "tool_execution_update": {
+        "trigger": "执行器调用 onUpdate 时，经宿主转发；某些工具从不发，其他可多次发，嵌套可交错。",
+        "effect": "通知，不是模型参数增量。",
+        "payload": "toolCallId、toolName、args、partialResult、parentToolCallId?",
+        "gap": "ToolResult 仅保存最终结果或部分自有快照，没有 progress 事件。",
+        "collect": "在转发处按调用键统计 update 次数、首末时间和大小。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/agent/src/agent-loop.ts#L825-L861",
+        "node": "tools/execute",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Tool"
+      },
+      "tool_execution_end": {
+        "trigger": "每槽最终结果的通知；可能是合成失败。并行槽位可按完成顺序结束，ToolResultMessage 仍按槽位序提交。",
+        "effect": "通知，不修改结果。",
+        "payload": "toolCallId、toolName、result、isError、durationMs?、parentToolCallId?",
+        "gap": "回执行序不等于完成序；已有同名侧录不能归因 Extension。",
+        "collect": "在扩展桥接记录调用键、end 分类、execute 耗时可用性及完成顺序。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/agent/src/agent-loop.ts#L540-L692",
+        "node": "tools/results",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Tool"
+      },
+      "tool_call": {
+        "trigger": "实际工具路径中，查找、准备和 schema 校验成功后、execute 前；并行批先顺序进行整批预检；嵌套可达。",
+        "effect": "可原地改 input（不重验），或 block/说明；阻断时 terminate 可参与批次判断。",
+        "payload": "toolCallId、toolName、input、parentToolCallId?；返回 block/reason/terminate",
+        "gap": "持久化的是模型参数或最终回执，不能区分校验没过、扩展阻断、执行器失败。",
+        "collect": "在 _beforeToolCall 和 execute 入口关联调用键，分别记录预检、阻断、变更、是否执行。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L717-L765",
+        "node": "tools/execute",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Tool"
+      },
+      "tool_result": {
+        "trigger": "实际 execute 返回或抛错后，before 预检早退及 length 合成结果不发；嵌套也可到达。",
+        "effect": "可累积改 content/details/structuredContent/isError/usage；扩展返回不支持 terminate（Core Hook 可改）。",
+        "payload": "toolCallId、toolName、input、content、details、isError、usage?、structuredContent?、parentToolCallId?",
+        "gap": "ToolResultMessage 是后续归并结果；无 Hook 前字段、修改者及运行状态。",
+        "collect": "在 _afterToolCall 关联调用键，记录耗时、前后错误标记、尺寸和是否覆盖。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L1231-L1279",
+        "node": "tools/results",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Tool"
+      },
+      "input": {
+        "trigger": "普通 prompt 路径在 extension 命令之后、skill/template 展开或入队前；已处理命令等路径跳过。",
+        "effect": "可串接改 text/images；首个 handled 结束普通 agent 路径。",
+        "payload": "text、images?、source、streamingBehavior?",
+        "gap": "只存经处理且提交的消息；原始输入、handled、排队等待和部分命令不可见。",
+        "collect": "在 emitInput 记录输入 ID、来源、长度/图像数、继续/改写/消费/排队结果。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L2126-L2256",
+        "node": "context/input",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Input / User Bash"
+      },
+      "user_bash": {
+        "trigger": "交互 ! / !! 与 RPC bash 的宿主入口可在默认 shell backend 前分发；直接 SDK 调用底层执行器可绕过，也不是模型 bash 工具。",
+        "effect": "首个有效结果接管 operations 或直接提供 result；handler 失败时中止而非静默回退。",
+        "payload": "command、cwd、excludeFromContext；返回 operations 或 result",
+        "gap": "bashExecution 消息只存最终记录；不区分入口、拦截、替换或真实执行。",
+        "collect": "在 emitUserBash 与后端入口/出口关联 shell ID，记录覆盖、是否执行、退出/取消与时长，不采命令。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/extensions/runner.ts#L1281-L1316",
+        "node": "context/input",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Input / User Bash"
+      }
+    },
+    "sdk": {
+      "agent_start": {
+        "trigger": "Core Run 起点，经 AgentSession 在扩展桥接之后转发。",
+        "effect": "SDK 通知，无返回协议。",
+        "payload": "无额外载荷",
+        "gap": "文件中没有 Core Run 分隔符；低层继续可从相同父链重开。",
+        "collect": "在 subscribe 记录 activity/run ID 和开始时间。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1168-L1240",
+        "node": "control/run",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "agent_end": {
+        "trigger": "向 SDK 转发 Core Run 结束；willRetry 是此时普通宿主 retry 的预估，非实际重发或所有恢复。",
+        "effect": "SDK 通知；不表明宿主收敛。",
+        "payload": "messages、willRetry",
+        "gap": "无 Run 边界和 willRetry；仅 error 消息不足以判定重试。",
+        "collect": "关联 run ID，记录预测 willRetry 及随后真实恢复路径。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1168-L1224",
+        "node": "control/run",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "turn_start": {
+        "trigger": "Core Turn 起点，经 Session 转发；与扩展的 turnIndex/timestamp 载荷不同。",
+        "effect": "SDK 通知。",
+        "payload": "无额外载荷",
+        "gap": "没有 Turn 时序，消息关系不能覆盖中止或合成边界。",
+        "collect": "按 run ID 为 Turn 分配序号与单调开始时间。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1168-L1224",
+        "node": "control/turn",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "turn_end": {
+        "trigger": "Core finishTurn 之后转发；扩展草案与续行在另一个边界处理，合成失败路径也可发出。",
+        "effect": "SDK 通知，不能提交草案或控制继续。",
+        "payload": "message、toolResults",
+        "gap": "条目没有 Turn ID，无法恢复所有 Turn 或确定所属结果集合。",
+        "collect": "关联 run/turn ID、消息与结果 entry IDs，记录完成类别。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L911-L961",
+        "node": "control/turn",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "message_start": {
+        "trigger": "Core 开始提交消息；SDK 在宿主附加元数据并转发扩展之后收到。",
+        "effect": "SDK 通知。",
+        "payload": "message",
+        "gap": "无开始事件及其快照；只存最终的可持久化角色。",
+        "collect": "按消息 ID 记录 role、开始、所处 Run/Turn。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1168-L1240",
+        "node": "model/stream",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "message_update": {
+        "trigger": "Core assistant 流中更新，经扩展后转发；SDK 有累计快照，JSON/RPC 可裁剪。",
+        "effect": "SDK 通知。",
+        "payload": "message、assistantMessageEvent",
+        "gap": "历史持久化不含增量或首字时延。",
+        "collect": "按消息 ID 记录增量类型、首末时间与计数。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1168-L1240",
+        "node": "model/stream",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "message_end": {
+        "trigger": "可替换的 Extension message_end 后、持久化之前把终态交给 SDK；不是写入确认。",
+        "effect": "SDK 通知，不提供替换结果的协议。",
+        "payload": "message",
+        "gap": "只有持久化终态和少量同名 sidecar 行；无法验证历史版本、订阅层及捕获完整性。",
+        "collect": "在 SDK 观测面计消息 ID 与角色，另关联最终持久化结果。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1198-L1240",
+        "node": "model/commit",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "tool_execution_start": {
+        "trigger": "顶层来自 Core；嵌套由 Coding 自行发布。发出时可能尚未预检或进入执行器。",
+        "effect": "SDK 通知。",
+        "payload": "toolCallId、toolName、args、parentToolCallId?",
+        "gap": "存模型槽位，不存运行时开始；同名侧录不能确认 SDK API。",
+        "collect": "在 SDK 订阅处按 run/turn/call ID 与 parent ID 记录时间并区分顶层和嵌套。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L795-L830",
+        "node": "tools/dispatch",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "tool_execution_update": {
+        "trigger": "顶层 Core 与嵌套 runner 可发任意次数进度；并行槽位可交错。",
+        "effect": "SDK 通知。",
+        "payload": "toolCallId、toolName、args、partialResult、parentToolCallId?",
+        "gap": "最终回执和 nestedCalls 列表不含可重建的进度序列。",
+        "collect": "按调用键记录增量序号、类型、规模与时间。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L795-L830",
+        "node": "tools/execute",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "tool_execution_end": {
+        "trigger": "工具状态结束通知；顶层可合成，嵌套有直接父 ID。结束行序不同于结果消息提交次序。",
+        "effect": "SDK 通知。",
+        "payload": "toolCallId、toolName、result、isError、durationMs?、parentToolCallId?",
+        "gap": "回执不是通知；部分回执自报 durationMs 不能还原 SDK 结束点。",
+        "collect": "记录调用键、执行与合成分类、结束和耗时，关联结果提交。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L795-L830",
+        "node": "tools/results",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Core Forwarding"
+      },
+      "agent_settled": {
+        "trigger": "扩展 settled handlers 完毕后由宿主发给 SDK，仍早于释放延后工作；准备阶段提前失败可跳过。",
+        "effect": "SDK 通知，不是用户验收。",
+        "payload": "aborted",
+        "gap": "没有宿主活动 ID 或结束记录；文件尾不可替代。",
+        "collect": "关联 activity ID、aborted、时间，并区分无 settle 的会话。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1143-L1166",
+        "node": "control/settle",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session / Host"
+      },
+      "queue_update": {
+        "trigger": "宿主变更 steering / follow-up 队列时发快照，数目可增、减或清空；不是逐输入 delivered。",
+        "effect": "SDK 通知。",
+        "payload": "steering、followUp（文本快照）",
+        "gap": "归档只见已提交的输入，无排队、清空和交付历史。",
+        "collect": "记队列类型、长度、输入 ID 与 add/dequeue/clear 边界，不采文本。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1104-L1117",
+        "node": "control/run",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session / Host"
+      },
+      "entry_appended": {
+        "trigger": "宿主部分显式追加路径发出（例如 boundary drafts、路由标记、cache warming）；普通消息追加不统一发。",
+        "effect": "SDK 通知，不保证同步落盘或涵盖所有 append。",
+        "payload": "entry",
+        "gap": "条目不含 append 路径是否发此通知；计文件行会过计或漏计。",
+        "collect": "观测 SDK 分发和 SessionManager append/persist 两处，按 entry ID 做关联，不合并计数。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L1078-L1094",
+        "node": "control/session",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session / Host"
+      },
+      "session_info_changed": {
+        "trigger": "setSessionName 追加 session_info 后通知 SDK，再发异步 Extension 通知。",
+        "effect": "SDK 通知。",
+        "payload": "name（可清空）",
+        "gap": "有类型记录，不含 SDK 订阅或历史发射出处。",
+        "collect": "关联操作/entry ID，记录是否清空与发射层。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L4117-L4123",
+        "node": "control/session",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session / Host"
+      },
+      "thinking_level_changed": {
+        "trigger": "有效 thinking level 真正变化后直接通知 SDK，先于 Extension thinking_level_select。",
+        "effect": "SDK 通知。",
+        "payload": "level",
+        "gap": "初始标记和响应字段不区分 SDK 通知；恢复不等于改设置。",
+        "collect": "在 SDK 发射处记有效 level、模型类别和关联设置操作。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L2774-L2813",
+        "node": "model/invocation",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session / Host"
+      },
+      "bash_execution_update": {
+        "trigger": "AgentSession 的 shell execution 流式输出回调产生日志块时；可能没有进度或有很多块。",
+        "effect": "SDK 通知。",
+        "payload": "id?、delta",
+        "gap": "bashExecution 只保存最终输出或截断结果，没有 delta 序号和时间。",
+        "collect": "按 shell ID 记录 delta 大小、时间和截断，不采文本。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L4006-L4059",
+        "node": "context/input",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Session / Host"
+      },
+      "compaction_start": {
+        "trigger": "手工压缩进入口即发；自动路径准备后发。无准备的自动路径可能跳过；不是摘要 HTTP attempt。",
+        "effect": "SDK 通知。",
+        "payload": "reason=manual/threshold/overflow",
+        "gap": "没有尝试或起点，只有压缩结果记录；draft 也可直接写。",
+        "collect": "在手动/自动入口分配 compaction ID，记 reason、preparation 与 start 时间。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L2938-L2979",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Compaction / Retry"
+      },
+      "compaction_end": {
+        "trigger": "压缩成功、取消或失败的宿主通知；重复 overflow 保护可单发 end，不总与 start 一一对应。",
+        "effect": "SDK 通知；willRetry 不是已发请求。",
+        "payload": "reason、result?、aborted、willRetry、errorMessage?",
+        "gap": "失败或取消通常无条目；无法重建 attempt 分母或结束分布。",
+        "collect": "按 compaction ID 记录分类、是否有 start、entry ID、续行决定。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3181-L3205",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Compaction / Retry"
+      },
+      "auto_retry_start": {
+        "trigger": "普通宿主 retry 判定后、可取消的退避前发；发出不保证低层 continue 实际启动。",
+        "effect": "SDK 通知，与 provider transport retry 和摘要 retry 不同。",
+        "payload": "attempt、maxAttempts、delayMs、errorMessage",
+        "gap": "省略编辑不含 retry ID、退避、取消或新 Run；不能计重试触发率。",
+        "collect": "记录 activity/run/retry ID、原因、计划 vs 实际继续、单调退避起点。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3936-L3979",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Compaction / Retry"
+      },
+      "auto_retry_end": {
+        "trigger": "普通宿主重试序列结算，不逐 attempt 发 end；响应 stopReason ≠ error 即可报 success:true（含 aborted/length）。",
+        "effect": "SDK 通知。",
+        "payload": "success、attempt、finalError?",
+        "gap": "连续错误或转好都不能证明由同组自动重试造成。",
+        "collect": "在重试序列结算处记 retry group ID、最终 attempt、结果、实际 Run 数。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3919-L3934",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Compaction / Retry"
+      },
+      "summarization_retry_scheduled": {
+        "trigger": "分支摘要或压缩摘要的可重试错误在退避安排时通知；与普通 auto_retry_* 不同。",
+        "effect": "SDK 通知。",
+        "payload": "attempt、maxAttempts、delayMs、errorMessage",
+        "gap": "保留摘要结果而非调度历史；失败可无摘要条目。",
+        "collect": "记录 summary ID、source、attempt、错误分类及计划延时。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3895-L3917",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Compaction / Retry"
+      },
+      "summarization_retry_attempt_start": {
+        "trigger": "内建摘要退避完成、发起下一次尝试之前；首轮或扩展提供摘要时不发。",
+        "effect": "SDK 通知，不代表 HTTP 发送。",
+        "payload": "source=branchSummary/compaction；compaction 时含 reason",
+        "gap": "摘要、usage 和 tokensBefore 不能分配到各尝试。",
+        "collect": "按 summary ID 关联 attempt 序号、source/reason 与开始时间。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3895-L3917",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Compaction / Retry"
+      },
+      "summarization_retry_finished": {
+        "trigger": "发生摘要 retry 的序列结束（包括终止路径）的通知；不是每次 attempt 的结束。",
+        "effect": "SDK 通知。",
+        "payload": "无额外载荷",
+        "gap": "终止状态、失败分母和重试次数均不能从成功摘要重建。",
+        "collect": "在摘要 retry 收尾关联 summary ID 与成功／失败／取消、累计尝试数。",
+        "source": "https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/core/agent-session.ts#L3895-L3917",
+        "node": "control/recovery",
+        "evidence": "Source Verified",
+        "runtimeEvidence": "Unobserved",
+        "group": "Compaction / Retry"
+      }
+    }
+  },
+  "hooks": {
+    "input": {
+      "measure": "消费、变换与跳过",
+      "events": [
+        "input"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "before-agent-start": {
+      "measure": "扩展增补与覆盖",
+      "events": [
+        "before_agent_start"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "refresh": {
+      "measure": "下一轮刷新、跳过与耗时",
+      "events": [],
+      "gap": "归档只存刷新后的部分消息和条目，无 callback 或跳过记录。",
+      "collect": "在 prepareNextTurn 按 run/turn ID 记录请求、应用的变化和耗时。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "loadout": {
+      "measure": "工具声明改写或隐藏",
+      "events": [],
+      "gap": "声明变更不是 prepareLoadout 调用；隐藏的工具声明可不留下条目。",
+      "collect": "在 _applyToolLoadout 记录选中／隐藏工具数与回调结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "project": {
+      "measure": "请求投影调用与重选模型",
+      "events": [],
+      "gap": "可以重建归档父链，不能证明 prepareRequest 调用、失败或实际路由。",
+      "collect": "在 prepareRequest 记录 invocation ID、叶、匿名模型与投影版本。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "tree": {
+      "measure": "导航准备、取消与应用",
+      "events": [
+        "session_before_tree",
+        "session_tree"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "context": {
+      "measure": "两次临时改写的次数和差量",
+      "events": [
+        "context",
+        "context_with_system"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "headers": {
+      "measure": "可用 adapter 覆盖与修改次数",
+      "events": [
+        "before_provider_headers"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "payload": {
+      "measure": "初次准备与替换",
+      "events": [
+        "before_provider_request"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "response": {
+      "measure": "收到 response 的尝试与状态分布",
+      "events": [
+        "after_provider_response"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "provider-stream": {
+      "measure": "已解码 item 数及到达时间",
+      "events": [
+        "provider_stream_event"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "delta": {
+      "measure": "抽象消息增量的类型和频率",
+      "events": [
+        "message_update",
+        "sdk:message_update"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "message-end": {
+      "measure": "终态替换和通知覆盖",
+      "events": [
+        "message_end",
+        "sdk:message_end"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "tool-start": {
+      "measure": "分发、预检或合成分支",
+      "events": [
+        "tool_execution_start",
+        "sdk:tool_execution_start"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "before-tool": {
+      "measure": "预检后实际拦截或改写",
+      "events": [
+        "tool_call"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "tool-update": {
+      "measure": "执行器进度数与首末时间",
+      "events": [
+        "tool_execution_update",
+        "sdk:tool_execution_update"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "nested-hooks": {
+      "measure": "嵌套分发、干预与直接父调用关联",
+      "events": [
+        "tool_call",
+        "tool_result"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "nested-events": {
+      "measure": "嵌套进度和起止通知",
+      "events": [
+        "tool_execution_start",
+        "tool_execution_update",
+        "tool_execution_end"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "parent-message": {
+      "measure": "父消息附加记录器与通知",
+      "events": [
+        "message_start",
+        "message_end"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "after-tool": {
+      "measure": "执行后修改与最终状态差量",
+      "events": [
+        "tool_result"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "tool-end": {
+      "measure": "每槽结算、结果消息提交及二者间延迟",
+      "events": [
+        "tool_execution_end",
+        "message_start",
+        "message_end"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "finish-turn": {
+      "measure": "Core 决策、实际采纳与短路",
+      "events": [],
+      "gap": "无 finishTurn 返回值，也无硬退出或自然续行是否覆盖该决策的记录。",
+      "collect": "在 finishTurn 返回与后续分支记录 turn ID、返回值和实际来源。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "turn-end": {
+      "measure": "提议、提交及后续续行决策",
+      "events": [
+        "turn_end",
+        "sdk:turn_end"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "run-events": {
+      "measure": "低层 Run 与 Turn 的时序",
+      "events": [
+        "agent_start",
+        "agent_end",
+        "turn_start",
+        "sdk:agent_end"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "queue": {
+      "measure": "入队、清空和实际交付",
+      "events": [
+        "sdk:queue_update"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "retry": {
+      "measure": "宿主退避及重试序列结算",
+      "events": [
+        "sdk:auto_retry_start",
+        "sdk:auto_retry_end"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "compact": {
+      "measure": "压缩准备、提交、失败及重试",
+      "events": [
+        "session_before_compact",
+        "session_compact",
+        "session_compact_failed",
+        "sdk:compaction_end"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "before-settle": {
+      "measure": "收敛前草案与续行",
+      "events": [
+        "agent_before_settle"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "settled": {
+      "measure": "外层活动收敛与取消",
+      "events": [
+        "agent_settled",
+        "sdk:agent_settled"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "replace-session": {
+      "measure": "替换请求、取消与重绑",
+      "events": [
+        "session_before_switch",
+        "session_before_fork",
+        "session_start",
+        "session_shutdown"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    },
+    "append": {
+      "measure": "通知覆盖与文件写入对应关系",
+      "events": [
+        "sdk:entry_appended"
+      ],
+      "gap": "Session 不存这条插入边界的分发或 handler 结果；相关条目或侧录不等同于该层触发。",
+      "collect": "按下方对应 API 的采集边界记录调用键、分发层、实际 handler 次数和结果。",
+      "evidence": "Source Verified",
+      "runtimeEvidence": "Unobserved"
+    }
+  },
+  "operations": {
+    "open": {
+      "title": "启动 / 绑定",
+      "text": "启动可创建、载入或绑定一个实例；reload 也可在同一文件上重新绑定。",
+      "gap": "文件数可数，打开、重绑与未落盘会话次数不可重建。",
+      "events": [
+        "session_start",
+        "resources_discover"
+      ]
+    },
+    "switch": {
+      "title": "新建 / 切换",
+      "text": "新建或恢复前允许取消；替换成功才拆除旧扩展并绑定新 Session。",
+      "gap": "没有新旧实例操作日志；不要把文件的时间戳当切换历史。",
+      "events": [
+        "session_before_switch",
+        "session_shutdown",
+        "session_start"
+      ]
+    },
+    "fork": {
+      "title": "Fork / Clone",
+      "text": "按所选位置复制路径并切换；before / at 是不同分支位置。",
+      "gap": "parentSession 只表示档案溯源。无取消或尝试历史，不重建操作数。",
+      "events": [
+        "session_before_fork",
+        "session_start"
+      ]
+    },
+    "tree": {
+      "title": "Tree 导航",
+      "text": "可选择移动叶与生成摘要；纯叶移动不一定写条目。",
+      "gap": "父链可重建结构及归档投影，不可重建成功导航数。",
+      "events": [
+        "session_before_tree",
+        "session_tree"
+      ]
+    },
+    "compact": {
+      "title": "Compaction",
+      "text": "准备、可取消或替换摘要、提交新切点；成功通知与失败通知分开。",
+      "gap": "成功提交的条目可比较；无失败分母、全尝试数或摘要请求事件。",
+      "events": [
+        "session_before_compact",
+        "session_compact",
+        "session_compact_failed"
+      ]
+    },
+    "rename": {
+      "title": "名称修改",
+      "text": "写入 session_info 后通知 SDK 与 Extension，清空也是一次写入。",
+      "gap": "可数名称条目及文件覆盖，不把条目数代作历史 handler 调用。",
+      "events": [
+        "session_info_changed"
+      ]
+    },
+    "shutdown": {
+      "title": "退出 / Reload 清理",
+      "text": "释放旧扩展资源；退出、替换与 reload 的原因不同。",
+      "gap": "没有 teardown 时点；崩溃与正常结束不能从末条区分。",
+      "events": [
+        "session_shutdown"
+      ]
+    }
+  },
   "charts": {
     "context-declarations": {
       "tab": "System 与工具声明",
@@ -12,6 +2239,9 @@
       "kind": "table",
       "unit": "按行",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "可重建 system 的锚点",
@@ -49,6 +2279,9 @@
       "kind": "bars",
       "unit": "%",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "含重复 ToolResult 的前缀",
@@ -76,6 +2309,9 @@
       "kind": "composition",
       "unit": "B",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "ToolResult",
@@ -116,6 +2352,9 @@
       "kind": "bars",
       "unit": "B",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "0",
@@ -148,6 +2387,9 @@
       "kind": "bars",
       "unit": "B",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "压缩前",
@@ -170,6 +2412,9 @@
       "kind": "table",
       "unit": "token",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "AssistantMessage · totalTokens",
@@ -202,6 +2447,9 @@
       "kind": "composition",
       "unit": "token",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "输入",
@@ -230,6 +2478,9 @@
       "kind": "composition",
       "unit": "条",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "openai-codex-responses",
@@ -254,6 +2505,9 @@
       "kind": "composition",
       "unit": "条",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "组合 01",
@@ -406,6 +2660,9 @@
       "kind": "composition",
       "unit": "条",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "high",
@@ -438,6 +2695,9 @@
       "kind": "bars",
       "unit": "%",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "全部",
@@ -470,6 +2730,9 @@
       "kind": "bars",
       "unit": "ms",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "openai-codex-responses",
@@ -497,6 +2760,9 @@
       "kind": "composition",
       "unit": "条",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "toolUse",
@@ -529,6 +2795,9 @@
       "kind": "composition",
       "unit": "条",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "1 个 ToolCall",
@@ -613,6 +2882,9 @@
       "kind": "composition",
       "unit": "块",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "toolCall",
@@ -641,6 +2913,9 @@
       "kind": "paired",
       "unit": "%",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "read",
@@ -734,6 +3009,9 @@
       "kind": "bars",
       "unit": "ms",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "read",
@@ -801,6 +3079,9 @@
       "kind": "bars",
       "unit": "%",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "read",
@@ -866,8 +3147,11 @@
       "title": "start 时是否已有未闭合 span",
       "description": "仅 5 份局部 sidecar；分母为其中 149 条 start 事件。",
       "kind": "composition",
-      "unit": "次",
-      "origin": "Events",
+      "unit": "条",
+      "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "已有未闭合 span",
@@ -888,6 +3172,9 @@
       "kind": "composition",
       "unit": "批",
       "origin": "Events × Session",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "异序",
@@ -908,6 +3195,10 @@
       "kind": "table",
       "unit": "按行",
       "origin": "Events",
+      "evidence": [
+        "Event Observed",
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "工具事件有采集时间 ts",
@@ -932,7 +3223,8 @@
         {
           "label": "可比较记录时间的一对起止",
           "value": 149,
-          "detail": "同文件内唯一同名、时间差非负"
+          "detail": "同文件内唯一同名、时间差非负",
+          "evidence": "Program Reconstructed"
         }
       ],
       "source": "event-join.json · [*].tool_event_fields、counts.{starts,ends}、capture_start_to_end_ms.n",
@@ -945,11 +3237,16 @@
       "kind": "bars",
       "unit": "%",
       "origin": "Program",
+      "evidence": [
+        "Session Observed",
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "物理末条 · Session",
           "value": 61.097852028639615,
-          "detail": "256 / 419 份"
+          "detail": "256 / 419 份",
+          "evidence": "Session Observed"
         },
         {
           "label": "末链最后对话 · Program",
@@ -967,6 +3264,9 @@
       "kind": "composition",
       "unit": "条",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "有前驱，中间无 user",
@@ -991,6 +3291,9 @@
       "kind": "composition",
       "unit": "条",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed"
+      ],
       "rows": [
         {
           "label": "toolUse → toolUse",
@@ -1051,16 +3354,23 @@
       "kind": "table",
       "unit": "按行",
       "origin": "Program",
+      "evidence": [
+        "Session Observed",
+        "Program Reconstructed",
+        "Event Observed"
+      ],
       "rows": [
         {
           "label": "details.calls 描述符",
           "value": 350,
-          "detail": "84 / 84 条结果有展示列表"
+          "detail": "84 / 84 条结果有展示列表",
+          "evidence": "Session Observed"
         },
         {
           "label": "nestedCalls.calls 描述符",
           "value": 350,
-          "detail": "83 / 84 条结果有 runtime 列表"
+          "detail": "83 / 84 条结果有 runtime 列表",
+          "evidence": "Session Observed"
         },
         {
           "label": "两列表的 (id, name, status) 序列一致",
@@ -1070,17 +3380,20 @@
         {
           "label": "runtime 列表 complete=true",
           "value": 81,
-          "detail": "83 条有列表：2 条不完整，0 条未知"
+          "detail": "83 条有列表：2 条不完整，0 条未知",
+          "evidence": "Session Observed"
         },
         {
           "label": "父 ToolResult 标错",
           "value": 2,
-          "detail": "84 条父结果"
+          "detail": "84 条父结果",
+          "evidence": "Session Observed"
         },
         {
           "label": "子描述符标错",
           "value": 7,
-          "detail": "350 项；分布在 6 条父结果"
+          "detail": "350 项；分布在 6 条父结果",
+          "evidence": "Session Observed"
         },
         {
           "label": "有子错误，但父 ToolResult 未标错",
@@ -1090,7 +3403,8 @@
         {
           "label": "局部 Events 中 toolName=codemode 的行",
           "value": 0,
-          "detail": "5 份 sidecar；按 start/update/end 的行数计"
+          "detail": "5 份 sidecar；按 start/update/end 的行数计",
+          "evidence": "Event Observed"
         }
       ],
       "source": "harness-stats.json · tool_execution.codemode · counts、statuses.nested、measurements.*_records_per_result；harness-stats.json · tool_execution.by_recorded_tool_name.codemode.counts；event-join.json · [*].tool_event_fields.codemode_named_rows",
@@ -1103,6 +3417,9 @@
       "kind": "paired",
       "unit": "%",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "2026-08",
@@ -1154,6 +3471,9 @@
       "kind": "composition",
       "unit": "项",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "read",
@@ -1190,6 +3510,9 @@
       "kind": "table",
       "unit": "按行",
       "origin": "Session",
+      "evidence": [
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "父 ToolResult · p50（ms）",
@@ -1217,6 +3540,10 @@
       "kind": "table",
       "unit": "按行",
       "origin": "Program",
+      "evidence": [
+        "Program Reconstructed",
+        "Session Observed"
+      ],
       "rows": [
         {
           "label": "父 content 合计（B）",
@@ -1236,12 +3563,14 @@
         {
           "label": "含 details.fullOutputPath 的结果",
           "value": 5,
-          "detail": "84 条父结果"
+          "detail": "84 条父结果",
+          "evidence": "Session Observed"
         },
         {
           "label": "父 ToolResult 报告 totalTokens",
           "value": null,
-          "detail": "0 / 84 条有 usage"
+          "detail": "0 / 84 条有 usage",
+          "evidence": "Session Observed"
         }
       ],
       "source": "harness-stats.json · tool_execution.codemode.counts；harness-stats.json · tool_execution.by_recorded_tool_name.codemode · measurements.result_content_json_bytes、counts.usage_*",

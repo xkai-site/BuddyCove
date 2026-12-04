@@ -161,10 +161,119 @@ async function testExplorer(browser) {
   console.log(`已验证 ${seenNodes.size} 个实现节点、${seenCharts.size} 张图表和 ${Object.keys(issues).length} 个问题；含桌面与移动端。`);
 }
 
+async function testObservability(browser) {
+  const {parts} = await import('./public/pipeline.js');
+  const page = await browser.newPage({viewport: {width: 1366, height: 900}, locale: 'zh-CN'});
+  page.setDefaultTimeout(4000);
+  const errors = [];
+  const externalRequests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('request', request => { if (!request.url().startsWith(base)) externalRequests.push(request.url()); });
+  const data = await (await page.request.get(base + 'research.json')).json();
+  const {events, hooks, operations, observability} = data;
+  const go = path => page.goto(base + '#' + path);
+  const screenshot = async name => {
+    if (screenshotDir) await page.screenshot({path: join(screenshotDir, name)});
+  };
+  await go('pipeline/context');
+  await page.locator('#node-title').waitFor();
+  assert.doesNotMatch(await page.locator('main').innerText(), /\bPart\s+0\d/i);
+  assert.equal(await page.locator('.abstract .stats-preview').count(), 8);
+  assert.equal(await page.locator('.core-step .stats-preview').count(), 4);
+  const xs = await page.locator('.core-step').evaluateAll(nodes => nodes.map(node => node.offsetLeft));
+  assert.equal(new Set(xs).size, 1);
+  await page.locator('#part-heading .stat-detail summary').press('Enter');
+  assert.match(await page.locator('#part-heading .stat-detail[open]').textContent(), /分母.*范围.*算法.*限制/s);
+  const seenHooks = new Set();
+  for (const [part, spec] of Object.entries(parts)) {
+    assert.ok(`pipeline:${part}` in observability.entities);
+    for (const [node, definition] of Object.entries(spec.nodes)) {
+      const path = `${part}/${node}`;
+      assert.ok(`core:${path}` in observability.entities);
+      for (const [, , , id] of definition.hooks) {
+        seenHooks.add(id);
+        await go(`pipeline/${path}/hook/${id}`);
+        await page.locator(`.inset-row[href$="/hook/${id}"][aria-current]`).waitFor();
+        assert.match(await page.locator('.inset-detail .stat-gap').textContent(), /Unobserved/);
+      }
+    }
+  }
+  assert.deepEqual([...seenHooks].sort(), Object.keys(hooks).sort());
+  await go('pipeline/tools/execute/hook/before-tool');
+  await page.locator('#item-title').waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'item-heading');
+  await screenshot('explorer-hook.png');
+  await page.getByRole('link', {name: /Extension tool_call/}).press('Enter');
+  await page.locator('#event-title').waitFor();
+  assert.equal(await page.locator('#event-title').textContent(), 'tool_call');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'event-heading');
+  await page.getByRole('link', {name: '返回执行回路'}).click();
+  await page.locator('#item-title').waitFor();
+  assert.equal(await page.locator('#item-title').textContent(), 'beforeToolCall → tool_call');
+  await page.locator('.inset-detail .detail-back').click();
+  assert.equal(await page.locator('#node-title').textContent(), parts.tools.nodes.execute.title);
+
+  for (const [layer, definitions] of Object.entries(events)) {
+    await go(`events/${layer}`);
+    assert.equal(await page.locator('.event-group li').count(), Object.keys(definitions).length);
+    for (const [id, definition] of Object.entries(definitions)) {
+      await go(`events/${layer}/${id}`);
+      assert.equal(await page.locator('#event-title').textContent(), id);
+      assert.ok((await page.locator('.event-contract').textContent()).includes(definition.trigger));
+      assert.match(await page.locator('.event-detail .stat-gap').textContent(), /Unobserved/);
+      assert.equal(await page.locator('.event-detail a[href*="/blob/fb0fe823"]').getAttribute('href'), definition.source);
+    }
+  }
+  await go('events/extension/message_end');
+  assert.match(await page.locator('.event-detail .metric-list').textContent(), /sidecar message_end.*247.*Event Observed/s);
+  await page.getByRole('link', {name: /同名但不同层：AgentSession SDK Events/}).click();
+  await page.locator('.event-detail .node-location').filter({hasText: 'AgentSession SDK Events'}).waitFor();
+  assert.match(await page.locator('.event-contract').textContent(), /不提供替换结果/);
+  await screenshot('explorer-sdk-event.png');
+  await go('pipeline/tools/results');
+  await page.locator('.node-detail .stat-detail summary').press('Enter');
+  assert.match(await page.locator('.node-detail .metric-list').textContent(), /同参可比后件结果不同\s*423 \/ 783/);
+
+  await page.setViewportSize({width: 320, height: 740});
+  await page.locator('.session-link').press('Enter');
+  await page.locator('#part-title').filter({hasText: 'Session 生命周期'}).waitFor();
+  assert.equal(await page.locator('.operation-steps a').count(), Object.keys(operations).length);
+  for (const id of Object.keys(operations)) {
+    await page.locator(`.inset-operation[href$="/operation/${id}"]`).press('Enter');
+    await page.locator('#item-title').filter({hasText: operations[id].title}).waitFor();
+    assert.match(await page.locator('.inset-detail .stat-gap').textContent(), /Unobserved/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  }
+  await go('pipeline/control/session/operation/compact');
+  assert.match(await page.locator('.inset-detail .metric-list').textContent(), /107 \/ 107.*-752\.55 kB/s);
+  await screenshot('explorer-mobile-lifecycle.png');
+  await go('events/extension/summarization_retry_scheduled');
+  await page.locator('h1').filter({hasText: '未找到'}).waitFor();
+  await go('events/sdk/summarization_retry_scheduled');
+  await page.locator('#event-title').waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+
+  // 目录和交互不依赖统计面有没有匹配的样本。
+  await page.route('**/research.json', route => route.fulfill({json: {...data, observability: undefined}}));
+  await page.reload();
+  await page.locator('#event-title').waitFor();
+  assert.match(await page.locator('.event-detail .stat-gap').textContent(), /Unobserved/);
+  await go('pipeline/context/projection');
+  assert.equal(await page.locator('.core-step[aria-current] .proof-unknown').textContent(), 'Unobserved');
+  await page.locator('.node-detail .stat-detail summary').press('Enter');
+  assert.match(await page.locator('.node-detail .stat-gap').textContent(), /Unobserved/);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(externalRequests, []);
+  await page.close();
+  console.log(`已验证 ${seenHooks.size} 个插入行、${Object.keys(events.extension).length}/${Object.keys(events.sdk).length} 个分层事件、${Object.keys(operations).length} 个生命周期操作；含键盘与缺失统计。`);
+}
+
 (async () => {
   const browser = await chromium.launch();
   try {
     await testExplorer(browser);
+    await testObservability(browser);
   } finally {
     await browser.close();
   }

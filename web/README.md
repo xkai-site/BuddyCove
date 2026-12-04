@@ -2,9 +2,9 @@
 
 BuddyCove 的只读 Harness 研究浏览器。**先沿机制读，再到执行节点查数据。**
 
-- **Level 01 · Abstract Pipeline** 从上到下读：Context Assembly → Model Invocation & Response Processing → 可选的 Tool Execution → Loop Control。不经工具可直接到控制层；续行回到装配，否则等待。Session 与持久化贯穿这些阶段，不是第五步。
-- **Level 02 · Implementation Pipeline** 点击 Part 可展开 Pi 1.7.0 的实现步骤。选中节点即可读到状态变化、参与的 Package、Hooks & Events（触发时点、传播与是否可介入）、固定版本的源码链接及观测限制。按 **接着读** 顺序阅读，或沿条件分支跳转。
-- **统计和证据** 在相关节点下切换统计视角，展开精确值、分母和来源字段；没有数据的节点仍保留机制与限制。研究问题可反查具体节点、反例、UUID 与行号。回查命令在 anton 仓库执行，网页不提供原始 Session 下载。
+- **Abstract Pipeline** 从上到下读：Context Assembly → Model Invocation & Response Processing → 可选的 Tool Execution → Loop Control。Session Lifecycle 是贯穿循环的第五个入口，不是每轮的最后一步。
+- **Concrete Pipeline** 在右侧纵向展开 Pi 1.7.0 的实现。Core 节点与窄幅 Hook / Event 行可分别进入详情；Session 入口可查启动、替换、fork、tree、压缩、名称修改与清理。Extension Events 和 AgentSession SDK Events 是独立目录，有同名但不同契约的入口。
+- **统计和证据** 展开精确值、分母、采样范围、来源、计算方式与限制；缺失显示 `Unobserved`。旧图表和研究问题的案例反查保留。完整校验见 [Anton 验收与观测矩阵](../benchmark/observations/pi-observability.md)。
 
 可分享的入口（在 Explorer 服务地址之后加 Hash）：
 
@@ -15,6 +15,9 @@ BuddyCove 的只读 Harness 研究浏览器。**先沿机制读，再到执行�
 | Code Mode 的两份 Nested Calls 列表、错误、计时、体积与用量 | `/#pipeline/tools/codemode`，或 `/#issue/codemode` |
 | end 事件与 ToolResult 写入如何对照 | `/#pipeline/tools/results/tools-event-order`，或 `/#issue/batch` |
 | Turn、Core Run、宿主活动、Session 各在哪结束 | `/#pipeline/control/turn` → `/#pipeline/control/run` → `/#pipeline/control/settle`；持久化见 `/#pipeline/control/session` |
+| 工具预检 Hook、权限与扩展事件 | `/#pipeline/tools/execute/hook/before-tool` → `/#events/extension/tool_call` |
+| 对比两个 `turn_end` 的契约 | `/#events/extension/turn_end`、`/#events/sdk/turn_end` |
+| 压缩前后统计与历史缺口 | `/#pipeline/control/session/operation/compact` |
 | 研究问题索引与观测口径 | `/#issues`、`/#sources` |
 
 节点地址格式为 `/#pipeline/<part>/<node>`，可再加 `/<chart>` 选定图表。第五轮的 `api`、`response` 和原图表地址仍可打开：例如 `/#pipeline/api/api-coverage` 定位到传输节点，`/#pipeline/context/context-compaction` 定位到恢复节点的压缩图。
@@ -55,8 +58,8 @@ systemd-run --user --unit=buddycove-explorer --working-directory="$PWD" \
 
 ## 数据如何刷新
 
-- [`../benchmark/analysis/README.md`](../benchmark/analysis/README.md) 说明统计程序、输入和复跑方式。Explorer 读取其中的 `harness-stats.json`、`census.json` 和 `event-join.json`，不重新解析历史 Session。
-- `export_data.py` 仅筛选、格式化聚合数据，并计算展示所需比例。输出 `public/research.json`，以 `charts[chartId]` 保存图表行、分母说明和来源字段，另有样本范围与问题摘要数值。模型组合按频数匿名展示；不公开原始参数、正文、请求信息或历史路径。浏览器只排版、格式化与缩放图形。
+- [`../benchmark/analysis/README.md`](../benchmark/analysis/README.md) 说明统计程序、输入和复跑方式。Explorer 读取其中的 `harness-stats.json`、`census.json`、`event-join.json` 和 `tool-stats.json`，不重新解析历史 Session。
+- `export_data.py` 生成 `public/research.json`。`charts[chartId]` 保留旧图表；`observability.py` 生成 `observability.metrics`（单位、分母、范围、证据、计算方式、限制等）与 `observability.entities`（阶段、Core、Hook、Event、操作 ID → 相关度量）。语料版本使用 UTC 条目范围和 SHA-256。`pi_events.py` 提供固定到 Pi 1.7.0 的分层目录和采集缺口。网页只显示聚合及已审核的案例，不公开原始参数、正文、请求信息或历史路径。
 - `public/pipeline.js` 将图表 ID 与实现节点关联，机制来自 [Harness Pipeline](../benchmark/analysis/harness-pipeline.md) 和 [Hooks & Events Mapping](../benchmark/analysis/pi-harness-hooks-events.md)；`public/content.js` 保存审核过的[研究问题](../benchmark/issues/README.md)及案例坐标。更换语料或机制版本时，需复核这些坐标和机制描述。
 - Code Mode 不再有独立的未使用数据块。五个统计视角分别取自 `harness-stats.json → tool_execution.codemode`、`by_recorded_tool_name.codemode` 与 `event-join.json → tool_event_fields`。按月的顶层调用占比和 Session 占比用不同分母；父结果和子描述符的错误、计时也不混算。详见[统计审核与反例](../benchmark/observations/codemode-audit.md)。
 
@@ -65,6 +68,8 @@ systemd-run --user --unit=buddycove-explorer --working-directory="$PWD" \
 ```sh
 python3 web/export_data.py
 python3 -B web/test_export.py
+# 可选：同时与官方 v1.7.0 的本地源码定义逐名比对
+PI_SOURCE=/path/to/pi-v1.7.0 python3 -B web/test_export.py
 ```
 
 ### 浏览器验收
@@ -75,7 +80,7 @@ python3 -B web/test_export.py
 node web/test_browser.cjs
 ```
 
-可用 `EXPLORER_URL` 改服务地址（含末尾斜杠），用 `EXPLORER_SCREENSHOTS` 指定截图目录。脚本验证流程映射、图表精确值与来源、问题反查、旧链接、键盘交互及移动端；不请求 GitHub 或打开原始归档。
+可用 `EXPLORER_URL` 改服务地址（含末尾斜杠），用 `EXPLORER_SCREENSHOTS` 指定截图目录。脚本验证流程、图表精确值、问题反查、旧链接，以及两层事件目录、插入行、生命周期、缺失统计、键盘交互和移动端；不请求 GitHub 或打开原始归档。
 
 ## 阅读边界
 
