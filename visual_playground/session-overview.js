@@ -163,11 +163,7 @@ function createSessionOverview(host, { previewOf, onSelect }) {
     for (const segment of segments) {
       const { role } = segment;
       const end = start + segment.entries.length;
-      if (role === 'Assistant') {
-        units.push({ role, start, end });
-      } else {
-        for (let index = start; index < end; index++) units.push({ role, start: index, end: index + 1 });
-      }
+      units.push({ role, start, end });
       start = end;
     }
     host.hidden = !entries.length;

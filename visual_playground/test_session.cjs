@@ -1,7 +1,8 @@
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } = require('node:fs');
 const { createServer } = require('node:http');
-const { join } = require('node:path');
+const { tmpdir } = require('node:os');
+const { basename, dirname, join } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 const { parsePiSession, recordedNestedCalls } = require('./session-jsonl');
@@ -100,14 +101,15 @@ async function checkSampleBrowser(page, httpUrl, evidence) {
   const { session, codemode } = evidence;
   const codemodeResult = codemode.results[0];
   await page.goto(httpUrl);
+  await page.locator('#session-file').setInputFiles(sessionPath);
   await page.locator('#workspace').waitFor();
   assert.equal(await page.locator('#tree-panel, #diagram-key, #session-header, .reader-head').count(), 0);
   assert.ok(await branchSelect.isHidden());
-  assert.equal(await page.locator('#branch-label').textContent(), 'test.jsonl');
+  assert.equal(await page.locator('#branch-label').textContent(), basename(sessionPath));
   assert.ok(await page.locator('#reader').isHidden());
   const blocks = track.locator('.overview-block');
   const execution = session.entries.filter(entry => entry.role === 'assistant' || entry.role === 'toolResult');
-  assert.equal(await blocks.count(), session.entries.length - execution.length + 1);
+  assert.equal(await blocks.count(), 6);
   const assistant = track.locator('.overview-block[data-segment="Assistant"]');
   const palette = {
     System: 'rgb(91, 100, 109)',
@@ -153,10 +155,10 @@ async function checkSampleBrowser(page, httpUrl, evidence) {
   assert.ok(await page.locator('.step-title').evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth)));
   assert.equal(await page.locator('.spine-edge').count(), 1);
   assert.equal(await page.locator('.named-step .glyph').count(), 0);
-  await clickBlock(3);
+  await clickBlock(2);
   assert.equal(await page.locator('.step-title').textContent(), 'custom');
   assert.equal(await page.locator('.step-note').textContent(), 'plannotator');
-  await clickBlock(4);
+  await clickBlock(3);
   assert.deepEqual(await segmentIds(), session.entries.slice(3, 5).map(entry => entry.id));
   assert.deepEqual(await page.locator('.step-note').allTextContents(), ['gpt-6.2-sol', '8 提示词段 · +9 工具']);
   await screenshot('system');
@@ -194,7 +196,7 @@ async function checkSampleBrowser(page, httpUrl, evidence) {
   assert.equal(await page.locator('.returns .error').textContent(), '错误');
 
   await page.setViewportSize({ width: 360, height: 780 });
-  await clickBlock(4);
+  await clickBlock(3);
   const systemScroll = page.locator('#diagram-scroll');
   assert.ok(await systemScroll.evaluate(node => node.scrollWidth > node.clientWidth));
   await step(system.id).click();
@@ -213,14 +215,8 @@ async function checkBrowser(browser, httpUrl, evidence) {
   page.on('pageerror', error => errors.push(error.message));
   if (evidence) await checkSampleBrowser(page, httpUrl, evidence);
   const { track, clickBlock, step, branchSelect, segmentIds, rawJSON, screenshot } = sessionView(page);
-  await page.route('**/test.jsonl', route => route.fulfill({ status: 404 }));
-  await page.goto(httpUrl);
-  await page.getByRole('status').filter({ hasText: '未找到默认会话' }).waitFor();
-  assert.ok(await page.getByRole('button', { name: '打开 JSONL' }).isEnabled());
-  await page.unroute('**/test.jsonl');
-
   await page.goto(pathToFileURL(indexPath).href);
-  await page.getByRole('status').filter({ hasText: '文件仅在浏览器中读取，不会上传' }).waitFor();
+  await page.locator('#workspace-import-note').waitFor();
   assert.ok(await page.locator('#workspace').isHidden());
   const [chooser] = await Promise.all([
     page.waitForEvent('filechooser'),
@@ -351,15 +347,29 @@ async function checkBrowser(browser, httpUrl, evidence) {
     { type: 'context_edit', id: 'omission', parentId: 'replacement', targetId: 'injected', replacement: null },
     { type: 'branch_summary', id: 'summarized', parentId: 'omission', fromId: 'injected', summary: '离开分支的摘要' },
     { type: 'compaction', id: 'boundary', parentId: 'summarized', firstKeptEntryId: 'boundary', summary: '压缩摘要' },
-    { type: 'thinking_level_change', id: 'thinking', parentId: 'boundary', thinkingLevel: 'low' },
+    { type: 'compaction', id: 'next-boundary', parentId: 'boundary', firstKeptEntryId: 'boundary', summary: '再次压缩' },
+    { type: 'thinking_level_change', id: 'thinking', parentId: 'next-boundary', thinkingLevel: 'low' },
+    { type: 'custom', id: 'extension-state', parentId: 'thinking', customType: 'workspace' },
+    { type: 'label', id: 'annotation', parentId: 'extension-state', label: '标记' },
+    { type: 'message', id: 'user-first', parentId: 'annotation', message: { role: 'user', content: '第一条消息' } },
+    { type: 'message', id: 'user-second', parentId: 'user-first', message: { role: 'user', content: '第二条消息' } },
+    { type: 'usage', id: 'usage', parentId: 'user-second' },
   ].map(entry => JSON.stringify(entry)).join('\n');
   await page.locator('#session-file').setInputFiles({
     name: 'system.jsonl', mimeType: 'application/x-ndjson', buffer: Buffer.from(behaviors),
   });
   await page.getByText('system.jsonl', { exact: true }).waitFor();
+  const groupedBlocks = track.locator('.overview-block');
+  assert.deepEqual(await groupedBlocks.evaluateAll(nodes => nodes.map(node => [node.dataset.segment, Number(node.style.flexGrow)])),
+    [['System', 5], ['Compaction', 2], ['System', 1], ['Other', 2], ['User', 1], ['User', 1], ['Other', 1]]);
+  assert.deepEqual(await segmentIds(), []);
+  await groupedBlocks.nth(0).hover();
+  assert.equal(await page.locator('.overview-preview-meta').textContent(), '#1–#5 · System · 5 条记录');
   await clickBlock(1);
+  assert.ok(await page.locator('#reader').isHidden());
   assert.deepEqual(await page.locator('.step-note').allTextContents(),
     ['1 提示词段 · −1 工具', 'extension', '替换模型上下文内容', '从模型上下文移除', '来自 injected']);
+  await step('prompt').click();
   assert.equal(await page.locator('.tool-declarations code').textContent(), 'write');
   assert.ok(await page.getByText('移除提示词段 · rules').isVisible());
   await page.getByText('系统提示词', { exact: true }).click();
@@ -369,9 +379,28 @@ async function checkBrowser(browser, httpUrl, evidence) {
   await page.locator('#record-content').getByText('新内容', { exact: true }).waitFor();
   await page.getByText('目标条目').locator('..').getByRole('button').click();
   assert.equal(await page.locator('#record-title').textContent(), 'custom_message');
-  await clickBlock(6);
+  await clickBlock(2);
+  assert.deepEqual(await segmentIds(), ['boundary', 'next-boundary']);
+  assert.ok(await page.locator('#reader').isHidden());
+  await step('boundary').click();
   assert.ok(await page.getByText('不保留压缩前的原文', { exact: true }).isVisible());
   assert.equal(await retention.getByRole('button').count(), 0);
+  await step('next-boundary').click();
+  assert.equal(await retention.getByRole('button').textContent(), '#7 compaction');
+  await page.locator('#record-title').press('Escape');
+  assert.ok(await track.locator('.overview-playhead').isVisible());
+  await track.press('ArrowRight');
+  assert.deepEqual(await segmentIds(), ['thinking']);
+  await track.press('ArrowRight');
+  assert.deepEqual(await segmentIds(), ['extension-state', 'annotation']);
+  assert.ok(await page.locator('#reader').isHidden());
+  await step('annotation').click();
+  assert.equal(await page.locator('#record-title').textContent(), 'label');
+  await track.press('ArrowRight');
+  assert.deepEqual(await segmentIds(), []);
+  assert.equal(await page.locator('.reading-text').textContent(), '第一条消息');
+  await track.press('ArrowRight');
+  assert.equal(await page.locator('.reading-text').textContent(), '第二条消息');
 
   // 长 Assistant 区段只占一块，点击前不绘制里面的执行节点。
   const longBranch = [
@@ -562,6 +591,176 @@ async function checkOverview(page) {
   await assertNoOverflow();
 }
 
+async function checkWorkspace(browser) {
+  const directory = mkdtempSync(join(tmpdir(), 'playground-workspace-'));
+  const page = await browser.newPage({ viewport: { width: 360, height: 780 }, hasTouch: true });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const source = branchingSession();
+  function fixture(relativePath, modified, content = source) {
+    const path = join(directory, relativePath);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, content);
+    utimesSync(path, modified, modified);
+  }
+  try {
+    fixture('root.jsonl', 400);
+    fixture('Alpha/a-older.jsonl', 100);
+    fixture('Alpha/z-newer.JSONL', 300);
+    fixture('Alpha/slow.jsonl', 50);
+    fixture('Alpha/media/ignored.jsonl', 500);
+    fixture('Beta/z-newer.JSONL', 200);
+    fixture('Broken/invalid.jsonl', 300, '{');
+    fixture('Broken/recovery.jsonl', 200);
+    fixture('Notes/readme.txt', 500);
+    await page.addInitScript(() => {
+      delete window.showDirectoryPicker;
+      const originalText = File.prototype.text;
+      window.filesRead = [];
+      File.prototype.text = async function () {
+        window.filesRead.push(this.name);
+        if (this.name === 'slow.jsonl') {
+          await new Promise(resolve => { window.finishSlowRead = resolve; });
+          const text = await originalText.call(this);
+          window.slowReadFinished = true;
+          return text;
+        }
+        return originalText.call(this);
+      };
+    });
+    await page.goto(pathToFileURL(indexPath).href);
+    assert.match(await page.locator('#workspace-import-note').textContent(), /可能显示「上传」.*只读取本地文件/);
+    const [chooser] = await Promise.all([
+      page.waitForEvent('filechooser'),
+      page.getByRole('button', { name: '打开工作区' }).click(),
+    ]);
+    await chooser.setFiles(directory);
+    const project = page.getByRole('combobox', { name: '项目', exact: true });
+    const session = page.getByRole('combobox', { name: 'Session', exact: true });
+    const status = page.locator('#load-status');
+    const loaded = name => page.locator('#branch-label').getByText(name, { exact: true }).waitFor();
+    const search = async (picker, query) => {
+      await picker.fill(query);
+      await picker.press('Enter');
+    };
+    await loaded('Alpha/z-newer.JSONL');
+    assert.equal(await project.inputValue(), 'Alpha');
+    assert.equal(await session.inputValue(), 'z-newer.JSONL');
+    assert.deepEqual(await page.evaluate(() => window.filesRead), ['z-newer.JSONL'], '只读取选中的 Session');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth));
+
+    await project.focus();
+    assert.deepEqual(await page.getByRole('listbox', { name: '项目' }).getByRole('option').allTextContents(), ['Alpha', 'Beta', 'Broken']);
+    await project.fill('不存在');
+    await page.getByText('没有匹配的项目。').waitFor();
+    await project.press('Escape');
+    assert.equal(await project.inputValue(), 'Alpha');
+    await project.press('Tab');
+    assert.equal(await session.getAttribute('aria-expanded'), 'true');
+    assert.deepEqual(await page.getByRole('listbox', { name: 'Session' }).getByRole('option').allTextContents(),
+      ['z-newer.JSONL', 'a-older.jsonl', 'slow.jsonl']);
+    await session.press('ArrowDown');
+    await session.press('Enter');
+    await loaded('Alpha/a-older.jsonl');
+    const { branchSelect, clickBlock, screenshot } = sessionView(page);
+    await screenshot('workspace-mobile');
+    await branchSelect.selectOption('left-return');
+    await clickBlock(1);
+    assert.ok(await page.locator('#reader').isVisible());
+
+    await search(project, 'BETA');
+    await loaded('Beta/z-newer.JSONL');
+    assert.equal(await branchSelect.inputValue(), 'unlinked');
+    assert.ok(await page.locator('#reader').isHidden());
+    await search(project, 'alpha');
+    await loaded('Alpha/a-older.jsonl');
+
+    await search(session, 'slow');
+    await page.waitForFunction(() => window.finishSlowRead);
+    await search(session, 'newer');
+    await loaded('Alpha/z-newer.JSONL');
+    await page.evaluate(() => window.finishSlowRead());
+    await page.waitForFunction(() => window.slowReadFinished);
+    assert.equal(await page.locator('#branch-label').textContent(), 'Alpha/z-newer.JSONL');
+    assert.ok(await status.isHidden());
+
+    await search(project, 'broken');
+    await status.getByText(/无法打开「Broken\/invalid\.jsonl」/).waitFor();
+    assert.equal(await page.locator('#branch-label').textContent(), 'Alpha/z-newer.JSONL');
+    assert.equal(await session.inputValue(), '');
+    await session.tap();
+    await page.getByRole('option', { name: 'recovery.jsonl' }).tap();
+    await loaded('Broken/recovery.jsonl');
+
+    await page.locator('#workspace-directory').setInputFiles(join(directory, 'Alpha', 'media'));
+    await status.getByText(/未找到项目/).waitFor();
+    assert.equal(await project.inputValue(), 'Broken');
+    await loaded('Broken/recovery.jsonl');
+    await page.locator('#session-file').setInputFiles({ name: 'standalone.jsonl', mimeType: 'application/x-ndjson', buffer: Buffer.from(source) });
+    await loaded('standalone.jsonl');
+    assert.equal(await session.inputValue(), '');
+    await search(project, 'broken');
+    await loaded('Broken/recovery.jsonl');
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await project.click();
+    await screenshot('workspace-desktop');
+    await page.reload();
+    await page.locator('#workspace-browser').waitFor({ state: 'hidden' });
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+async function checkReadOnlyWorkspace(browser, httpUrl) {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5000);
+  const dataRequests = [];
+  page.on('request', request => {
+    if (['fetch', 'xhr'].includes(request.resourceType()) || request.method() === 'POST') dataRequests.push(request.url());
+  });
+  try {
+    await page.addInitScript(() => {
+      window.showDirectoryPicker = async ({ mode }) => {
+        window.pickerMode = mode;
+        if (!window.testDirectory) throw new DOMException('已取消', 'AbortError');
+        return window.testDirectory;
+      };
+    });
+    await page.goto(httpUrl);
+    assert.ok(await page.locator('#workspace').isHidden());
+    assert.match(await page.locator('#workspace-import-note').textContent(), /只在浏览器中读取，不会上传/);
+    const open = page.getByRole('button', { name: '打开工作区' });
+    await open.click();
+    assert.equal(await page.evaluate(() => window.pickerMode), 'read');
+    assert.ok(await page.locator('#load-status').isHidden(), '取消目录选择不应报错');
+
+    await page.evaluate(async source => {
+      // 用浏览器私有文件系统提供真实的目录和文件句柄，替代不可自动操作的系统选择框。
+      const root = await navigator.storage.getDirectory();
+      const workspace = await root.getDirectoryHandle('sessions', { create: true });
+      const project = await workspace.getDirectoryHandle('Project', { create: true });
+      await workspace.getFileHandle('ignored.jsonl', { create: true });
+      await project.getFileHandle('ignored.txt', { create: true });
+      const file = await project.getFileHandle('session.jsonl', { create: true });
+      const writer = await file.createWritable();
+      await writer.write(source);
+      await writer.close();
+      window.testDirectory = workspace;
+    }, branchingSession());
+    await open.click();
+    await page.locator('#branch-label').getByText('Project/session.jsonl', { exact: true }).waitFor();
+    assert.equal(await page.locator('#workspace-name').textContent(), 'sessions');
+    await page.getByRole('combobox', { name: 'Session', exact: true }).focus();
+    assert.deepEqual(await page.locator('#session-options [role="option"]').allTextContents(), ['session.jsonl']);
+    assert.deepEqual(dataRequests, [], '打开页面和工作区不请求或发送会话数据');
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const syntheticOnly = process.argv.includes('--synthetic-only');
   const compareExport = !syntheticOnly && !process.argv.includes('--jsonl-only');
@@ -575,10 +774,10 @@ async function checkOverview(page) {
       ['session-jsonl.js', 'text/javascript'],
       ['branch-diagram.js', 'text/javascript'],
       ['session-overview.js', 'text/javascript'],
+      ['workspace-browser.js', 'text/javascript'],
       ['playground.js', 'text/javascript'],
     ].map(([name, type]) => ['/visual_playground/' + name, [type, readFileSync(join(__dirname, name))]]),
   ]);
-  if (source) files.set('/test.jsonl', ['application/x-ndjson', source]);
   const server = createServer((request, response) => {
     const file = files.get(request.url);
     if (!file) {
@@ -595,7 +794,9 @@ async function checkOverview(page) {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     const url = `http://127.0.0.1:${server.address().port}/visual_playground/index.html`;
     await checkBrowser(browser, url, evidence);
-    console.log(`通过：${compareExport ? '官方导出核对、' : ''}Session Overview、System 行为、Compaction 跳转与恢复、Assistant 块顺序、按需渲染、工具配对、Codemode、分支切换、导入提示和窄屏。`);
+    await checkWorkspace(browser);
+    await checkReadOnlyWorkspace(browser, url);
+    console.log(`通过：${compareExport ? '官方导出核对、' : ''}空白启动、工作区只读导入与 Session 切换、Session Overview、System 行为、Compaction 跳转与恢复、Assistant 块顺序、按需渲染、工具配对、Codemode、分支切换、导入提示和窄屏。`);
   } finally {
     server.close();
     await browser.close();

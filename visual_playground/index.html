@@ -9,7 +9,8 @@
   <script defer src="session-jsonl.js"></script>
   <script defer src="branch-diagram.js"></script>
   <script defer src="session-overview.js"></script>
-  <script defer src="playground.js" data-source="../test.jsonl"></script>
+  <script defer src="workspace-browser.js"></script>
+  <script defer src="playground.js"></script>
 </head>
 <body>
   <header class="mast">
@@ -20,9 +21,40 @@
   <main class="wrap">
     <header class="workspace-head">
       <h2 id="structure-title">执行骨架</h2>
-      <button class="action import-action" id="open-file" type="button">打开 JSONL</button>
+      <div class="import-actions">
+        <button class="action" id="open-file" type="button">打开 JSONL</button>
+        <button class="action import-action" id="open-workspace" type="button" aria-describedby="workspace-import-note">打开工作区</button>
+      </div>
       <input id="session-file" type="file" accept=".jsonl" hidden>
+      <input id="workspace-directory" type="file" webkitdirectory hidden>
     </header>
+    <p id="workspace-import-note" class="caption import-note">请选择项目的共同父目录。文件只在浏览器中读取，不会上传。</p>
+    <section id="workspace-browser" class="workspace-browser" aria-label="工作区切换" hidden>
+      <div class="workspace-source">
+        <p class="caption">工作区</p>
+        <p id="workspace-name" class="workspace-name"></p>
+      </div>
+      <div class="source-picker" id="project-picker">
+        <label class="caption" id="project-label" for="project-search">项目</label>
+        <div class="picker-field">
+          <input id="project-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="project-options" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="picker-menu" hidden>
+          <div id="project-options" role="listbox" aria-labelledby="project-label"></div>
+          <p class="picker-empty caption" role="status" hidden>没有匹配的项目。</p>
+        </div>
+      </div>
+      <div class="source-picker" id="session-picker">
+        <label class="caption" id="session-label" for="session-search">Session</label>
+        <div class="picker-field">
+          <input id="session-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="session-options" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="picker-menu" hidden>
+          <div id="session-options" role="listbox" aria-labelledby="session-label"></div>
+          <p class="picker-empty caption" role="status" hidden>没有匹配的 Session。</p>
+        </div>
+      </div>
+    </section>
     <p id="load-status" class="notice" role="status" hidden></p>
     <div id="workspace" hidden>
       <figure class="structure" aria-labelledby="structure-title">

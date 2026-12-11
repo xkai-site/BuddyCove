@@ -2,7 +2,6 @@
 
 (() => {
   const byId = id => document.getElementById(id);
-  const defaultSource = document.currentScript.dataset.source;
   const systemTypes = new Set(['model_change', 'thinking_level_change', 'branch_summary', 'context_edit', 'custom_message']);
   const workspace = byId('workspace');
   const branchSelect = byId('branch-select');
@@ -31,6 +30,14 @@
   let retainedJump = null;
   let activeSegment = null;
   const segmentByEntry = new Map();
+  let latestRead = 0;
+  const workspaceBrowser = createWorkspaceBrowser(byId('workspace-browser'), {
+    openSession: readSession,
+    reportError: message => {
+      latestRead += 1;
+      setStatus(message);
+    },
+  });
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -400,9 +407,13 @@
     diagramScroll.scrollLeft = 0;
   }
 
+  function isOverviewSection(segment) {
+    return segment != null && (segment.role === 'Assistant' || segment.entries.length > 1);
+  }
+
   function selectFromOverview(entry) {
     const segment = segmentByEntry.get(entry);
-    if (segment.role === 'Assistant' && !directEntry(segment)) {
+    if (isOverviewSection(segment) && !directEntry(segment)) {
       if (segment === activeSegment) return;
       clearReader();
       showSegment(segment);
@@ -418,7 +429,8 @@
     let segment;
     for (const entry of branch) {
       const role = segmentRole(entry);
-      if (segment?.role !== role) {
+      // 用户消息保留单条入口，其余类别只合并父链上连续的同类记录。
+      if (role === 'User' || segment?.role !== role) {
         segment = { role, entries: [] };
         segments.push(segment);
       }
@@ -542,7 +554,7 @@
   function clearReader() {
     selected = null;
     selectedCall = null;
-    overview.select(activeSegment?.role === 'Assistant' ? activeSegment.entries[0] : null);
+    overview.select(isOverviewSection(activeSegment) ? activeSegment.entries[0] : null);
     diagram.highlight(null, null);
     reader.hidden = true;
     retainedJump = null;
@@ -575,26 +587,32 @@
     status.hidden = !message;
   }
 
+  async function readSession(file, name, onLoad) {
+    const request = ++latestRead;
+    setStatus(`正在打开「${name}」…`);
+    try {
+      const source = await file.text();
+      // 快速切换时只处理最后一次选择，避免较慢的读取覆盖当前视图。
+      if (request !== latestRead) return;
+      loadSession(source, name);
+      onLoad?.();
+    } catch (error) {
+      if (request === latestRead) setStatus(`无法打开「${name}」：${error.message}`);
+    }
+  }
+
   backToCompaction.addEventListener('click', () => {
     const restore = retainedJump;
     retainedJump = restore.previous;
     inspect(restore.origin, null, { restore });
   });
   openFile.addEventListener('click', () => fileInput.click());
-  fileInput.addEventListener('change', async () => {
+  fileInput.addEventListener('change', () => {
     const file = fileInput.files[0];
     if (!file) return;
-    openFile.disabled = true;
-    setStatus(`正在打开「${file.name}」…`);
-    try {
-      loadSession(await file.text(), file.name);
-    } catch (error) {
-      setStatus(`无法打开「${file.name}」：${error.message}`);
-    } finally {
-      fileInput.value = '';
-      openFile.disabled = false;
-      openFile.focus();
-    }
+    fileInput.value = '';
+    openFile.focus();
+    readSession(file, file.name, workspaceBrowser.showStandalone);
   });
   reader.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeReader();
@@ -607,30 +625,4 @@
     if (selected && rawRecord.open) byId('original').textContent = pretty(selected.raw);
   });
 
-  async function boot() {
-    const importHint = '点击「打开 JSONL」，选择 Pi 会话的 .jsonl 文件。文件仅在浏览器中读取，不会上传。';
-    if (location.protocol === 'file:') {
-      setStatus(importHint);
-      return;
-    }
-    const url = new URL(defaultSource, location.href);
-    const filename = decodeURIComponent(url.pathname.split('/').pop());
-    setStatus(`正在读取 ${filename}…`);
-    openFile.disabled = true;
-    try {
-      const response = await fetch(url, { cache: 'no-store' });
-      if (response.status === 404) {
-        setStatus(`未找到默认会话。${importHint}`);
-        return;
-      }
-      if (!response.ok) throw new Error(`读取失败（HTTP ${response.status}）。`);
-      loadSession(await response.text(), filename);
-    } catch (error) {
-      setStatus(`无法加载默认会话：${error.message} ${importHint}`);
-    } finally {
-      openFile.disabled = false;
-    }
-  }
-
-  boot();
 })();
