@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="playground.css">
   <script defer src="session-jsonl.js"></script>
   <script defer src="branch-diagram.js"></script>
+  <script defer src="session-overview.js"></script>
   <script defer src="playground.js" data-source="../test.jsonl"></script>
 </head>
 <body>
@@ -29,10 +30,24 @@
           <p id="branch-label" class="caption"></p>
           <label id="branch-switcher" class="branch-switcher" hidden>
             <span class="caption">分支</span>
-            <select id="branch-select" class="action" aria-controls="segment-overview"></select>
+            <select id="branch-select" class="action" aria-controls="session-overview"></select>
           </label>
         </figcaption>
-        <div id="segment-overview" class="segment-overview" role="group" aria-label="分支区段，点击展开"></div>
+        <section id="session-overview" class="session-overview" aria-labelledby="overview-title">
+          <h3 id="overview-title">Session Overview</h3>
+          <div class="overview-ruler">
+            <button class="overview-track" id="overview-track" type="button" aria-label="区段与事件轨道（可用方向键或 Home / End 定位）" aria-controls="diagram-scroll reader">
+              <span class="overview-marks" aria-hidden="true"></span>
+              <span class="overview-playhead" aria-hidden="true" hidden></span>
+              <span class="overview-hover" aria-hidden="true" hidden></span>
+            </button>
+            <div id="overview-preview" class="overview-preview" role="tooltip" hidden>
+              <p class="overview-preview-meta"></p>
+              <p class="overview-preview-text"></p>
+            </div>
+          </div>
+          <ul id="overview-legend" class="overview-legend" aria-label="事件类别"></ul>
+        </section>
         <div id="diagram-scroll" class="diagram-scroll" role="region" aria-label="所选区段的执行节点" tabindex="0" hidden>
           <div id="branch-diagram" class="branch-diagram"></div>
         </div>

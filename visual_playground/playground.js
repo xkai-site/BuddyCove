@@ -12,7 +12,10 @@
   const fileInput = byId('session-file');
   const openFile = byId('open-file');
   const rawRecord = byId('raw-record');
-  const overview = byId('segment-overview');
+  const overview = createSessionOverview(byId('session-overview'), {
+    previewOf: entryPreview,
+    onSelect: selectFromOverview,
+  });
   const diagramScroll = byId('diagram-scroll');
   const diagram = createBranchDiagram(byId('branch-diagram'), {
     describeEntry,
@@ -97,6 +100,19 @@
       if (notes.length) return notes.join(' · ');
     }
     return raw.customType ?? raw.name;
+  }
+
+  function entryPreview(entry) {
+    const { raw } = entry;
+    const content = raw.type === 'context_edit' ? raw.replacement : raw.message?.content ?? raw.content ?? raw.summary;
+    const text = Array.isArray(content)
+      ? content.find(block => typeof block?.text === 'string' && block.text.trim())?.text
+      : content;
+    const source = String((typeof text === 'string' && text.trim()) || entryNote(entry) || '无文本预览');
+    const limit = 100;
+    const sample = source.slice(0, limit * 2).replace(/\s+/g, ' ');
+    const truncated = source.length > limit * 2 || sample.length > limit;
+    return truncated ? `${sample.slice(0, limit)}…` : sample;
   }
 
   function describeEntry(entry) {
@@ -374,26 +390,34 @@
   }
 
   function showSegment(segment) {
+    if (segment?.role !== 'Assistant' && directEntry(segment)) segment = null;
     if (segment === activeSegment) return;
-    activeSegment?.control.setAttribute('aria-expanded', 'false');
     activeSegment = segment;
-    const showDiagram = segment && !directEntry(segment);
-    const named = namedSegment(segment);
-    diagram.draw(showDiagram ? segment.entries : [], { named });
-    diagramScroll.hidden = !showDiagram;
+    diagram.draw(segment?.entries ?? [], { named: namedSegment(segment) });
+    diagramScroll.hidden = !segment;
     if (!segment) return;
-    segment.control.setAttribute('aria-expanded', 'true');
     diagramScroll.dataset.segment = segment.role;
     diagramScroll.scrollLeft = 0;
   }
 
-  function drawOverview(branch) {
-    showSegment(null);
+  function selectFromOverview(entry) {
+    const segment = segmentByEntry.get(entry);
+    if (segment.role === 'Assistant' && !directEntry(segment)) {
+      if (segment === activeSegment) return;
+      clearReader();
+      showSegment(segment);
+      overview.select(entry);
+    } else if (entry !== selected || selectedCall) {
+      inspect(entry, null, { fromOverview: true });
+    }
+  }
+
+  function indexSegments(branch) {
     segmentByEntry.clear();
     const segments = [];
+    let segment;
     for (const entry of branch) {
       const role = segmentRole(entry);
-      let segment = segments.at(-1);
       if (segment?.role !== role) {
         segment = { role, entries: [] };
         segments.push(segment);
@@ -401,27 +425,7 @@
       segment.entries.push(entry);
       segmentByEntry.set(entry, segment);
     }
-    const controls = document.createDocumentFragment();
-    for (const segment of segments) {
-      const { role, entries } = segment;
-      const control = button('segment', role, () => {
-        clearReader();
-        const entry = directEntry(segment);
-        if (activeSegment === segment) showSegment(null);
-        else if (entry) inspect(entry);
-        else showSegment(segment);
-      });
-      control.dataset.segment = role;
-      control.style.flexGrow = entries.length;
-      control.setAttribute('aria-expanded', 'false');
-      control.setAttribute('aria-controls', directEntry(segment) ? 'reader' : 'diagram-scroll');
-      control.title = `${role} · ${entries.length} 条记录`;
-      control.setAttribute('aria-label', control.title);
-      segment.control = control;
-      controls.append(control);
-    }
-    overview.replaceChildren(controls);
-    overview.scrollLeft = 0;
+    return segments;
   }
 
   function populateBranches() {
@@ -439,8 +443,9 @@
   function showBranch(leaf) {
     const branch = [];
     for (let entry = leaf; entry; entry = entry.parent) branch.push(entry);
-    drawOverview(branch.reverse());
-    overview.hidden = !leaf;
+    branch.reverse();
+    showSegment(null);
+    overview.draw(branch, indexSegments(branch));
     byId('empty-diagram').hidden = Boolean(leaf);
     branchSelect.value = leaf?.id ?? '';
   }
@@ -456,7 +461,6 @@
       origin, target, link, previous: retainedJump,
       body: [...recordContent.childNodes],
       rawOpen: rawRecord.open,
-      overviewScroll: overview.scrollLeft,
       diagramScroll: diagramScroll.scrollLeft,
     };
     inspect(target);
@@ -468,18 +472,20 @@
     if (jump) backToCompaction.textContent = `← 返回 Compaction #${jump.origin.line}`;
   }
 
-  function inspect(entry, call = null, restore = null) {
+  function inspect(entry, call = null, { restore, fromOverview = false } = {}) {
     if (retainedJump?.target !== entry || call) retainedJump = null;
     showReturnLink(retainedJump);
     if (!segmentByEntry.has(entry)) showBranch(latestLeaf(entry));
-    showSegment(segmentByEntry.get(entry));
-    const reading = directEntry(activeSegment) === entry;
+    const segment = segmentByEntry.get(entry);
+    showSegment(segment);
+    const reading = directEntry(segment) === entry;
     selected = entry;
     selectedCall = call;
+    overview.select(entry);
     diagram.highlight(entry, call);
     diagram.reveal(entry);
     reader.hidden = false;
-    if (reading) reader.dataset.segment = activeSegment.role;
+    if (reading) reader.dataset.segment = segment.role;
     else delete reader.dataset.segment;
     const title = byId('record-title');
     title.textContent = reading && entry.role === 'user' ? '用户消息' : entryTitle(entry);
@@ -502,14 +508,13 @@
     byId('original').textContent = rawRecord.open ? pretty(raw) : '';
     if (restore) {
       recordContent.replaceChildren(...restore.body);
-      overview.scrollLeft = restore.overviewScroll;
       diagramScroll.scrollLeft = restore.diagramScroll;
       restore.link.focus();
       return;
     }
     renderRecordBody(entry, reading, call);
+    if (fromOverview) return;
     if (retainedJump) {
-      activeSegment.control.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       backToCompaction.scrollIntoView({ block: 'nearest' });
     } else {
       (reading ? title : reader).scrollIntoView({ block: 'nearest' });
@@ -537,6 +542,7 @@
   function clearReader() {
     selected = null;
     selectedCall = null;
+    overview.select(activeSegment?.role === 'Assistant' ? activeSegment.entries[0] : null);
     diagram.highlight(null, null);
     reader.hidden = true;
     retainedJump = null;
@@ -546,11 +552,10 @@
   }
 
   function closeReader() {
-    const reading = directEntry(activeSegment) === selected;
-    const target = diagram.control(selected, selectedCall) ?? activeSegment.control;
+    const target = diagram.control(selected, selectedCall);
     clearReader();
-    if (reading) showSegment(null);
-    target.focus();
+    if (target) target.focus();
+    else overview.focus();
   }
 
   function loadSession(source, name) {
@@ -573,7 +578,7 @@
   backToCompaction.addEventListener('click', () => {
     const restore = retainedJump;
     retainedJump = restore.previous;
-    inspect(restore.origin, null, restore);
+    inspect(restore.origin, null, { restore });
   });
   openFile.addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', async () => {
