@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pi Agent Visual Playground · BuddyCove</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="playground.css">
+  <script defer src="session-jsonl.js"></script>
+  <script defer src="branch-diagram.js"></script>
+  <script defer src="playground.js" data-source="../test.jsonl"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="brand"><svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M1 4h5v14H1zm8 0h5v14H9zm8 0h6v8h-6z"/></svg><strong>BuddyCove</strong><h1>Pi Agent Visual Playground</h1></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="workspace-head">
+      <h2 id="structure-title">执行骨架</h2>
+      <button class="action import-action" id="open-file" type="button">打开 JSONL</button>
+      <input id="session-file" type="file" accept=".jsonl" hidden>
+    </header>
+    <p id="load-status" class="notice" role="status" hidden></p>
+    <div id="workspace" hidden>
+      <figure class="structure" aria-labelledby="structure-title">
+        <figcaption class="structure-head">
+          <p id="branch-label" class="caption"></p>
+          <label id="branch-switcher" class="branch-switcher" hidden>
+            <span class="caption">分支</span>
+            <select id="branch-select" class="action" aria-controls="segment-overview"></select>
+          </label>
+        </figcaption>
+        <div id="segment-overview" class="segment-overview" role="group" aria-label="分支区段，点击展开"></div>
+        <div id="diagram-scroll" class="diagram-scroll" role="region" aria-label="所选区段的执行节点" tabindex="0" hidden>
+          <div id="branch-diagram" class="branch-diagram"></div>
+        </div>
+        <p id="empty-diagram" class="notice" hidden>此会话没有树条目。</p>
+      </figure>
+      <section id="reader" class="reader" aria-labelledby="record-title" hidden>
+        <button id="back-to-compaction" class="action reader-back" type="button" hidden></button>
+        <div class="record-heading">
+          <h2 id="record-title" tabindex="-1"></h2>
+          <div id="record-source" class="record-source">
+            <p class="eyebrow" id="record-position"></p>
+            <div class="record-meta" id="record-meta"></div>
+          </div>
+        </div>
+        <div id="record-content"></div>
+        <details class="disclosure" id="raw-record">
+          <summary>原始 JSON 记录</summary>
+          <pre id="original"></pre>
+        </details>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 查看 Pi 会话。</noscript>
+  </main>
+</body>
+</html>
