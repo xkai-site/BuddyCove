@@ -20,7 +20,7 @@ function connectBuiltinWorkspace(showWorkspace, reportError) {
   const button = document.getElementById('open-builtin');
   let pending;
   // 双击 HTML 或普通静态预览仍可独立导入文件，不扫描本地会话。
-  if (location.hostname === '127.0.0.1') {
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
     fetch('api/status').then(async response => {
       if (response.ok && (await response.json()).connected) button.hidden = false;
     }).catch(() => { /* 静态预览没有工作区服务。 */ });

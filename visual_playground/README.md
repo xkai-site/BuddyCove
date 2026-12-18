@@ -6,7 +6,7 @@
 node visual_playground/serve.cjs
 ```
 
-打开 [Visual Playground](http://127.0.0.1:8000/visual_playground/)。页面只检查本机服务是否可用，不自动读取会话。连接后点击 **data/sessions** 即可打开内置工作区，再次点击会重新扫描。归档不随仓库分发，请先准备 `data/sessions/<项目>/<会话>.jsonl`。
+打开 [Visual Playground](http://127.0.0.1:8000/visual_playground/)，也可使用 [localhost](http://localhost:8000/visual_playground/)。页面只检查本机服务是否可用，不自动读取会话。连接后点击 **data/sessions** 即可打开内置工作区，再次点击会重新扫描。归档不随仓库分发，请先准备 `data/sessions/<项目>/<会话>.jsonl`。
 
 也可以直接双击 `visual_playground/index.html`，仅使用「打开工作区」和「打开 JSONL」。这两种手动导入都只在浏览器中读取，不会把文件发送给服务。不要用通用静态服务器公开仓库根目录；专用服务只监听 `127.0.0.1:8000`，只提供页面资源和工作区接口，不提供本机多用户隔离。
 

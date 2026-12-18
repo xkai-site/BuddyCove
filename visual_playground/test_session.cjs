@@ -740,7 +740,9 @@ async function checkBuiltinWorkspace(browser, url, root) {
     await page.locator('#note-dialog').waitFor({ state: 'hidden' });
   }
   try {
-    await page.goto(url);
+    const localhost = new URL(url);
+    localhost.hostname = 'localhost';
+    await page.goto(localhost.href);
     await builtin.waitFor();
     assert.deepEqual(requests, ['/visual_playground/api/status'], '连接检查不读取会话');
     await builtin.click();
@@ -779,7 +781,7 @@ async function checkBuiltinWorkspace(browser, url, root) {
     await projectPicker.press('Enter');
     await loaded('Beta/same-id.jsonl');
     await editNote('', '不同项目');
-    await page.reload();
+    await page.goto(url);
     await builtin.click();
     await loaded('A #中文/new & one.JSONL');
     await open.click();
@@ -817,6 +819,10 @@ async function checkBuiltinWorkspace(browser, url, root) {
     assert.equal((await get('session?project=Beta&file=../ignored.jsonl')).status(), 404);
     assert.equal((await get('session?project=Beta&file=session-notes.json')).status(), 404);
     assert.equal((await get('/data/sessions/ignored.jsonl')).status(), 404);
+    const wrongHost = await page.request.get(url, { headers: { Host: `example.org:${api.port}` } });
+    assert.equal(wrongHost.status(), 403);
+    const mixedOrigin = await page.request.get(url, { headers: { Origin: localhost.origin } });
+    assert.equal(mixedOrigin.status(), 403);
     const forbidden = await page.request.put(new URL('note?project=Beta&id=branch-test', api).href, {
       headers: { Origin: 'https://example.org' }, data: { previous: '不同项目', text: '' },
     });

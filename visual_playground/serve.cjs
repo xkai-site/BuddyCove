@@ -109,11 +109,13 @@ function createPlaygroundServer(root = join(__dirname, '..', 'data', 'sessions')
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('X-Frame-Options', 'DENY');
     response.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
-    const host = `127.0.0.1:${request.socket.localPort}`;
+    const port = request.socket.localPort;
+    const host = request.headers.host?.toLowerCase();
+    const localHost = host === `127.0.0.1:${port}` || host === `localhost:${port}`;
     const origin = `http://${host}`;
     const notFound = new RequestError(404, '找不到指定的资源。');
     try {
-      if (request.headers.host !== host || (request.headers.origin && request.headers.origin !== origin)) {
+      if (!localHost || (request.headers.origin && request.headers.origin !== origin)) {
         throw new RequestError(403, '仅允许本机同源访问。');
       }
       const { pathname, searchParams } = new URL(request.url, origin);
