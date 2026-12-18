@@ -9,6 +9,7 @@
   <script defer src="session-jsonl.js"></script>
   <script defer src="branch-diagram.js"></script>
   <script defer src="session-overview.js"></script>
+  <script defer src="builtin-workspace.js"></script>
   <script defer src="workspace-browser.js"></script>
   <script defer src="playground.js"></script>
 </head>
@@ -22,13 +23,14 @@
     <header class="workspace-head">
       <h2 id="structure-title">执行骨架</h2>
       <div class="import-actions">
+        <button class="action" id="open-builtin" type="button" title="打开本机工作区" hidden>data/sessions</button>
         <button class="action" id="open-file" type="button">打开 JSONL</button>
         <button class="action import-action" id="open-workspace" type="button" aria-describedby="workspace-import-note">打开工作区</button>
       </div>
       <input id="session-file" type="file" accept=".jsonl" hidden>
       <input id="workspace-directory" type="file" webkitdirectory hidden>
     </header>
-    <p id="workspace-import-note" class="caption import-note">请选择项目的共同父目录。文件只在浏览器中读取，不会上传。</p>
+    <p id="workspace-import-note" class="caption import-note">手动导入请选择项目的共同父目录。浏览器可能显示「上传」；本页只读取本地文件，不会发送。</p>
     <section id="workspace-browser" class="workspace-browser" aria-label="工作区切换" hidden>
       <div class="workspace-source">
         <p class="caption">工作区</p>
@@ -60,6 +62,7 @@
       <figure class="structure" aria-labelledby="structure-title">
         <figcaption class="structure-head">
           <p id="branch-label" class="caption"></p>
+          <button id="open-note" class="action" type="button" hidden>Session 笔记</button>
           <label id="branch-switcher" class="branch-switcher" hidden>
             <span class="caption">分支</span>
             <select id="branch-select" class="action" aria-controls="session-overview"></select>
@@ -101,6 +104,16 @@
         </details>
       </section>
     </div>
+    <dialog id="note-dialog" aria-labelledby="note-title">
+      <h3 id="note-title">Session 笔记</h3>
+      <p class="caption" id="note-session"></p>
+      <textarea id="note-text" aria-label="笔记内容" rows="8" placeholder="记录想法或待查问题…" autofocus></textarea>
+      <div class="note-actions">
+        <span class="caption" id="note-status" role="status"></span>
+        <button class="action" id="cancel-note" type="button">取消</button>
+        <button class="action import-action" id="save-note" type="button">保存</button>
+      </div>
+    </dialog>
     <noscript>请启用 JavaScript 查看 Pi 会话。</noscript>
   </main>
 </body>

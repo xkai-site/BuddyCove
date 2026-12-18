@@ -95,7 +95,29 @@ main { padding-block: clamp(16px, 3vw, 34px) 32px; }
 .picker-menu [role='option']:hover { background: var(--hair); }
 .picker-menu .active, .picker-menu .active:hover { background: var(--selected); }
 .structure-head { margin-bottom: 12px; }
-#branch-label { min-width: 0; }
+#branch-label { min-width: 0; margin-right: auto; }
+#note-dialog {
+  width: min(520px, 92vw);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+#note-dialog::backdrop { background: #202c2540; }
+#note-text {
+  display: block;
+  width: 100%;
+  margin-block: 12px;
+  padding: 8px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: inherit;
+  font: inherit;
+}
+.note-actions { display: flex; align-items: center; gap: 8px; }
+#note-status { margin-right: auto; }
 .branch-switcher { display: flex; align-items: center; gap: 6px; }
 .branch-switcher .action { max-width: min(24ch, 40vw); color: inherit; background: var(--surface); }
 [data-segment='System'] { --segment-fill: #5b646d; --segment-line: #414a52; --diagram-fill: #eeede4; }
@@ -302,6 +324,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.65 var(--mono
 }
 @media (max-width: 520px) {
   .import-note { text-align: start; }
+  .structure-head { flex-wrap: wrap; }
+  #branch-label { flex-basis: 100%; }
   .workspace-browser { grid-template-columns: minmax(0, 1fr); }
   .workspace-source { display: flex; align-items: baseline; gap: 8px; }
   .workspace-source .caption { flex: none; }

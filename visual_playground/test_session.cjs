@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } = require('node:fs');
-const { createServer } = require('node:http');
+const { createPlaygroundServer } = require('./serve.cjs');
 const { tmpdir } = require('node:os');
 const { basename, dirname, join } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -615,7 +615,9 @@ async function checkWorkspace(browser) {
     fixture('Broken/recovery.jsonl', 200);
     fixture('Notes/readme.txt', 500);
     await page.addInitScript(() => {
-      delete window.showDirectoryPicker;
+      window.showDirectoryPicker = () => {
+        throw new DOMException('由于此文件夹包含系统文件，无法将其打开', 'AbortError');
+      };
       const originalText = File.prototype.text;
       window.filesRead = [];
       File.prototype.text = async function () {
@@ -630,6 +632,7 @@ async function checkWorkspace(browser) {
       };
     });
     await page.goto(pathToFileURL(indexPath).href);
+    assert.ok(await page.locator('#open-builtin').isHidden());
     assert.match(await page.locator('#workspace-import-note').textContent(), /可能显示「上传」.*只读取本地文件/);
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser'),
@@ -714,48 +717,110 @@ async function checkWorkspace(browser) {
   }
 }
 
-async function checkReadOnlyWorkspace(browser, httpUrl) {
-  const page = await browser.newPage();
+async function checkBuiltinWorkspace(browser, url, root) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
   page.setDefaultTimeout(5000);
-  const dataRequests = [];
+  const requests = [];
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => {
-    if (['fetch', 'xhr'].includes(request.resourceType()) || request.method() === 'POST') dataRequests.push(request.url());
+    if (request.resourceType() === 'fetch') requests.push(new URL(request.url()).pathname);
   });
+  const builtin = page.locator('#open-builtin');
+  const open = page.locator('#open-note');
+  const input = page.locator('#note-text');
+  const save = page.locator('#save-note');
+  const loaded = name => page.locator('#branch-label').getByText(name, { exact: true }).waitFor();
+  async function editNote(expected, text) {
+    await open.click();
+    await page.locator('#note-text:not([readonly])').waitFor();
+    assert.equal(await input.inputValue(), expected);
+    await input.fill(text);
+    await save.click();
+    await page.locator('#note-dialog').waitFor({ state: 'hidden' });
+  }
   try {
-    await page.addInitScript(() => {
-      window.showDirectoryPicker = async ({ mode }) => {
-        window.pickerMode = mode;
-        if (!window.testDirectory) throw new DOMException('已取消', 'AbortError');
-        return window.testDirectory;
-      };
-    });
-    await page.goto(httpUrl);
-    assert.ok(await page.locator('#workspace').isHidden());
-    assert.match(await page.locator('#workspace-import-note').textContent(), /只在浏览器中读取，不会上传/);
-    const open = page.getByRole('button', { name: '打开工作区' });
+    await page.goto(url);
+    await builtin.waitFor();
+    assert.deepEqual(requests, ['/visual_playground/api/status'], '连接检查不读取会话');
+    await builtin.click();
+    await page.locator('#load-status').getByText(/未找到目录或文件/).waitFor();
+    const project = join(root, 'A #中文');
+    const file = join(project, 'new & one.JSONL');
+    const notes = join(project, 'session-notes.json');
+    const source = branchingSession();
+    mkdirSync(join(project, 'nested'), { recursive: true });
+    mkdirSync(join(root, 'Beta'));
+    writeFileSync(join(root, 'ignored.jsonl'), source);
+    writeFileSync(join(project, 'nested', 'ignored.jsonl'), source);
+    writeFileSync(join(project, 'old.jsonl'), source.replace('branch-test', 'another'));
+    writeFileSync(join(root, 'Beta', 'same-id.jsonl'), source);
+    writeFileSync(file, source);
+    utimesSync(join(project, 'old.jsonl'), 100, 100);
+    await builtin.click();
+    await loaded('A #中文/new & one.JSONL');
+    assert.equal(await page.locator('#workspace-name').textContent(), 'data/sessions');
+    assert.equal(requests.filter(path => path.endsWith('/session')).length, 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth));
+    await editNote('', '初稿\n第二行');
+    await editNote('初稿\n第二行', '修订');
+    const session = page.locator('#session-search');
+    await session.click();
+    assert.deepEqual(await page.locator('#session-options [role="option"]').allTextContents(),
+      ['new & one.JSONL', 'old.jsonl']);
+    await session.fill('old');
+    await session.press('Enter');
+    await loaded('A #中文/old.jsonl');
+    await editNote('', '另一条');
+    assert.deepEqual(JSON.parse(readFileSync(notes, 'utf8')), { 'branch-test': '修订', another: '另一条' });
+    await editNote('另一条', '');
+    const projectPicker = page.locator('#project-search');
+    await projectPicker.fill('beta');
+    await projectPicker.press('Enter');
+    await loaded('Beta/same-id.jsonl');
+    await editNote('', '不同项目');
+    await page.reload();
+    await builtin.click();
+    await loaded('A #中文/new & one.JSONL');
     await open.click();
-    assert.equal(await page.evaluate(() => window.pickerMode), 'read');
-    assert.ok(await page.locator('#load-status').isHidden(), '取消目录选择不应报错');
+    await page.locator('#note-text:not([readonly])').waitFor();
+    assert.equal(await input.inputValue(), '修订');
+    writeFileSync(notes, JSON.stringify({ 'branch-test': '外部更新' }));
+    await input.fill('草稿');
+    await save.click();
+    await page.locator('#note-status').getByText(/已被修改/).waitFor();
+    assert.equal(await input.inputValue(), '草稿');
+    assert.equal(JSON.parse(readFileSync(notes, 'utf8'))['branch-test'], '外部更新');
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#cancel-note').click();
+    writeFileSync(notes, '{');
+    await open.click();
+    await page.locator('#note-status').getByText(/格式异常/).waitFor();
+    assert.ok(await save.isDisabled());
+    await page.keyboard.press('Escape');
+    assert.equal(readFileSync(notes, 'utf8'), '{');
+    assert.equal(readFileSync(file, 'utf8'), source);
 
-    await page.evaluate(async source => {
-      // 用浏览器私有文件系统提供真实的目录和文件句柄，替代不可自动操作的系统选择框。
-      const root = await navigator.storage.getDirectory();
-      const workspace = await root.getDirectoryHandle('sessions', { create: true });
-      const project = await workspace.getDirectoryHandle('Project', { create: true });
-      await workspace.getFileHandle('ignored.jsonl', { create: true });
-      await project.getFileHandle('ignored.txt', { create: true });
-      const file = await project.getFileHandle('session.jsonl', { create: true });
-      const writer = await file.createWritable();
-      await writer.write(source);
-      await writer.close();
-      window.testDirectory = workspace;
-    }, branchingSession());
-    await open.click();
-    await page.locator('#branch-label').getByText('Project/session.jsonl', { exact: true }).waitFor();
-    assert.equal(await page.locator('#workspace-name').textContent(), 'sessions');
-    await page.getByRole('combobox', { name: 'Session', exact: true }).focus();
-    assert.deepEqual(await page.locator('#session-options [role="option"]').allTextContents(), ['session.jsonl']);
-    assert.deepEqual(dataRequests, [], '打开页面和工作区不请求或发送会话数据');
+    const before = requests.length;
+    await page.locator('#session-file').setInputFiles(file);
+    await loaded('new & one.JSONL');
+    assert.ok(await open.isHidden());
+    await page.locator('#workspace-directory').setInputFiles(root);
+    await loaded('A #中文/new & one.JSONL');
+    assert.ok(await open.isHidden());
+    assert.equal(requests.length, before, '手动导入不访问本机服务');
+    assert.deepEqual(errors, []);
+
+    const api = new URL('api/', url);
+    const get = path => page.request.get(new URL(path, api).href);
+    assert.equal((await get('session?project=..&file=ignored.jsonl')).status(), 404);
+    assert.equal((await get('session?project=Beta&file=../ignored.jsonl')).status(), 404);
+    assert.equal((await get('session?project=Beta&file=session-notes.json')).status(), 404);
+    assert.equal((await get('/data/sessions/ignored.jsonl')).status(), 404);
+    const forbidden = await page.request.put(new URL('note?project=Beta&id=branch-test', api).href, {
+      headers: { Origin: 'https://example.org' }, data: { previous: '不同项目', text: '' },
+    });
+    assert.equal(forbidden.status(), 403);
   } finally {
     await page.close();
   }
@@ -767,25 +832,9 @@ async function checkReadOnlyWorkspace(browser, httpUrl) {
   if (!compareExport) console.log('跳过官方 HTML 对照。');
   const source = syntheticOnly ? null : readFileSync(sessionPath, 'utf8');
   const evidence = source ? checkSample(source, compareExport) : null;
-  const files = new Map([
-    ...[
-      ['index.html', 'text/html'],
-      ['playground.css', 'text/css'],
-      ['session-jsonl.js', 'text/javascript'],
-      ['branch-diagram.js', 'text/javascript'],
-      ['session-overview.js', 'text/javascript'],
-      ['workspace-browser.js', 'text/javascript'],
-      ['playground.js', 'text/javascript'],
-    ].map(([name, type]) => ['/visual_playground/' + name, [type, readFileSync(join(__dirname, name))]]),
-  ]);
-  const server = createServer((request, response) => {
-    const file = files.get(request.url);
-    if (!file) {
-      response.writeHead(404).end();
-      return;
-    }
-    response.writeHead(200, { 'Content-Type': file[0] + '; charset=utf-8' }).end(file[1]);
-  });
+  const directory = mkdtempSync(join(tmpdir(), 'playground-server-'));
+  const root = join(directory, 'sessions');
+  const server = createPlaygroundServer(root);
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH,
     ignoreDefaultArgs: ['--hide-scrollbars'],
@@ -795,10 +844,11 @@ async function checkReadOnlyWorkspace(browser, httpUrl) {
     const url = `http://127.0.0.1:${server.address().port}/visual_playground/index.html`;
     await checkBrowser(browser, url, evidence);
     await checkWorkspace(browser);
-    await checkReadOnlyWorkspace(browser, url);
-    console.log(`通过：${compareExport ? '官方导出核对、' : ''}空白启动、工作区只读导入与 Session 切换、Session Overview、System 行为、Compaction 跳转与恢复、Assistant 块顺序、按需渲染、工具配对、Codemode、分支切换、导入提示和窄屏。`);
+    await checkBuiltinWorkspace(browser, url, root);
+    console.log(`通过：${compareExport ? '官方导出核对、' : ''}空白启动、工作区只读导入、内置工作区与笔记、Session 切换、Session Overview、System 行为、Compaction 跳转与恢复、Assistant 块顺序、按需渲染、工具配对、Codemode、分支切换、导入提示和窄屏。`);
   } finally {
     server.close();
+    rmSync(directory, { recursive: true, force: true });
     await browser.close();
   }
 })().catch(error => {

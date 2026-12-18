@@ -595,7 +595,7 @@
       // 快速切换时只处理最后一次选择，避免较慢的读取覆盖当前视图。
       if (request !== latestRead) return;
       loadSession(source, name);
-      onLoad?.();
+      onLoad?.(session.header.raw.id);
     } catch (error) {
       if (request === latestRead) setStatus(`无法打开「${name}」：${error.message}`);
     }
@@ -612,7 +612,7 @@
     if (!file) return;
     fileInput.value = '';
     openFile.focus();
-    readSession(file, file.name, workspaceBrowser.showStandalone);
+    workspaceBrowser.openStandalone(file);
   });
   reader.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeReader();

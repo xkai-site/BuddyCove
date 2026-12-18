@@ -4,11 +4,8 @@ function createWorkspaceBrowser(root, { openSession, reportError }) {
   const directory = document.getElementById('workspace-directory');
   const openWorkspace = document.getElementById('open-workspace');
   const workspaceName = document.getElementById('workspace-name');
-  const canOpenReadOnly = typeof window.showDirectoryPicker === 'function';
-  if (!canOpenReadOnly) {
-    document.getElementById('workspace-import-note').textContent =
-      '请选择项目的共同父目录。浏览器可能显示「上传」；本页只读取本地文件，不会发送。';
-  }
+  const notes = createNoteEditor();
+  const cancelIndex = connectBuiltinWorkspace(showWorkspace, reportError);
   const projectPicker = createSourcePicker(root.querySelector('#project-picker'), '筛选项目…', '选择项目', chooseProject);
   const sessionPicker = createSourcePicker(root.querySelector('#session-picker'), '筛选 Session…', '选择 Session', chooseSession);
   const lastOpened = new Map();
@@ -23,8 +20,10 @@ function createWorkspaceBrowser(root, { openSession, reportError }) {
   }
 
   function chooseSession(file) {
+    cancelIndex();
     const target = project;
-    openSession(file, `${target.name}/${file.name}`, () => {
+    openSession(file, `${target.name}/${file.name}`, id => {
+      notes.setSession(target.builtin ? target.name : null, file.name, id);
       lastOpened.set(target, file);
       displayedFile = file;
       sessionPicker.setValue(file);
@@ -43,6 +42,7 @@ function createWorkspaceBrowser(root, { openSession, reportError }) {
     }
     lastOpened.clear();
     displayedFile = null;
+    document.getElementById('workspace-import-note').hidden = true;
     workspaceName.textContent = name;
     workspaceName.title = name;
     root.hidden = false;
@@ -50,23 +50,9 @@ function createWorkspaceBrowser(root, { openSession, reportError }) {
     chooseProject(projects[0]);
   }
 
-  openWorkspace.addEventListener('click', async () => {
-    if (!canOpenReadOnly) {
-      directory.click();
-      return;
-    }
-    openWorkspace.disabled = true;
-    try {
-      const handle = await window.showDirectoryPicker({ mode: 'read' });
-      showWorkspace(handle.name, await indexWorkspaceDirectory(handle));
-    } catch (error) {
-      if (error.name !== 'AbortError') reportError(`无法读取工作区：${error.message}`);
-    } finally {
-      openWorkspace.disabled = false;
-      if (document.activeElement === document.body) openWorkspace.focus();
-    }
-  });
+  openWorkspace.addEventListener('click', () => directory.click());
   directory.addEventListener('change', () => {
+    cancelIndex();
     const { name, projects } = indexWorkspaceFiles(directory.files);
     directory.value = '';
     openWorkspace.focus();
@@ -74,30 +60,18 @@ function createWorkspaceBrowser(root, { openSession, reportError }) {
   });
 
   return {
-    showStandalone() {
-      displayedFile = null;
-      sessionPicker.setValue(null);
+    openStandalone(file) {
+      cancelIndex();
+      openSession(file, file.name, () => {
+        notes.setSession(null);
+        displayedFile = null;
+        sessionPicker.setValue(null);
+      });
     },
   };
 }
 
 const isSessionFile = name => /\.jsonl$/i.test(name);
-
-async function indexWorkspaceDirectory(directory) {
-  const projects = [];
-  for await (const project of directory.values()) {
-    if (project.kind !== 'directory') continue;
-    const sessions = [];
-    for await (const entry of project.values()) {
-      if (entry.kind === 'file' && isSessionFile(entry.name)) sessions.push(entry);
-    }
-    if (!sessions.length) continue;
-    // 拿到 File 以便按修改时间排序，直到切换到该 Session 才读取正文。
-    const files = await Promise.all(sessions.map(entry => entry.getFile()));
-    projects.push({ name: project.name, files });
-  }
-  return projects;
-}
 
 function indexWorkspaceFiles(files) {
   const byProject = new Map();
