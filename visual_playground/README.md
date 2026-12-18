@@ -10,6 +10,19 @@ node visual_playground/serve.cjs
 
 也可以直接双击 `visual_playground/index.html`，仅使用「打开工作区」和「打开 JSONL」。这两种手动导入都只在浏览器中读取，不会把文件发送给服务。不要用通用静态服务器公开仓库根目录；专用服务只监听 `127.0.0.1:8000`，只提供页面资源和工作区接口，不提供本机多用户隔离。
 
+## Windows 通过 SSH 访问 Linux 上的数据
+
+1. 在 Linux 上进入包含 `data/sessions` 的仓库根目录，运行 `node visual_playground/serve.cjs`。
+2. 在 Windows PowerShell 中运行以下命令，把 `user@server` 替换为 SSH 登录目标，并保持窗口打开：
+
+   ```powershell
+   ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18000:127.0.0.1:8000 user@server
+   ```
+
+3. 在 Windows 浏览器打开 [http://127.0.0.1:18000/](http://127.0.0.1:18000/)，点击「data/sessions」。会话和笔记都在 Linux 上；「打开工作区」选择的则是 Windows 本地文件。
+
+Windows 端的 `18000` 可替换为任意空闲端口，浏览器地址同步修改。使用 VS Code Remote SSH 时，也可以在「端口」面板转发远端 `8000`，用面板给出的本地地址打开。无需将 Linux 服务绑定到公网。
+
 ## 快速切换项目和 Session
 
 1. 点击「data/sessions」，或通过「打开工作区」手动选择所有项目的共同父目录。只将含有直属 `.jsonl` 的一级子目录列为项目，不包含根目录里的文件，也不递归更深的子目录。
@@ -22,7 +35,7 @@ node visual_playground/serve.cjs
 
 ## Session 笔记
 
-从内置工作区打开会话，点击「Session 笔记」添加或编辑纯文本，点「保存」写入本机。清空后保存可删除该条笔记。手动导入不授予目录写权限，也不会按同名文件猜测归属。
+从内置工作区打开会话，点击「Session 笔记」添加或编辑纯文本，点「保存」写入运行服务的机器。清空后保存可删除该条笔记。手动导入不授予目录写权限，也不会按同名文件猜测归属。
 
 - 每个项目首次保存时创建 `data/sessions/<项目>/session-notes.json`，内容为 `{"Session 头的 id": "笔记正文"}`。原始 JSONL 不变。项目目录需可写；同一项目内重命名会话文件不影响笔记，同 ID 的副本共用笔记，缺少 ID 时不能编辑。
 - 保存时重读项目文件，只更新当前 ID，用同目录临时文件替换原文件。笔记文件格式异常或同一条笔记已被其他页面修改时，不覆盖文件。发生冲突可先复制草稿，关闭后重新打开笔记再合并。

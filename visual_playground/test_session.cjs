@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } = require('node:fs');
 const { createPlaygroundServer } = require('./serve.cjs');
+const net = require('node:net');
 const { tmpdir } = require('node:os');
 const { basename, dirname, join } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -726,6 +727,13 @@ async function checkBuiltinWorkspace(browser, url, root) {
   page.on('request', request => {
     if (request.resourceType() === 'fetch') requests.push(new URL(request.url()).pathname);
   });
+  // 模拟 ssh -L：转发 TCP 字节，不改写浏览器发送的 Host 和 Origin。
+  const tunnel = net.createServer(client => {
+    const upstream = net.connect(Number(new URL(url).port), '127.0.0.1');
+    client.on('error', () => upstream.destroy());
+    upstream.on('error', () => client.destroy());
+    client.pipe(upstream).pipe(client);
+  });
   const builtin = page.locator('#open-builtin');
   const open = page.locator('#open-note');
   const input = page.locator('#note-text');
@@ -740,9 +748,13 @@ async function checkBuiltinWorkspace(browser, url, root) {
     await page.locator('#note-dialog').waitFor({ state: 'hidden' });
   }
   try {
-    const localhost = new URL(url);
+    await new Promise(resolve => tunnel.listen(0, '127.0.0.1', resolve));
+    const forwarded = new URL(url);
+    forwarded.port = tunnel.address().port;
+    const localhost = new URL(forwarded);
     localhost.hostname = 'localhost';
-    await page.goto(localhost.href);
+    const response = await page.goto(localhost.href);
+    assert.equal(response.status(), 200, 'SSH 转发端口可以不同于服务监听端口');
     await builtin.waitFor();
     assert.deepEqual(requests, ['/visual_playground/api/status'], '连接检查不读取会话');
     await builtin.click();
@@ -821,13 +833,16 @@ async function checkBuiltinWorkspace(browser, url, root) {
     assert.equal((await get('/data/sessions/ignored.jsonl')).status(), 404);
     const wrongHost = await page.request.get(url, { headers: { Host: `example.org:${api.port}` } });
     assert.equal(wrongHost.status(), 403);
-    const mixedOrigin = await page.request.get(url, { headers: { Origin: localhost.origin } });
-    assert.equal(mixedOrigin.status(), 403);
+    for (const origin of [localhost.origin, api.origin]) {
+      const mixedOrigin = await page.request.get(forwarded.href, { headers: { Origin: origin } });
+      assert.equal(mixedOrigin.status(), 403, '不同主机名或不同端口仍然跨源');
+    }
     const forbidden = await page.request.put(new URL('note?project=Beta&id=branch-test', api).href, {
       headers: { Origin: 'https://example.org' }, data: { previous: '不同项目', text: '' },
     });
     assert.equal(forbidden.status(), 403);
   } finally {
+    tunnel.close();
     await page.close();
   }
 }
@@ -851,7 +866,7 @@ async function checkBuiltinWorkspace(browser, url, root) {
     await checkBrowser(browser, url, evidence);
     await checkWorkspace(browser);
     await checkBuiltinWorkspace(browser, url, root);
-    console.log(`通过：${compareExport ? '官方导出核对、' : ''}空白启动、工作区只读导入、内置工作区与笔记、Session 切换、Session Overview、System 行为、Compaction 跳转与恢复、Assistant 块顺序、按需渲染、工具配对、Codemode、分支切换、导入提示和窄屏。`);
+    console.log(`通过：${compareExport ? '官方导出核对、' : ''}空白启动、工作区只读导入、跨端口转发、内置工作区与笔记、Session 切换、Session Overview、System 行为、Compaction 跳转与恢复、Assistant 块顺序、按需渲染、工具配对、Codemode、分支切换、导入提示和窄屏。`);
   } finally {
     server.close();
     rmSync(directory, { recursive: true, force: true });

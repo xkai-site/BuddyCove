@@ -109,14 +109,17 @@ function createPlaygroundServer(root = join(__dirname, '..', 'data', 'sessions')
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('X-Frame-Options', 'DENY');
     response.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
-    const port = request.socket.localPort;
+    // ssh -L 保留浏览器的 Host；转发端口不一定等于 Linux 上的监听端口。
     const host = request.headers.host?.toLowerCase();
-    const localHost = host === `127.0.0.1:${port}` || host === `localhost:${port}`;
-    const origin = `http://${host}`;
+    const loopback = /^(127\.0\.0\.1|localhost|\[::1\])(?::([1-9]\d{0,4}))?$/.exec(host);
     const notFound = new RequestError(404, '找不到指定的资源。');
     try {
-      if (!localHost || (request.headers.origin && request.headers.origin !== origin)) {
-        throw new RequestError(403, '仅允许本机同源访问。');
+      if (!loopback || Number(loopback[2]) > 65535) {
+        throw new RequestError(403, '请通过 localhost 或 127.0.0.1 访问。远程使用请配置 SSH 本地端口转发。');
+      }
+      const origin = new URL(`http://${host}`).origin;
+      if (request.headers.origin && request.headers.origin !== origin) {
+        throw new RequestError(403, '请求来源与页面地址不一致，请检查主机名和端口。');
       }
       const { pathname, searchParams } = new URL(request.url, origin);
       if (pathname === '/' || pathname === base.slice(0, -1)) {
@@ -152,7 +155,7 @@ function createPlaygroundServer(root = join(__dirname, '..', 'data', 'sessions')
     } catch (error) {
       if (error instanceof RequestError) send(response, error.status, { error: error.message });
       else if (error.code === 'ENOENT') send(response, 404, { error: '未找到目录或文件，请检查 data/sessions。' });
-      else send(response, 500, { error: '本机文件操作失败，请检查文件和目录权限。' });
+      else send(response, 500, { error: '服务端文件操作失败，请检查文件和目录权限。' });
     }
   });
 }

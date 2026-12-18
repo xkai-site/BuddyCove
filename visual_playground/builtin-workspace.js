@@ -6,12 +6,12 @@ async function workspaceRequest(url, options) {
     response = await fetch(url, options);
   } catch (error) {
     if (error.name === 'AbortError') throw error;
-    throw new Error('无法连接本机服务，请检查 Visual Playground 是否正在运行。');
+    throw new Error('无法连接 Visual Playground，请检查服务和端口转发。');
   }
   if (!response.ok) {
     const message = response.headers.get('content-type')?.includes('application/json')
       ? (await response.json()).error : null;
-    throw new Error(message || `本机服务请求失败（${response.status}）。`);
+    throw new Error(message || `工作区服务请求失败（${response.status}）。`);
   }
   return response;
 }
@@ -20,7 +20,7 @@ function connectBuiltinWorkspace(showWorkspace, reportError) {
   const button = document.getElementById('open-builtin');
   let pending;
   // 双击 HTML 或普通静态预览仍可独立导入文件，不扫描本地会话。
-  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+  if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
     fetch('api/status').then(async response => {
       if (response.ok && (await response.json()).connected) button.hidden = false;
     }).catch(() => { /* 静态预览没有工作区服务。 */ });
