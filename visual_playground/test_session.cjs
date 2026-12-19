@@ -161,14 +161,14 @@ async function checkSampleBrowser(page, httpUrl, evidence) {
   assert.equal(await page.locator('.step-note').textContent(), 'plannotator');
   await clickBlock(3);
   assert.deepEqual(await segmentIds(), session.entries.slice(3, 5).map(entry => entry.id));
-  assert.deepEqual(await page.locator('.step-note').allTextContents(), ['gpt-6.2-sol', '8 提示词段 · +9 工具']);
+  assert.deepEqual(await page.locator('.step-note').allTextContents(), ['gpt-6.2-sol', '8 提示词段，+9 工具']);
   await screenshot('system');
   await step(system.id).click();
   assert.equal(await step(system.id).getAttribute('aria-pressed'), 'true');
   assert.deepEqual(await page.locator('.tool-declarations code').allTextContents(),
     system.raw.message.toolsAdded.map(tool => tool.name));
   assert.deepEqual(await page.locator('#record-content summary').allTextContents(),
-    Object.keys(system.raw.message.sections).map(name => `提示词段 · ${name}`));
+    Object.keys(system.raw.message.sections).map(name => `提示词段：${name}`));
   await step(system.id).click();
   assert.ok(await page.locator('#reader').isHidden());
   assert.equal(await page.locator(':focus').getAttribute('data-entry-id'), system.id);
@@ -254,7 +254,7 @@ async function checkBrowser(browser, httpUrl, evidence) {
   await page.waitForFunction(() => document.querySelector('.reading-image')?.naturalWidth === 1);
   const assistant = track.locator('.overview-block[data-segment="Assistant"]');
   await assistant.hover();
-  assert.match(await page.locator('.overview-preview-meta').textContent(), /#2–#4 · Assistant · 3 条记录/);
+  assert.deepEqual(await page.locator('.overview-preview-meta span').allTextContents(), ['#2–#4', 'Assistant', '3 条记录']);
   await assistant.click();
   assert.deepEqual(await segmentIds(), ['left', 'bash-return', 'left-return']);
   assert.ok(await page.locator('#reader').isHidden());
@@ -365,14 +365,14 @@ async function checkBrowser(browser, httpUrl, evidence) {
     [['System', 5], ['Compaction', 2], ['System', 1], ['Other', 2], ['User', 1], ['User', 1], ['Other', 1]]);
   assert.deepEqual(await segmentIds(), []);
   await groupedBlocks.nth(0).hover();
-  assert.equal(await page.locator('.overview-preview-meta').textContent(), '#1–#5 · System · 5 条记录');
+  assert.deepEqual(await page.locator('.overview-preview-meta span').allTextContents(), ['#1–#5', 'System', '5 条记录']);
   await clickBlock(1);
   assert.ok(await page.locator('#reader').isHidden());
   assert.deepEqual(await page.locator('.step-note').allTextContents(),
-    ['1 提示词段 · −1 工具', 'extension', '替换模型上下文内容', '从模型上下文移除', '来自 injected']);
+    ['1 提示词段，−1 工具', 'extension', '替换模型上下文内容', '从模型上下文移除', '来自 injected']);
   await step('prompt').click();
   assert.equal(await page.locator('.tool-declarations code').textContent(), 'write');
-  assert.ok(await page.getByText('移除提示词段 · rules').isVisible());
+  assert.ok(await page.getByText('移除提示词段：rules').isVisible());
   await page.getByText('系统提示词', { exact: true }).click();
   await page.locator('#record-content').getByText('额外指令', { exact: true }).waitFor();
   await step('replacement').click();
@@ -522,7 +522,7 @@ async function checkOverview(page) {
   assert.ok(await playhead.isHidden());
   const userPoint = await point(2);
   await page.mouse.move(userPoint.x, userPoint.y);
-  assert.equal(await preview.locator('.overview-preview-meta').textContent(), `#2 · Role: user · message · ${timestamp}`);
+  assert.deepEqual(await preview.locator('.overview-preview-meta span').allTextContents(), ['#2', 'user', 'message', timestamp]);
   assert.equal(await preview.locator('.overview-preview-text').textContent(), '事件 2 的预览 正文');
   await page.keyboard.press('Escape');
   assert.ok(await preview.isHidden());
@@ -567,7 +567,7 @@ async function checkOverview(page) {
   for (const index of [lastBinStart + 1, count]) {
     const { x, y } = await point(index);
     await page.mouse.move(x, y);
-    assert.match(await preview.locator('.overview-preview-meta').textContent(), new RegExp(`^#${index} ·`));
+    assert.equal(await preview.locator('.overview-preview-meta span').first().textContent(), `#${index}`);
     await assertNoOverflow();
     await page.mouse.click(x, y);
     await showPosition(index);
@@ -590,6 +590,12 @@ async function checkOverview(page) {
   assert.equal(await blocks.count(), count);
   await showPosition(2);
   await assertNoOverflow();
+}
+
+async function waitForSession(page, name) {
+  await page.waitForFunction(name => document.title === `${name} — Pi Agent Visual Playground`
+    && !document.getElementById('workspace').hidden, name);
+  assert.equal(await page.locator('#branch-label').isHidden(), name.includes('/'));
 }
 
 async function checkWorkspace(browser) {
@@ -619,17 +625,18 @@ async function checkWorkspace(browser) {
       window.showDirectoryPicker = () => {
         throw new DOMException('由于此文件夹包含系统文件，无法将其打开', 'AbortError');
       };
-      const originalText = File.prototype.text;
+      const originalStream = File.prototype.stream;
       window.filesRead = [];
-      File.prototype.text = async function () {
+      File.prototype.stream = function () {
         window.filesRead.push(this.name);
-        if (this.name === 'slow.jsonl') {
-          await new Promise(resolve => { window.finishSlowRead = resolve; });
-          const text = await originalText.call(this);
-          window.slowReadFinished = true;
-          return text;
-        }
-        return originalText.call(this);
+        const stream = originalStream.call(this);
+        if (this.name !== 'slow.jsonl') return stream;
+        return stream.pipeThrough(new TransformStream({
+          async flush() {
+            await new Promise(resolve => { window.finishSlowRead = resolve; });
+            window.slowReadFinished = true;
+          },
+        }));
       };
     });
     await page.goto(pathToFileURL(indexPath).href);
@@ -643,7 +650,7 @@ async function checkWorkspace(browser) {
     const project = page.getByRole('combobox', { name: '项目', exact: true });
     const session = page.getByRole('combobox', { name: 'Session', exact: true });
     const status = page.locator('#load-status');
-    const loaded = name => page.locator('#branch-label').getByText(name, { exact: true }).waitFor();
+    const loaded = name => waitForSession(page, name);
     const search = async (picker, query) => {
       await picker.fill(query);
       await picker.press('Enter');
@@ -682,6 +689,9 @@ async function checkWorkspace(browser) {
 
     await search(session, 'slow');
     await page.waitForFunction(() => window.finishSlowRead);
+    assert.ok(await page.locator('#workspace').isHidden(), '加载中不能继续操作旧会话');
+    assert.equal(await session.inputValue(), 'slow.jsonl');
+    assert.match(await status.textContent(), /正在打开.*slow/);
     await search(session, 'newer');
     await loaded('Alpha/z-newer.JSONL');
     await page.evaluate(() => window.finishSlowRead());
@@ -735,17 +745,18 @@ async function checkBuiltinWorkspace(browser, url, root) {
     client.pipe(upstream).pipe(client);
   });
   const builtin = page.locator('#open-builtin');
-  const open = page.locator('#open-note');
+  const editor = page.locator('#note-editor');
   const input = page.locator('#note-text');
   const save = page.locator('#save-note');
-  const loaded = name => page.locator('#branch-label').getByText(name, { exact: true }).waitFor();
+  const loaded = name => waitForSession(page, name);
   async function editNote(expected, text) {
-    await open.click();
     await page.locator('#note-text:not([readonly])').waitFor();
     assert.equal(await input.inputValue(), expected);
     await input.fill(text);
+    assert.equal(await save.textContent(), text.trim() ? '保存' : '已阅');
     await save.click();
-    await page.locator('#note-dialog').waitFor({ state: 'hidden' });
+    await page.locator('#note-text:not([readonly])').waitFor();
+    assert.ok(await save.isDisabled());
   }
   try {
     await new Promise(resolve => tunnel.listen(0, '127.0.0.1', resolve));
@@ -767,7 +778,9 @@ async function checkBuiltinWorkspace(browser, url, root) {
     mkdirSync(join(root, 'Beta'));
     writeFileSync(join(root, 'ignored.jsonl'), source);
     writeFileSync(join(project, 'nested', 'ignored.jsonl'), source);
-    writeFileSync(join(project, 'old.jsonl'), source.replace('branch-test', 'another'));
+    const large = '多字节记录'.repeat(20000);
+    const extra = { type: 'message', id: 'large', message: { role: 'user', content: large } };
+    writeFileSync(join(project, 'old.jsonl'), source.replace('branch-test', 'another') + '\r\n' + JSON.stringify(extra));
     writeFileSync(join(root, 'Beta', 'same-id.jsonl'), source);
     writeFileSync(file, source);
     utimesSync(join(project, 'old.jsonl'), 100, 100);
@@ -776,18 +789,30 @@ async function checkBuiltinWorkspace(browser, url, root) {
     assert.equal(await page.locator('#workspace-name').textContent(), 'data/sessions');
     assert.equal(requests.filter(path => path.endsWith('/session')).length, 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth));
+    assert.equal(await page.locator('dialog').count(), 0);
+    await editNote('', '');
+    assert.deepEqual(JSON.parse(readFileSync(notes, 'utf8')), { 'branch-test': '' });
+    const conflict = await page.request.put(new URL('api/note?project=A+%23中文&id=branch-test', forwarded).href, {
+      headers: { Origin: forwarded.origin }, data: { previous: '', previousReviewed: false, text: '过时的草稿' },
+    });
+    assert.equal(conflict.status(), 409, '区分未阅和空笔记已阅的并发修改');
     await editNote('', '初稿\n第二行');
     await editNote('初稿\n第二行', '修订');
     const session = page.locator('#session-search');
     await session.click();
-    assert.deepEqual(await page.locator('#session-options [role="option"]').allTextContents(),
+    assert.deepEqual(await page.locator('#session-options [role="option"] span:first-child').allTextContents(),
       ['new & one.JSONL', 'old.jsonl']);
+    assert.deepEqual(await page.locator('#session-options .picker-badge:visible').allTextContents(), ['有笔记']);
     await session.fill('old');
     await session.press('Enter');
     await loaded('A #中文/old.jsonl');
+    assert.ok(await session.evaluate(node => node.selectionStart === node.selectionEnd), '选择后不全选文件名');
+    await page.locator('#overview-track').click();
+    assert.equal(await page.locator('.reading-text').textContent(), large, '跨块 UTF-8 和末行无换行符');
     await editNote('', '另一条');
     assert.deepEqual(JSON.parse(readFileSync(notes, 'utf8')), { 'branch-test': '修订', another: '另一条' });
-    await editNote('另一条', '');
+    await editNote('另一条', '   ');
+    assert.equal(JSON.parse(readFileSync(notes, 'utf8')).another, '');
     const projectPicker = page.locator('#project-search');
     await projectPicker.fill('beta');
     await projectPicker.press('Enter');
@@ -796,19 +821,52 @@ async function checkBuiltinWorkspace(browser, url, root) {
     await page.goto(url);
     await builtin.click();
     await loaded('A #中文/new & one.JSONL');
-    await open.click();
     await page.locator('#note-text:not([readonly])').waitFor();
+    await session.click();
+    await page.locator('#session-options .picker-badge.read').waitFor();
+    assert.deepEqual(await page.locator('#session-options .picker-badge:visible').allTextContents(), ['有笔记', '已阅']);
+    await session.press('Escape');
     assert.equal(await input.inputValue(), '修订');
-    writeFileSync(notes, JSON.stringify({ 'branch-test': '外部更新' }));
     await input.fill('草稿');
+    await session.fill('old');
+    await session.press('Enter');
+    await loaded('A #中文/old.jsonl');
+    await page.locator('#note-text:not([readonly])').waitFor();
+    assert.equal(await input.inputValue(), '');
+    assert.equal(await save.textContent(), '已阅');
+    assert.ok(await save.isDisabled());
+
+    // 在服务端请求尚未返回时切换，旧图和旧笔记必须一起退出可操作区。
+    let release;
+    const delayed = new Promise(resolve => { release = resolve; });
+    await page.route('**/api/session?*', async route => {
+      await delayed;
+      await route.continue();
+    }, { times: 1 });
+    const request = page.waitForRequest('**/api/session?*');
+    await session.fill('new');
+    await session.press('Enter');
+    await request;
+    assert.ok(await page.locator('#workspace').isHidden());
+    assert.ok(await editor.isHidden());
+    assert.ok(await page.locator('#load-status.loading').isVisible());
+    await session.fill('old');
+    await session.press('Enter');
+    await loaded('A #中文/old.jsonl');
+    release();
+    await page.locator('#note-text:not([readonly])').waitFor();
+    assert.equal(await input.inputValue(), '');
+    await session.fill('new');
+    await session.press('Enter');
+    await loaded('A #中文/new & one.JSONL');
+    assert.equal(await input.inputValue(), '草稿', '切换回来恢复未提交的笔记');
+    writeFileSync(notes, JSON.stringify({ 'branch-test': '外部更新' }));
     await save.click();
     await page.locator('#note-status').getByText(/已被修改/).waitFor();
     assert.equal(await input.inputValue(), '草稿');
     assert.equal(JSON.parse(readFileSync(notes, 'utf8'))['branch-test'], '外部更新');
-    page.once('dialog', dialog => dialog.accept());
-    await page.locator('#cancel-note').click();
     writeFileSync(notes, '{');
-    await open.click();
+    await page.locator('#reset-note').click();
     await page.locator('#note-status').getByText(/格式异常/).waitFor();
     assert.ok(await save.isDisabled());
     await page.keyboard.press('Escape');
@@ -818,10 +876,10 @@ async function checkBuiltinWorkspace(browser, url, root) {
     const before = requests.length;
     await page.locator('#session-file').setInputFiles(file);
     await loaded('new & one.JSONL');
-    assert.ok(await open.isHidden());
+    assert.ok(await editor.isHidden());
     await page.locator('#workspace-directory').setInputFiles(root);
     await loaded('A #中文/new & one.JSONL');
-    assert.ok(await open.isHidden());
+    assert.ok(await editor.isHidden());
     assert.equal(requests.length, before, '手动导入不访问本机服务');
     assert.deepEqual(errors, []);
 

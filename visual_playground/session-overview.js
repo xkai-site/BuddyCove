@@ -102,6 +102,14 @@ function createSessionOverview(host, { previewOf, onSelect }) {
     if (current !== -1) placeMarker(playhead, current);
   }
 
+  function showMetadata(...fields) {
+    metadata.replaceChildren(...fields.map(text => {
+      const field = document.createElement('span');
+      field.textContent = text;
+      return field;
+    }));
+  }
+
   function preview(index) {
     if (previewed === index) return;
     previewed = index;
@@ -113,7 +121,7 @@ function createSessionOverview(host, { previewOf, onSelect }) {
     }
     const entry = entries[unit.start];
     if (unit.end - unit.start > 1) {
-      metadata.textContent = `${ordinal(unit)} · ${unit.role} · ${unit.end - unit.start} 条记录`;
+      showMetadata(ordinal(unit), unit.role, `${unit.end - unit.start} 条记录`);
       snippet.textContent = `首条：${previewOf(entry)}`;
     } else {
       const { raw } = entry;
@@ -121,7 +129,7 @@ function createSessionOverview(host, { previewOf, onSelect }) {
       const time = raw.timestamp ?? raw.message?.timestamp;
       const date = typeof time === 'number' ? new Date(time) : null;
       const stamp = date && Number.isFinite(date.getTime()) ? date.toISOString() : time ?? '时间未记录';
-      metadata.textContent = `${ordinal(unit)} · Role: ${role} · ${raw.type} · ${stamp}`;
+      showMetadata(ordinal(unit), role, raw.type, stamp);
       snippet.textContent = previewOf(entry);
     }
     placeMarker(hover, index);

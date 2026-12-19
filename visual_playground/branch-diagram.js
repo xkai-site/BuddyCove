@@ -120,7 +120,7 @@ function createBranchDiagram(host, { describeEntry, entryTitle, entryNote, entry
       const name = call.block.name || '工具';
       const nestedCount = results.reduce((count, result) => count + (recordedNestedCalls(result)?.calls.length ?? 0), 0);
       const status = results.length ? '本段有返回' : call.results.length ? '返回不在本段' : '未找到匹配返回';
-      const label = `第 ${entry.line} 行 · ${name} · ${status}${nestedCount ? ` · ${nestedCount} 条内部调用记录` : ''}`;
+      const label = `第 ${entry.line} 行，${name}，${status}${nestedCount ? `，${nestedCount} 条内部调用记录` : ''}`;
       const control = place('tool-node', x, y, label, () => selectCall(call));
       control.dataset.entryId = entry.id;
       if (!call.results.length) control.classList.add('unpaired');

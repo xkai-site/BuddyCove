@@ -3,8 +3,11 @@
 const { createServer } = require('node:http');
 const { randomUUID } = require('node:crypto');
 const { join } = require('node:path');
-const { lstatSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } = require('node:fs');
-const { readFile } = require('node:fs/promises');
+const { createReadStream, lstatSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } = require('node:fs');
+const { readFile, stat } = require('node:fs/promises');
+const { createInterface } = require('node:readline');
+const { pipeline } = require('node:stream/promises');
+const { createGzip } = require('node:zlib');
 
 const base = '/visual_playground/';
 const notesName = 'session-notes.json';
@@ -34,15 +37,55 @@ function sessions(directory) {
   return entries(directory).filter(entry => entry.isFile() && /\.jsonl$/i.test(entry.name));
 }
 
-function indexWorkspace(root) {
-  return projects(root).map(name => {
+async function mapSessions(directory, response, inspect) {
+  const files = sessions(directory);
+  const results = [];
+  // 分批访问文件，避免大目录阻塞其他请求或占用过多文件句柄。
+  for (let i = 0; i < files.length && !response.destroyed; i += 16) {
+    const batch = files.slice(i, i + 16);
+    results.push(...await Promise.all(batch.map(({ name }) => inspect(name, join(directory, name)))));
+  }
+  return results;
+}
+
+async function indexWorkspace(root, response) {
+  const index = [];
+  for (const name of projects(root)) {
+    if (response.destroyed) break;
     const directory = join(root, name);
-    const files = sessions(directory).map(file => ({
-      name: file.name,
-      lastModified: statSync(join(directory, file.name)).mtimeMs,
+    const files = await mapSessions(directory, response, async (name, path) => ({
+      name,
+      lastModified: (await stat(path)).mtimeMs,
     }));
-    return { name, files };
-  }).filter(project => project.files.length);
+    if (!files.length) continue;
+    // 只传状态，不把其他会话的笔记正文发给浏览器。
+    let reviews;
+    try {
+      reviews = Object.fromEntries([...readNotes(directory)].map(([id, text]) => [id, text ? 'noted' : 'read']));
+    } catch (error) {
+      // 单个项目的笔记异常由编辑器报告，不影响浏览原始会话。
+      if (!(error instanceof RequestError) && !error.code) throw error;
+    }
+    index.push({ name, files, reviews });
+  }
+  return index;
+}
+
+async function sessionId(path) {
+  const stream = createReadStream(path, { highWaterMark: 4096, encoding: 'utf8' });
+  try {
+    for await (const line of createInterface({ input: stream, crlfDelay: Infinity })) {
+      if (!line.trim()) continue;
+      const header = JSON.parse(line);
+      return header?.type === 'session' && typeof header.id === 'string' ? header.id : null;
+    }
+  } catch (error) {
+    // 损坏或在扫描期间消失的文件仍可在选中时单独报错。
+    if (!(error instanceof SyntaxError) && !error.code) throw error;
+  } finally {
+    stream.destroy();
+  }
+  return null;
 }
 
 function readNotes(directory) {
@@ -63,15 +106,15 @@ function readNotes(directory) {
   return new Map(Object.entries(notes));
 }
 
-function saveNote(directory, id, { previous, text }) {
+function saveNote(directory, id, { previous, previousReviewed, text }) {
   if (typeof previous !== 'string' || typeof text !== 'string') throw new RequestError(400, '笔记必须是文本。');
   // 同一服务内串行完成读、比较和替换。其他 Session 的修改不会被旧页面覆盖。
   const notes = readNotes(directory);
-  if ((notes.get(id) ?? '') !== previous) {
-    throw new RequestError(409, '这条笔记已被修改。请复制当前草稿，关闭后重新打开。');
+  if ((notes.get(id) ?? '') !== previous || (previousReviewed !== undefined && notes.has(id) !== previousReviewed)) {
+    throw new RequestError(409, '这条笔记已被修改。请复制草稿后重新读取。');
   }
-  if (text.trim()) notes.set(id, text);
-  else notes.delete(id);
+  // 不存在表示未阅，空字符串表示已阅，非空字符串保留原笔记格式。
+  notes.set(id, text.trim() ? text : '');
   const temp = join(directory, `.session-notes-${randomUUID()}.tmp`);
   try {
     writeFileSync(temp, JSON.stringify(Object.fromEntries(notes), null, 2) + '\n', { flag: 'wx', mode: 0o600 });
@@ -132,17 +175,30 @@ function createPlaygroundServer(root = join(__dirname, '..', 'data', 'sessions')
       if (request.method !== 'GET' && !writing) throw new RequestError(405, '不支持此操作。');
       if (assets.has(route)) return send(response, 200, await readFile(join(__dirname, route)), assets.get(route));
       if (route === 'api/status') return send(response, 200, { connected: true });
-      if (route === 'api/workspace') return send(response, 200, indexWorkspace(root));
-      if (route !== 'api/session' && route !== 'api/note') throw notFound;
+      if (route === 'api/workspace') return send(response, 200, await indexWorkspace(root, response));
+      if (!['api/session', 'api/session-ids', 'api/note'].includes(route)) throw notFound;
 
       // 只接受目录枚举所得的原名，不拼接任意路径，也不跟随项目或文件的符号链接。
       const project = searchParams.get('project');
       if (!projects(root).includes(project)) throw notFound;
       const directory = join(root, project);
+      if (route === 'api/session-ids') {
+        const ids = await mapSessions(directory, response, async (name, path) => [name, await sessionId(path)]);
+        return send(response, 200, Object.fromEntries(ids));
+      }
       if (route === 'api/session') {
         const name = searchParams.get('file');
         if (!sessions(directory).some(file => file.name === name)) throw notFound;
-        return send(response, 200, await readFile(join(directory, name)), 'application/x-ndjson');
+        const stream = createReadStream(join(directory, name));
+        response.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+        response.setHeader('Vary', 'Accept-Encoding');
+        if (/\bgzip\b(?!\s*;\s*q=0(?:\.0*)?\s*(?:,|$))/i.test(request.headers['accept-encoding'])) {
+          response.setHeader('Content-Encoding', 'gzip');
+          await pipeline(stream, createGzip({ level: 1 }), response);
+        } else {
+          await pipeline(stream, response);
+        }
+        return;
       }
       const id = searchParams.get('id');
       if (!id) throw new RequestError(400, '缺少 Session ID。');
@@ -151,8 +207,10 @@ function createPlaygroundServer(root = join(__dirname, '..', 'data', 'sessions')
         saveNote(directory, id, await readUpdate(request));
         return send(response, 200, { saved: true });
       }
-      send(response, 200, { text: readNotes(directory).get(id) ?? '' });
+      const notes = readNotes(directory);
+      send(response, 200, { text: notes.get(id) ?? '', reviewed: notes.has(id) });
     } catch (error) {
+      if (response.destroyed) return;
       if (error instanceof RequestError) send(response, error.status, { error: error.message });
       else if (error.code === 'ENOENT') send(response, 404, { error: '未找到目录或文件，请检查 data/sessions。' });
       else send(response, 500, { error: '服务端文件操作失败，请检查文件和目录权限。' });

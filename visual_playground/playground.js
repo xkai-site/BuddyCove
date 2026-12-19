@@ -30,14 +30,7 @@
   let retainedJump = null;
   let activeSegment = null;
   const segmentByEntry = new Map();
-  let latestRead = 0;
-  const workspaceBrowser = createWorkspaceBrowser(byId('workspace-browser'), {
-    openSession: readSession,
-    reportError: message => {
-      latestRead += 1;
-      setStatus(message);
-    },
-  });
+  const workspaceBrowser = createWorkspaceBrowser(byId('workspace-browser'), loadSession);
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -79,7 +72,7 @@
 
   function entryNote(entry) {
     const { raw } = entry;
-    if (entry.calls.length) return [...new Set(entry.calls.map(toolName))].join(' · ');
+    if (entry.calls.length) return [...new Set(entry.calls.map(toolName))].join('、');
     if (entry.role === 'assistant') return raw.message.stopReason;
     if (entry.role === 'toolResult') return raw.message.toolName;
     if (raw.type === 'model_change') return raw.modelId;
@@ -104,7 +97,7 @@
       if (Array.isArray(toolsAdded) && toolsAdded.length) changes.push(`+${toolsAdded.length}`);
       if (Array.isArray(toolsRemoved) && toolsRemoved.length) changes.push(`−${toolsRemoved.length}`);
       if (changes.length) notes.push(`${changes.join(' / ')} 工具`);
-      if (notes.length) return notes.join(' · ');
+      if (notes.length) return notes.join('，');
     }
     return raw.customType ?? raw.name;
   }
@@ -125,7 +118,7 @@
   function describeEntry(entry) {
     const details = [`第 ${entry.line} 行`, entryTitle(entry), entryNote(entry)];
     if (entry.role === 'toolResult') details.push(resultState(entry).label);
-    return details.filter(Boolean).join(' · ');
+    return details.filter(Boolean).join('，');
   }
 
   function recordLink(entry, label) {
@@ -155,7 +148,7 @@
     const section = element('section', 'nested');
     section.dataset.resultId = entry.id;
     const title = element('div', 'subhead');
-    title.append(element('h4', '', '内部调用记录'), element('span', 'caption', `#${entry.line} · ${nested.calls.length} 条`));
+    title.append(element('h4', '', '内部调用记录'), element('span', 'caption', `#${entry.line}（${nested.calls.length} 条）`));
     if (nested.complete === false) title.append(statusTag('记录不完整', 'unknown'));
     section.append(title);
     if (!nested.calls.length) return section;
@@ -288,12 +281,12 @@
     const panel = element('div', 'content-section');
     const prompt = Array.isArray(content) ? content.map(block => block.text) : [content];
     for (const [index, text] of prompt.entries()) {
-      if (text) panel.append(disclosure(prompt.length === 1 ? '系统提示词' : `系统提示词 · 块 ${index + 1}`, () => pre(text)));
+      if (text) panel.append(disclosure(prompt.length === 1 ? '系统提示词' : `系统提示词（块 ${index + 1}）`, () => pre(text)));
     }
     for (const [name, value] of Object.entries(sections ?? {})) {
       panel.append(value === null
-        ? element('p', 'caption', `移除提示词段 · ${name}`)
-        : disclosure(`提示词段 · ${name}`, () => pre(value)));
+        ? element('p', 'caption', `移除提示词段：${name}`)
+        : disclosure(`提示词段：${name}`, () => pre(value)));
     }
     const groups = [
       ['加入', toolsAdded],
@@ -326,7 +319,7 @@
         if (['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/avif'].includes(block.mimeType)
           && typeof block.data === 'string' && block.data) {
           const image = element('img', 'reading-image');
-          image.alt = `消息图片 · 块 ${index + 1}`;
+          image.alt = `消息图片（块 ${index + 1}）`;
           image.loading = 'lazy';
           image.src = `data:${block.mimeType};base64,${block.data}`;
           sections.push(image);
@@ -352,7 +345,7 @@
         sections.push(contentBlock('文本', element('div', 'reading-text', value)));
         continue;
       }
-      const suffix = blocks.length > 1 ? ` · 块 ${index + 1}` : '';
+      const suffix = blocks.length > 1 ? `（块 ${index + 1}）` : '';
       const label = role === 'toolResult' ? '工具输出'
         : raw.type === 'compaction' || raw.type === 'branch_summary' ? '摘要'
           : raw.type === 'context_edit' ? '替换内容' : '文本';
@@ -445,7 +438,7 @@
     byId('branch-switcher').hidden = leaves.length < 2;
     const options = leaves.length < 2 ? [] : leaves.map(leaf => {
       const note = entryNote(leaf);
-      const option = element('option', '', `#${leaf.line} ${entryTitle(leaf)}${note ? ` · ${note}` : ''}`);
+      const option = element('option', '', `#${leaf.line} ${entryTitle(leaf)}${note ? `（${note}）` : ''}`);
       option.value = leaf.id;
       return option;
     });
@@ -570,35 +563,11 @@
     else overview.focus();
   }
 
-  function loadSession(source, name) {
-    session = parsePiSession(source);
+  function loadSession(nextSession) {
+    session = nextSession;
     clearReader();
-    workspace.hidden = false;
     populateBranches();
     showBranch(session.leaves.at(-1));
-    byId('branch-label').textContent = name;
-    document.title = `${name} · Pi Agent Visual Playground`;
-    setStatus('');
-  }
-
-  function setStatus(message) {
-    const status = byId('load-status');
-    status.textContent = message;
-    status.hidden = !message;
-  }
-
-  async function readSession(file, name, onLoad) {
-    const request = ++latestRead;
-    setStatus(`正在打开「${name}」…`);
-    try {
-      const source = await file.text();
-      // 快速切换时只处理最后一次选择，避免较慢的读取覆盖当前视图。
-      if (request !== latestRead) return;
-      loadSession(source, name);
-      onLoad?.(session.header.raw.id);
-    } catch (error) {
-      if (request === latestRead) setStatus(`无法打开「${name}」：${error.message}`);
-    }
   }
 
   backToCompaction.addEventListener('click', () => {
